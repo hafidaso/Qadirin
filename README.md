@@ -2,10 +2,11 @@
 
 Plateforme inclusive d'insertion professionnelle pour les personnes en situation de handicap au Maroc (**Hackathon Open Data, 3e édition, équipe 11**), construite en priorité sur **10 jeux de données officiels `data.gov.ma` (licence ODbL)**.
 
-## Les 5 comptes reliés en direct (URL dédiées)
+## Site public et espaces
 
-- **`#/`** : Portail d'accueil et connexion par rôle
-- **`#/jeune`** : **Jeune PSH (Hiba, accès direct sans inscription)**
+- **`#/`** : Présentation du projet (`#/projet`, `#/comptes`, `#/a-propos`)
+- **`#/connexion`** : Choix du profil, puis compte personnel (sur l'appareil) ou compte de démonstration. Il n'y a pas encore d'authentification.
+- **`#/jeune`** : **Espace personnel** (son propre profil, ou la démo de Hiba)
   - `#/jeune` : Accueil guidé et lecture vocale
   - `#/jeune/carte` : **1 414 structures officielles** (liste rapide économe en données + carte Leaflet, pilote Drâa-Tafilalet `Midelt = 0 COAPH`, signalement en 5 questions + **pré-audit photo Claude Vision**)
   - `#/jeune/offres` : **Offres partenaires (démo)** + **20 concours réservés `emploi-public.ma`** + **entraîneur IA concours**

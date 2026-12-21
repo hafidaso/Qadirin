@@ -218,6 +218,7 @@ export interface CandidateProfile {
   targetJob: string;
   targetCity: string;
   workMode: string;
+  showToCompanies: boolean;
   wantsAssociationHelp: boolean;
   allowStatistics: boolean;
   showNeedsInCv: boolean;
@@ -239,7 +240,7 @@ export interface SharedPassport {
   needResponses: Record<string, AccommodationStatus>;
   origin?: 'mine' | 'link'; // created here, received by link; absent = demo example
   appliedOfferIds?: string[];
-  profile?: CandidateProfile; // stays on this device, never part of the shared link
+  profile?: CandidateProfile; // never part of the shared link
 }
 
 export interface AccessibilityReport {
@@ -278,6 +279,15 @@ export interface PublishedOffer {
   accessRemote: 'confirmed' | 'to_verify';
   createdAt: string;
   isDemo?: boolean;
+}
+
+// A real account, as stored in the database (supabase/migrations).
+export interface Account {
+  id: string;
+  role: 'person' | 'employer' | 'association' | 'decider';
+  org_name: string;
+  region_code: string;
+  approved: boolean;
 }
 
 export interface CurrentUser {

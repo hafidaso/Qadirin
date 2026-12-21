@@ -10,13 +10,15 @@ import { UI, t } from '../i18n';
 interface QrPassportViewProps {
   lang: Lang;
   existing?: SharedPassport;
-  onSavePassport: (p: SharedPassport) => void;
+  inAccount: boolean;
+  onSavePassport: (p: SharedPassport) => Promise<boolean>;
   onSpeakClip: (clipId: string, fallback: string) => void;
 }
 
 export default function QrPassportView({
   lang,
   existing,
+  inAccount,
   onSavePassport,
   onSpeakClip,
 }: QrPassportViewProps) {
@@ -85,7 +87,7 @@ export default function QrPassportView({
       </div>
 
       <div className="split-grid form-first">
-        <ProfileForm lang={lang} existing={existing} onSave={onSavePassport} />
+        <ProfileForm lang={lang} existing={existing} inAccount={inAccount} onSave={onSavePassport} />
 
         <div style={{ display: 'grid', gap: '1.25rem' }}>
           {existing && (

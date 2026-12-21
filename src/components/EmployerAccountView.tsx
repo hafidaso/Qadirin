@@ -313,9 +313,9 @@ export default function EmployerAccountView({
             {publishedNote && (
               <div className="feedback-banner" role="status">
                 {t(lang, {
-                  fr: 'Offre publiée ! Elle apparaît désormais dans l’onglet « Passeport » de Hiba.',
-                  ar: 'تم نشر العرض! يظهر الآن فورًا في حساب هبة.',
-                  en: 'Offer published! It is now live under Hiba’s Jobs & Exams tab.',
+                  fr: 'Offre publiée ! Elle apparaît dans la rubrique « Offres » des candidats, sur cet appareil.',
+                  ar: 'تم نشر العرض! يظهر الآن في قسم «الفرص» لدى المترشحين على هذا الجهاز.',
+                  en: 'Offer published! It now appears in the candidates’ Jobs section on this device.',
                 })}
               </div>
             )}

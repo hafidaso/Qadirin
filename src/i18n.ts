@@ -13,25 +13,19 @@ export function t(lang: Lang, text: TrText): string {
 export const UI = {
   brandName: { fr: 'Qadirin', ar: 'قادرين', en: 'Qadirin' },
   brandSub: {
-    fr: 'Nous sommes capables · Open Data',
-    ar: 'نحن قادرون · بيانات مفتوحة',
-    en: 'We are capable · Open Data',
+    fr: 'Nous sommes capables',
+    ar: 'نحن قادرون',
+    en: 'We are capable',
   },
   skipToContent: {
     fr: 'Aller au contenu principal',
     ar: 'انتقل إلى المحتوى الرئيسي',
     en: 'Skip to main content',
   },
-  openDataNotice: {
-    fr: '1 414 structures officielles issues de data.gov.ma (licence ODbL)',
-    ar: '1 414 بنية رسمية مستخرجة من data.gov.ma (رخصة ODbL)',
-    en: '1,414 official centers from data.gov.ma (ODbL license)',
-  },
   readAloud: { fr: 'Lire à voix haute', ar: 'قراءة صوتية', en: 'Read aloud' },
   stopReading: { fr: 'Arrêter', ar: 'إيقاف', en: 'Stop' },
   contrast: { fr: 'Contraste élevé', ar: 'تباين عالٍ', en: 'High contrast' },
   textSize: { fr: 'Taille du texte', ar: 'حجم الخط', en: 'Text size' },
-  switchAccount: { fr: 'Changer de compte', ar: 'تغيير الحساب', en: 'Switch account' },
   categories: {
     coaph: { fr: 'Centres COAPH (80)', ar: 'مراكز COAPH (80)', en: 'COAPH centers (80)' },
     handicap_assoc: { fr: 'Associations PSH (47)', ar: 'جمعيات الإعاقة (47)', en: 'Disability associations (47)' },
@@ -44,49 +38,44 @@ export const UI = {
   } as Record<StructureCategory, TrText>,
   roles: {
     jeune: {
-      title: { fr: 'Jeune PSH (Hiba)', ar: 'شاب(ة) في وضعية إعاقة (هبة)', en: 'Young jobseeker (Hiba)' },
+      title: { fr: 'Mon espace', ar: 'فضائي الشخصي', en: 'My space' },
       desc: {
         fr: 'Droits, lieux proches, assistant vocal, passeport QR et signalement en 5 questions.',
         ar: 'الحقوق، الأماكن القريبة، المساعد الصوتي، جواز QR والتبليغ في 5 أسئلة.',
         en: 'Rights, nearby support, voice assistant, QR passport, and 5-question reporting.',
       },
-      cta: { fr: 'Entrer sans inscription', ar: 'دخول مباشر بدون تسجيل', en: 'Enter without sign-up' },
     },
     employer: {
-      title: { fr: 'Employeur / Entreprise', ar: 'الشركة / المشغّل', en: 'Employer / Company' },
+      title: { fr: 'Entreprise', ar: 'الشركة', en: 'Company' },
       desc: {
         fr: 'Lire les passeports reçus, adapter un poste (Loi 10-03), publier une offre accessible.',
         ar: 'قراءة الجوازات الواردة، تكييف المناصب (قانون 10-03)، ونشر عرض شغل ولوج.',
         en: 'Review received passports, adapt jobs (Law 10-03), and post accessible roles.',
       },
-      cta: { fr: 'Ouvrir l’espace employeur', ar: 'فتح حساب الشركة', en: 'Open employer portal' },
     },
     association: {
-      title: { fr: 'Association / Centre COAPH', ar: 'الجمعية / مركز COAPH', en: 'Association / COAPH' },
+      title: { fr: 'Association ou centre COAPH', ar: 'جمعية أو مركز COAPH', en: 'Association or COAPH center' },
       desc: {
-        fr: 'Valider les signalements terrain (« déclaré » → « vérifié ») et suivre les demandes.',
-        ar: 'التصديق الميداني على التبليغات («مصرّح به» ← «مؤكد») ومتابعة المرافقة.',
-        en: 'Verify field reports ("reported" to "verified") and coordinate local support.',
+        fr: 'Vérifier sur le terrain les signalements d’accessibilité.',
+        ar: 'التحقق ميدانيًا من التبليغات حول الولوجيات.',
+        en: 'Check accessibility reports on site.',
       },
-      cta: { fr: 'Ouvrir l’espace COAPH', ar: 'فتح حساب الجمعية', en: 'Open association portal' },
     },
     decider: {
-      title: { fr: 'Décideur public', ar: 'صانع القرار العمومي', en: 'Policymaker' },
+      title: { fr: 'Ministère ou décideur public', ar: 'الوزارة أو صانع القرار', en: 'Ministry or policymaker' },
       desc: {
-        fr: 'Zones blanches (Midelt, Tanger-Tétouan), RGPH 2024, concours et signaux anonymisés.',
-        ar: 'المناطق البيضاء (ميدلت، طنجة-تطوان)، إحصاء 2024، المباريات والبيانات المجهولة.',
-        en: 'Coverage gaps (Midelt, Tangier-Tetouan), Census 2024, quotas, and anonymous signals.',
+        fr: 'Suivre les besoins par région et prioriser les projets.',
+        ar: 'تتبع الحاجيات حسب الجهات وتحديد أولويات المشاريع.',
+        en: 'Track needs by region and prioritise projects.',
       },
-      cta: { fr: 'Ouvrir le tableau de bord', ar: 'فتح لوحة القرار', en: 'Open dashboard' },
     },
     opendata: {
-      title: { fr: 'Système data.gov.ma', ar: 'نظام data.gov.ma', en: 'data.gov.ma System' },
+      title: { fr: 'Gestion des données ouvertes', ar: 'تدبير البيانات المفتوحة', en: 'Open data management' },
       desc: {
-        fr: 'Audit de synchronisation des 10 fichiers officiels et republication CSV/JSON (ODbL).',
-        ar: 'مراقبة مزامنة الـ10 ملفات رسمية وإعادة النشر المفتوح (CSV/JSON ODbL).',
-        en: 'Sync audit for 10 official datasets and ODbL CSV/JSON republication.',
+        fr: 'Contrôler les 10 fichiers officiels et exporter les données.',
+        ar: 'مراقبة الملفات الرسمية العشرة وتصدير البيانات.',
+        en: 'Check the 10 official datasets and export data.',
       },
-      cta: { fr: 'Ouvrir la console Open Data', ar: 'فتح وحدة البيانات المفتوحة', en: 'Open data console' },
     },
-  } as Record<AccountRole, { title: TrText; desc: TrText; cta: TrText }>,
+  } as Record<AccountRole, { title: TrText; desc: TrText }>,
 };

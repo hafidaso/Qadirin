@@ -1,7 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
-import { Camera, CheckCircle2, List, Map as MapIcon, MapPin, Phone, Volume2 } from 'lucide-react';
+import {
+  Camera,
+  Car,
+  CheckCircle2,
+  ExternalLink,
+  Footprints,
+  List,
+  LocateFixed,
+  Map as MapIcon,
+  MapPin,
+  Navigation,
+  Phone,
+  Volume2,
+  X,
+} from 'lucide-react';
 import { preAuditAccessibilityPhoto } from '../utils/claudeClient';
+import {
+  MOROCCO_CITY_PRESETS,
+  RADIUS_OPTIONS,
+  buildGoogleMapsUrl,
+  buildOsmDirectionsUrl,
+  fetchOsrmRoute,
+  formatDistance,
+  formatDuration,
+  haversineKm,
+  type GpsPosition,
+  type RouteProfile,
+  type RouteResult,
+} from '../utils/geo';
 import type {
   AccessibilityReport,
   Lang,
@@ -55,6 +82,7 @@ export default function QadirinMap({
   const mapElRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
+  const overlayLayerRef = useRef<L.LayerGroup | null>(null);
 
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
   const [scope, setScope] = useState<'drt' | 'rsk' | 'tta' | 'all'>('drt');
@@ -70,6 +98,18 @@ export default function QadirinMap({
     hospital: true,
     bts: true,
   });
+
+  // GPS nearby filter + live directions state
+  const [gpsPos, setGpsPos] = useState<GpsPosition | null>(null);
+  const [gpsBusy, setGpsBusy] = useState(false);
+  const [gpsError, setGpsError] = useState('');
+  const [radiusKm, setRadiusKm] = useState<number>(25);
+  const [showNearestFallback, setShowNearestFallback] = useState(false);
+  const [routeProfile, setRouteProfile] = useState<RouteProfile>('driving');
+  const [routeBusy, setRouteBusy] = useState(false);
+  const [activeRoute, setActiveRoute] = useState<RouteResult | null>(null);
+  const [showManualCity, setShowManualCity] = useState(false);
+
   const [selected, setSelected] = useState<Structure | null>(null);
   const [showReportForm, setShowReportForm] = useState(false);
   const [reportSaved, setReportSaved] = useState(false);
@@ -87,6 +127,97 @@ export default function QadirinMap({
     setComment('');
     setPhotoNote('');
     setShowReportForm(true);
+  };
+
+  const requestGps = (opts?: { keepSelected?: boolean }) => {
+    setGpsError('');
+    setShowManualCity(false);
+    setShowNearestFallback(false);
+
+    if (!('geolocation' in navigator)) {
+      setGpsError(
+        t(lang, {
+          fr: 'Le GPS n’est pas disponible sur cet appareil. Choisissez une ville de départ ci-dessous.',
+          ar: 'خدمة GPS غير متوفرة في هذا الجهاز. يمكنك اختيار مدينتك يدويًا أسفله.',
+          en: 'GPS is not available on this device. Choose a starting city below.',
+        })
+      );
+      setShowManualCity(true);
+      return;
+    }
+
+    setGpsBusy(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setGpsPos({
+          lat: pos.coords.latitude,
+          lon: pos.coords.longitude,
+          accuracyM: Math.round(pos.coords.accuracy),
+          source: 'gps',
+        });
+        setGpsBusy(false);
+        setViewMode('map');
+        if (!opts?.keepSelected) {
+          setSelected(null);
+          setActiveRoute(null);
+        }
+      },
+      (err) => {
+        setGpsBusy(false);
+        setShowManualCity(true);
+        if (err.code === err.PERMISSION_DENIED) {
+          setGpsError(
+            t(lang, {
+              fr: 'Autorisation GPS refusée. Activez la localisation dans le navigateur ou choisissez une ville.',
+              ar: 'تم رفض إذن تحديد الموقع (GPS). فعّل الموقع في المتصفح أو اختر مدينتك يدويًا.',
+              en: 'GPS permission was denied. Enable location in your browser or pick a city.',
+            })
+          );
+        } else if (err.code === err.TIMEOUT) {
+          setGpsError(
+            t(lang, {
+              fr: 'Signal GPS trop lent. Réessayez ou choisissez une ville de départ.',
+              ar: 'انتهت مهلة إشارة GPS. أعد المحاولة أو اختر مدينتك يدويًا.',
+              en: 'GPS timed out. Retry or pick a starting city.',
+            })
+          );
+        } else {
+          setGpsError(
+            t(lang, {
+              fr: 'Position GPS introuvable. Choisissez une ville pour voir les centres proches.',
+              ar: 'تعذّر تحديد الموقع الآن. اختر مدينتك لإظهار المراكز القريبة.',
+              en: 'Location unavailable. Pick a city to see nearby centers.',
+            })
+          );
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  };
+
+  const applyManualCity = (cityId: string) => {
+    const city = MOROCCO_CITY_PRESETS.find((c) => c.id === cityId);
+    if (!city) return;
+    setGpsError('');
+    setShowManualCity(false);
+    setShowNearestFallback(false);
+    setGpsPos({
+      lat: city.lat,
+      lon: city.lon,
+      source: 'manual',
+      label: t(lang, { fr: city.fr, ar: city.ar, en: city.en }),
+    });
+    setViewMode('map');
+    setSelected(null);
+    setActiveRoute(null);
+  };
+
+  const clearGps = () => {
+    setGpsPos(null);
+    setGpsError('');
+    setShowManualCity(false);
+    setShowNearestFallback(false);
+    setActiveRoute(null);
   };
 
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -125,22 +256,81 @@ export default function QadirinMap({
     return map;
   }, [reports]);
 
-  const filtered = useMemo(() => {
+  // Precompute Haversine distances when GPS (or manual city) is active
+  const distanceById = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!gpsPos) return map;
+    structures.forEach((s) => {
+      map.set(s.id, haversineKm(gpsPos.lat, gpsPos.lon, s.lat, s.lon));
+    });
+    return map;
+  }, [structures, gpsPos]);
+
+  const catAndQueryMatched = useMemo(() => {
     const q = query.trim().toLowerCase();
     return structures.filter((s) => {
       if (!activeCats[s.category]) return false;
-      if (scope === 'drt' && s.regionCode !== 'DRT') return false;
-      if (scope === 'rsk' && !s.pilotZone) return false;
-      if (scope === 'tta' && s.regionCode !== 'TTA') return false;
-      if (scope === 'all' && regionFilter !== 'ALL' && s.regionCode !== regionFilter) return false;
       if (q) {
         const hay = `${s.nameFr} ${s.nameAr} ${s.addressFr} ${s.addressAr} ${s.city} ${s.province}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [structures, activeCats, scope, regionFilter, query]);
+  }, [structures, activeCats, query]);
 
+  const filtered = useMemo(() => {
+    if (gpsPos) {
+      const sorted = catAndQueryMatched
+        .slice()
+        .sort((a, b) => (distanceById.get(a.id) ?? Infinity) - (distanceById.get(b.id) ?? Infinity));
+      const inRadius = sorted.filter((s) => (distanceById.get(s.id) ?? Infinity) <= radiusKm);
+      if (inRadius.length > 0) return inRadius;
+      return showNearestFallback ? sorted.slice(0, 5) : [];
+    }
+
+    return catAndQueryMatched.filter((s) => {
+      if (scope === 'drt' && s.regionCode !== 'DRT') return false;
+      if (scope === 'rsk' && !s.pilotZone) return false;
+      if (scope === 'tta' && s.regionCode !== 'TTA') return false;
+      if (scope === 'all' && regionFilter !== 'ALL' && s.regionCode !== regionFilter) return false;
+      return true;
+    });
+  }, [catAndQueryMatched, gpsPos, distanceById, radiusKm, showNearestFallback, scope, regionFilter]);
+
+  const nearestFallbackHint = useMemo(() => {
+    if (!gpsPos || filtered.length > 0) return null;
+    const sorted = catAndQueryMatched
+      .slice()
+      .sort((a, b) => (distanceById.get(a.id) ?? Infinity) - (distanceById.get(b.id) ?? Infinity));
+    const closest = sorted[0];
+    if (!closest) return null;
+    return {
+      km: distanceById.get(closest.id) ?? 0,
+      count: Math.min(5, sorted.length),
+    };
+  }, [gpsPos, filtered.length, catAndQueryMatched, distanceById]);
+
+  // Fetch route when GPS is active and a center is selected
+  useEffect(() => {
+    if (!gpsPos || !selected) {
+      setActiveRoute(null);
+      setRouteBusy(false);
+      return;
+    }
+    let cancelled = false;
+    setRouteBusy(true);
+    void fetchOsrmRoute(gpsPos, { lat: selected.lat, lon: selected.lon }, routeProfile, lang).then((res) => {
+      if (!cancelled) {
+        setActiveRoute(res);
+        setRouteBusy(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [gpsPos, selected, routeProfile, lang]);
+
+  // Mount / tear down Leaflet map
   useEffect(() => {
     if (viewMode !== 'map' || !mapElRef.current || mapRef.current) return;
     const map = L.map(mapElRef.current, { center: [31.35, -5.55], zoom: 7, scrollWheelZoom: true });
@@ -148,34 +338,53 @@ export default function QadirinMap({
       attribution: '&copy; OpenStreetMap · data.gov.ma (ODbL)',
       maxZoom: 18,
     }).addTo(map);
+    overlayLayerRef.current = L.layerGroup().addTo(map);
     layerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
     return () => {
       map.remove();
       mapRef.current = null;
       layerRef.current = null;
+      overlayLayerRef.current = null;
     };
   }, [viewMode]);
 
+  // Draw structure markers
   useEffect(() => {
     if (viewMode !== 'map') return;
     const map = mapRef.current;
     const layer = layerRef.current;
     if (!map || !layer) return;
     layer.clearLayers();
-    filtered.forEach((s) => {
+
+    // Ensure selected center remains visible on the map even if radius changes
+    const toDraw =
+      selected && !filtered.some((s) => s.id === selected.id) ? [...filtered, selected] : filtered;
+
+    toDraw.forEach((s) => {
       const rep = latestReportByStructure.get(s.id);
       const isSelected = selected?.id === s.id;
-      const stroke = rep?.status === 'verified' ? '#15803d' : rep?.status === 'declared' ? '#b45309' : '#ffffff';
+      const dist = distanceById.get(s.id);
+      const stroke = isSelected
+        ? '#0f2933'
+        : rep?.status === 'verified'
+        ? '#15803d'
+        : rep?.status === 'declared'
+        ? '#b45309'
+        : '#ffffff';
       const marker = L.circleMarker([s.lat, s.lon], {
-        radius: isSelected ? 10 : s.category === 'coaph' ? 8.5 : 6,
+        radius: isSelected ? 11 : s.category === 'coaph' ? 8.5 : 6.5,
         fillColor: CAT_COLORS[s.category],
         color: stroke,
         weight: isSelected ? 3.5 : rep ? 2.5 : 1.5,
         opacity: 1,
-        fillOpacity: s.operational === false ? 0.45 : 0.9,
+        fillOpacity: s.operational === false ? 0.45 : 0.92,
       });
-      marker.bindTooltip(`${lang === 'ar' ? s.nameAr : s.nameFr} (${s.city || s.province})`, { direction: 'top' });
+      const distLabel =
+        dist !== undefined ? ` · ${formatDistance(dist, lang, s.coordQuality !== 'gps_exact')}` : '';
+      marker.bindTooltip(`${lang === 'ar' ? s.nameAr : s.nameFr} (${s.city || s.province})${distLabel}`, {
+        direction: 'top',
+      });
       marker.on('click', () => {
         setSelected(s);
         setShowReportForm(false);
@@ -183,11 +392,92 @@ export default function QadirinMap({
       });
       marker.addTo(layer);
     });
-  }, [viewMode, filtered, selected, lang, latestReportByStructure]);
+  }, [viewMode, filtered, selected, lang, latestReportByStructure, distanceById]);
 
+  // Draw GPS marker, search radius circle, and route polyline
+  useEffect(() => {
+    if (viewMode !== 'map') return;
+    const overlay = overlayLayerRef.current;
+    if (!overlay) return;
+    overlay.clearLayers();
+
+    if (gpsPos) {
+      L.circle([gpsPos.lat, gpsPos.lon], {
+        radius: radiusKm * 1000,
+        color: '#0e5a6d',
+        weight: 1.5,
+        dashArray: '6 6',
+        fillColor: '#0e5a6d',
+        fillOpacity: 0.06,
+        interactive: false,
+      }).addTo(overlay);
+
+      if (gpsPos.accuracyM && gpsPos.accuracyM > 30 && gpsPos.accuracyM < 5000) {
+        L.circle([gpsPos.lat, gpsPos.lon], {
+          radius: gpsPos.accuracyM,
+          color: '#2563eb',
+          weight: 1,
+          fillColor: '#2563eb',
+          fillOpacity: 0.12,
+          interactive: false,
+        }).addTo(overlay);
+      }
+
+      L.circleMarker([gpsPos.lat, gpsPos.lon], {
+        radius: 8,
+        fillColor: '#2563eb',
+        color: '#ffffff',
+        weight: 3,
+        fillOpacity: 1,
+      })
+        .bindTooltip(
+          gpsPos.source === 'gps'
+            ? t(lang, { fr: 'Votre position GPS', ar: 'موقعك الحالي (GPS)', en: 'Your GPS location' })
+            : `${t(lang, { fr: 'Départ choisi', ar: 'نقطة الانطلاق', en: 'Selected city' })}: ${gpsPos.label || ''}`,
+          { direction: 'top' }
+        )
+        .addTo(overlay);
+    }
+
+    if (activeRoute && activeRoute.coords.length >= 2) {
+      L.polyline(activeRoute.coords, {
+        color: activeRoute.isDirectFallback ? '#b45309' : '#0e5a6d',
+        weight: activeRoute.isDirectFallback ? 3 : 5,
+        opacity: 0.9,
+        dashArray: activeRoute.isDirectFallback ? '8 8' : undefined,
+        lineJoin: 'round',
+      }).addTo(overlay);
+    }
+  }, [viewMode, gpsPos, radiusKm, activeRoute, lang]);
+
+  // Frame map viewport smoothly on zone change, GPS lock, or route load
   useEffect(() => {
     if (viewMode !== 'map' || !mapRef.current) return;
     const map = mapRef.current;
+
+    if (activeRoute && activeRoute.coords.length >= 2) {
+      const bounds = L.latLngBounds(activeRoute.coords);
+      map.fitBounds(bounds, { padding: [46, 46], maxZoom: 15, animate: true });
+      return;
+    }
+
+    if (gpsPos) {
+      if (selected) {
+        const bounds = L.latLngBounds([
+          [gpsPos.lat, gpsPos.lon],
+          [selected.lat, selected.lon],
+        ]);
+        map.fitBounds(bounds, { padding: [52, 52], maxZoom: 15, animate: true });
+      } else if (filtered.length > 0) {
+        const pts: [number, number][] = [[gpsPos.lat, gpsPos.lon], ...filtered.map((s) => [s.lat, s.lon] as [number, number])];
+        map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 13, animate: true });
+      } else {
+        const circleBounds = L.circle([gpsPos.lat, gpsPos.lon], { radius: radiusKm * 1000 }).getBounds();
+        map.fitBounds(circleBounds, { padding: [24, 24], animate: true });
+      }
+      return;
+    }
+
     if (scope === 'drt') map.setView([31.35, -5.55], 7, { animate: true });
     else if (scope === 'rsk') map.setView([33.99, -6.86], 11, { animate: true });
     else if (scope === 'tta') map.setView([35.35, -5.55], 8, { animate: true });
@@ -195,7 +485,7 @@ export default function QadirinMap({
       const reg = regions.find((r) => r.code === regionFilter);
       if (reg) map.setView([reg.lat, reg.lon], 8, { animate: true });
     } else map.setView([31.7, -7.2], 5, { animate: true });
-  }, [viewMode, scope, regionFilter, regions]);
+  }, [viewMode, scope, regionFilter, regions, gpsPos, radiusKm, selected, activeRoute, filtered.length]);
 
   const handleSaveReport = (e: React.FormEvent) => {
     e.preventDefault();
@@ -218,6 +508,16 @@ export default function QadirinMap({
     setComment('');
   };
 
+  const openDirections = (item: Structure) => {
+    setSelected(item);
+    setShowReportForm(false);
+    setReportSaved(false);
+    setViewMode('map');
+    if (!gpsPos) {
+      requestGps({ keepSelected: true });
+    }
+  };
+
   const heading = t(lang, {
     fr: 'Où peut-on m’aider près de chez moi ?',
     ar: 'فين يعاونوني قريب ليا؟',
@@ -225,13 +525,18 @@ export default function QadirinMap({
   });
 
   const subtitle = t(lang, {
-    fr: 'Liste rapide d’abord (économise votre forfait internet). Affichez la carte à tout moment.',
-    ar: 'تظهر القائمة السريعة أولًا لتوفير رصيد الأنترنت. افتح الخريطة في أي وقت.',
-    en: 'Fast list loads first to save mobile data. Open the map anytime.',
+    fr: 'Activez le GPS pour voir uniquement les centres proches et l’itinéraire sur la carte.',
+    ar: 'فعّل GPS لتظهر لك المراكز القريبة فقط مع خريطة الطريق للوصول إليها.',
+    en: 'Enable GPS to filter nearby centers only and see how to reach them on the map.',
   });
 
   const renderDetail = (item: Structure) => {
     const rep = latestReportByStructure.get(item.id);
+    const distKm = distanceById.get(item.id);
+    const isApprox = item.coordQuality !== 'gps_exact';
+    const googleUrl = buildGoogleMapsUrl(item.lat, item.lon, routeProfile, gpsPos);
+    const osmUrl = buildOsmDirectionsUrl(item.lat, item.lon, routeProfile, gpsPos);
+
     return (
       <div>
         <button
@@ -250,6 +555,12 @@ export default function QadirinMap({
         </h2>
         <p className="rights-meta">{lang === 'ar' ? item.nameFr : item.nameAr}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', margin: '0.75rem 0' }}>
+          {distKm !== undefined && (
+            <span className="dist-badge tabular">
+              <Navigation size={12} aria-hidden="true" />
+              {formatDistance(distKm, lang, isApprox)}
+            </span>
+          )}
           <span className={`status-cell ${item.coordQuality === 'gps_exact' ? 'status-ok' : 'status-warn'}`}>
             {item.coordQuality === 'gps_exact'
               ? t(lang, { fr: 'Position GPS exacte', ar: 'موقع GPS دقيق', en: 'Exact GPS coordinates' })
@@ -278,6 +589,110 @@ export default function QadirinMap({
             <a href={`tel:${item.phone.replace(/\s+/g, '')}`} className="tabular">{item.phone}</a>
           </p>
         )}
+
+        {/* Directions & route guidance block */}
+        <div className="route-box" aria-live="polite">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: 'var(--text-sm)' }}>
+              <Navigation size={15} aria-hidden="true" />
+              {t(lang, { fr: 'Comment y arriver ?', ar: 'كيف أصل إلى هنا؟', en: 'How to get there?' })}
+            </strong>
+            <div className="seg-group-light" role="group" aria-label="Travel mode">
+              <button type="button" className="seg-btn" aria-pressed={routeProfile === 'driving'} onClick={() => setRouteProfile('driving')}>
+                <Car size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginInlineEnd: 3 }} />
+                {t(lang, { fr: 'Voiture', ar: 'سيارة', en: 'Drive' })}
+              </button>
+              <button type="button" className="seg-btn" aria-pressed={routeProfile === 'foot'} onClick={() => setRouteProfile('foot')}>
+                <Footprints size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginInlineEnd: 3 }} />
+                {t(lang, { fr: 'À pied', ar: 'مشيًا', en: 'Walk' })}
+              </button>
+            </div>
+          </div>
+
+          {!gpsPos ? (
+            <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={() => requestGps({ keepSelected: true })}>
+              <LocateFixed size={15} aria-hidden="true" />
+              {t(lang, {
+                fr: 'Tracer l’itinéraire depuis ma position GPS',
+                ar: 'ارسم الطريق من موقعي الحالي (GPS)',
+                en: 'Draw route from my GPS location',
+              })}
+            </button>
+          ) : routeBusy ? (
+            <span className="rights-meta">
+              {t(lang, { fr: 'Calcul de l’itinéraire…', ar: 'جارٍ حساب المسار…', en: 'Calculating route…' })}
+            </span>
+          ) : activeRoute ? (
+            <>
+              <div className="route-summary">
+                <span className="route-metrics tabular">
+                  {formatDistance(activeRoute.distanceKm, lang, isApprox)} · {formatDuration(activeRoute.durationMin, lang)}
+                </span>
+                <span className="rights-meta">
+                  {activeRoute.isDirectFallback
+                    ? t(lang, {
+                        fr: 'Ligne directe (route indisponible hors ligne)',
+                        ar: 'خط مباشر (تفاصيل الطريق غير متاحة دون اتصال)',
+                        en: 'Direct line (street route unavailable offline)',
+                      })
+                    : t(lang, {
+                        fr: 'Itinéraire routier OpenStreetMap',
+                        ar: 'مسار طرقي عبر OpenStreetMap',
+                        en: 'OpenStreetMap street route',
+                      })}
+                </span>
+              </div>
+              {isApprox && (
+                <span className="rights-meta">
+                  {t(lang, {
+                    fr: 'Attention : coordonnées du centre approximatives (centre-ville). Appelez avant de vous déplacer.',
+                    ar: 'تنبيه: إحداثيات هذا المركز تقريبية (مركز المدينة). يُنصح بالاتصال قبل التنقل.',
+                    en: 'Note: this center has approximate town coordinates. Call ahead before traveling.',
+                  })}
+                </span>
+              )}
+              {viewMode === 'list' && (
+                <button type="button" className="btn-secondary" onClick={() => setViewMode('map')}>
+                  <MapIcon size={15} aria-hidden="true" />
+                  {t(lang, { fr: 'Voir le trajet sur la carte', ar: 'عرض المسار على الخريطة', en: 'Show route on map' })}
+                </button>
+              )}
+              {activeRoute.steps.length > 0 && (
+                <details>
+                  <summary style={{ cursor: 'pointer', fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--accent)' }}>
+                    {t(lang, {
+                      fr: `Étapes du trajet (${activeRoute.steps.length})`,
+                      ar: `خطوات الوصول (${activeRoute.steps.length})`,
+                      en: `Turn-by-turn steps (${activeRoute.steps.length})`,
+                    })}
+                  </summary>
+                  <ol className="route-steps" style={{ marginTop: '0.45rem' }}>
+                    {activeRoute.steps.map((st, idx) => (
+                      <li key={idx}>
+                        {st.instruction}
+                        {st.distanceM > 0 && (
+                          <span className="rights-meta tabular"> ({formatDistance(st.distanceM / 1000, lang)})</span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
+            </>
+          ) : null}
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+            <a className="btn-secondary" href={googleUrl} target="_blank" rel="noopener noreferrer" style={{ flex: 1, justifyContent: 'center', fontSize: 'var(--text-sm)' }}>
+              <ExternalLink size={14} aria-hidden="true" />
+              Google Maps
+            </a>
+            <a className="btn-secondary" href={osmUrl} target="_blank" rel="noopener noreferrer" style={{ flex: 1, justifyContent: 'center', fontSize: 'var(--text-sm)' }}>
+              <ExternalLink size={14} aria-hidden="true" />
+              OpenStreetMap
+            </a>
+          </div>
+        </div>
+
         <div className="divider-top">
           {reportSaved && (
             <div className="feedback-banner" role="status" style={{ marginBottom: '0.65rem' }}>
@@ -346,6 +761,108 @@ export default function QadirinMap({
         </div>
       </div>
 
+      {/* GPS Near-me Control Bar */}
+      <div className={`gps-bar${gpsPos ? ' active' : ''}`} aria-live="polite">
+        <div className="gps-bar-main">
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={gpsBusy}
+            onClick={() => requestGps()}
+          >
+            <LocateFixed size={16} aria-hidden="true" />
+            {gpsBusy
+              ? t(lang, { fr: 'Localisation en cours…', ar: 'جارٍ تحديد الموقع…', en: 'Locating…' })
+              : gpsPos
+              ? t(lang, { fr: 'Actualiser GPS', ar: 'تحديث GPS', en: 'Refresh GPS' })
+              : t(lang, { fr: 'Autour de moi (GPS)', ar: 'المراكز القريبة مني (GPS)', en: 'Near me (GPS)' })}
+          </button>
+
+          {gpsPos ? (
+            <>
+              <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Rayon de recherche', ar: 'نطاق البحث', en: 'Search radius' })}>
+                {RADIUS_OPTIONS.map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    className="seg-btn tabular"
+                    aria-pressed={radiusKm === r}
+                    onClick={() => {
+                      setRadiusKm(r);
+                      setShowNearestFallback(false);
+                    }}
+                  >
+                    {r} {lang === 'ar' ? 'كم' : 'km'}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="btn-secondary" onClick={clearGps}>
+                <X size={15} aria-hidden="true" />
+                {t(lang, { fr: 'Tout afficher', ar: 'إظهار الكل', en: 'Show all' })}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setShowManualCity((v) => !v)}
+            >
+              <MapPin size={15} aria-hidden="true" />
+              {t(lang, { fr: 'Choisir une ville', ar: 'أو اختر مدينة يدويًا', en: 'Or pick a city' })}
+            </button>
+          )}
+        </div>
+
+        {gpsPos && (
+          <div className="gps-status">
+            <strong>
+              {gpsPos.source === 'gps'
+                ? t(lang, { fr: 'GPS actif', ar: 'GPS مفعّل', en: 'GPS active' })
+                : `${t(lang, { fr: 'Départ choisi', ar: 'المدينة المختارة', en: 'Manual start' })}: ${gpsPos.label || ''}`}
+            </strong>
+            {gpsPos.accuracyM ? <span className="tabular">(±{gpsPos.accuracyM} m)</span> : null}
+            <span className="rights-meta">
+              · {t(lang, { fr: `${filtered.length} centres proches · position non enregistrée`, ar: `\u2066${filtered.length}\u2069 مركز قريب · موقعك لا يُحفظ`, en: `${filtered.length} nearby · location stays on device` })}
+            </span>
+          </div>
+        )}
+
+        {!gpsPos && !gpsError && (
+          <span className="rights-meta">
+            {t(lang, {
+              fr: 'Votre position reste sur votre appareil et sert uniquement à afficher les centres proches.',
+              ar: 'يبقى موقعك على جهازك فقط ويُستعمل لإظهار المراكز القريبة وطريق الوصول.',
+              en: 'Your location stays on your device and is only used to show nearby centers.',
+            })}
+          </span>
+        )}
+
+        {(gpsError || showManualCity) && (
+          <div className="gps-error" role={gpsError ? 'alert' : 'region'}>
+            {gpsError && <span>{gpsError}</span>}
+            <label className="rights-meta" htmlFor="qmap-manual-city" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span>{t(lang, { fr: 'Ville de départ :', ar: 'مدينة الانطلاق:', en: 'Starting city:' })}</span>
+              <select
+                id="qmap-manual-city"
+                className="input-select"
+                style={{ width: 'auto', minWidth: 160 }}
+                defaultValue=""
+                onChange={(e) => {
+                  if (e.target.value) applyManualCity(e.target.value);
+                }}
+              >
+                <option value="">{t(lang, { fr: 'Choisir…', ar: 'اختر…', en: 'Select…' })}</option>
+                {MOROCCO_CITY_PRESETS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {lang === 'ar' ? c.ar : lang === 'en' ? c.en : c.fr}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
+      </div>
+
       <div className="map-toolbar">
         <div>
           <label className="field-label" htmlFor="qmap-search">
@@ -362,7 +879,13 @@ export default function QadirinMap({
         </div>
         <div>
           <label className="field-label" htmlFor="qmap-region">{t(lang, { fr: 'Région', ar: 'الجهة', en: 'Region' })}</label>
-          <select id="qmap-region" className="input-select" value={regionFilter} onChange={(e) => { setRegionFilter(e.target.value); if (e.target.value !== 'ALL') setScope('all'); }}>
+          <select
+            id="qmap-region"
+            className="input-select"
+            value={regionFilter}
+            disabled={Boolean(gpsPos)}
+            onChange={(e) => { setRegionFilter(e.target.value); if (e.target.value !== 'ALL') setScope('all'); }}
+          >
             <option value="ALL">{t(lang, { fr: 'Toutes (12)', ar: 'الكل (12)', en: 'All regions (12)' })}</option>
             {regions.map((r) => (
               <option key={r.code} value={r.code}>{lang === 'ar' ? r.nameAr : r.nameFr}</option>
@@ -372,10 +895,10 @@ export default function QadirinMap({
         <div>
           <span className="field-label">{t(lang, { fr: 'Zone rapide', ar: 'منطقة سريعة', en: 'Quick area' })}</span>
           <div className="seg-group-light" role="group" aria-label="Area" style={{ flexWrap: 'wrap' }}>
-            <button type="button" className="seg-btn" aria-pressed={scope === 'drt'} onClick={() => { setScope('drt'); setRegionFilter('ALL'); }}>Drâa-Tafilalet</button>
-            <button type="button" className="seg-btn" aria-pressed={scope === 'rsk'} onClick={() => { setScope('rsk'); setRegionFilter('ALL'); }}>Rabat-Salé</button>
-            <button type="button" className="seg-btn" aria-pressed={scope === 'tta'} onClick={() => { setScope('tta'); setRegionFilter('ALL'); }}>Tangier</button>
-            <button type="button" className="seg-btn" aria-pressed={scope === 'all'} onClick={() => setScope('all')}>{t(lang, { fr: 'Maroc', ar: 'المغرب', en: 'Morocco' })}</button>
+            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'drt'} onClick={() => { clearGps(); setScope('drt'); setRegionFilter('ALL'); }}>Drâa-Tafilalet</button>
+            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'rsk'} onClick={() => { clearGps(); setScope('rsk'); setRegionFilter('ALL'); }}>Rabat-Salé</button>
+            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'tta'} onClick={() => { clearGps(); setScope('tta'); setRegionFilter('ALL'); }}>Tangier</button>
+            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'all'} onClick={() => { clearGps(); setScope('all'); }}>{t(lang, { fr: 'Maroc', ar: 'المغرب', en: 'Morocco' })}</button>
           </div>
         </div>
       </div>
@@ -398,38 +921,92 @@ export default function QadirinMap({
           <div className="panel">{renderDetail(selected)}</div>
         ) : (
           <div className="panel-flush">
-            {filtered.slice(0, 40).map((s) => {
-              const rep = latestReportByStructure.get(s.id);
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  className="rights-row"
-                  style={{ width: '100%', background: 'transparent', border: 0, borderBottom: '1px solid var(--border)', textAlign: 'start', cursor: 'pointer' }}
-                  onClick={() => {
-                    setSelected(s);
-                    setShowReportForm(false);
-                    setReportSaved(false);
-                  }}
-                >
-                  <div>
-                    <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span className="dot" style={{ backgroundColor: CAT_COLORS[s.category] }} aria-hidden="true" />
-                      {lang === 'ar' ? s.nameAr : s.nameFr}
-                    </h3>
-                    <p className="rights-meta">{s.city || s.province} · {t(lang, UI.categories[s.category])}</p>
-                    {s.phone && <p className="rights-meta tabular">{s.phone}</p>}
+            {filtered.length === 0 && gpsPos ? (
+              <div className="nearby-empty">
+                <p style={{ margin: 0, fontWeight: 700 }}>
+                  {t(lang, {
+                    fr: `Aucun centre dans un rayon de ${radiusKm} km.`,
+                    ar: `لا يوجد أي مركز داخل نطاق ${radiusKm} كم.`,
+                    en: `No center found within ${radiusKm} km.`,
+                  })}
+                </p>
+                {nearestFallbackHint && (
+                  <p className="rights-meta" style={{ margin: 0 }}>
+                    {t(lang, {
+                      fr: `Le centre le plus proche est à ${formatDistance(nearestFallbackHint.km, lang)}.`,
+                      ar: `أقرب مركز يبعد ${formatDistance(nearestFallbackHint.km, lang)}.`,
+                      en: `Closest center is ${formatDistance(nearestFallbackHint.km, lang)} away.`,
+                    })}
+                  </p>
+                )}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>
+                  {radiusKm < 100 && (
+                    <button type="button" className="btn-primary" onClick={() => setRadiusKm(radiusKm < 50 ? 50 : 100)}>
+                      {t(lang, {
+                        fr: `Élargir à ${radiusKm < 50 ? 50 : 100} km`,
+                        ar: `توسيع إلى ${radiusKm < 50 ? 50 : 100} كم`,
+                        en: `Expand to ${radiusKm < 50 ? 50 : 100} km`,
+                      })}
+                    </button>
+                  )}
+                  <button type="button" className="btn-secondary" onClick={() => setShowNearestFallback(true)}>
+                    {t(lang, { fr: 'Afficher les 5 plus proches', ar: 'إظهار أقرب 5 مراكز', en: 'Show 5 closest' })}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              filtered.slice(0, 40).map((s) => {
+                const rep = latestReportByStructure.get(s.id);
+                const distKm = distanceById.get(s.id);
+                return (
+                  <div
+                    key={s.id}
+                    className="rights-row"
+                    style={{ borderBottom: '1px solid var(--border)', alignItems: 'center' }}
+                  >
+                    <button
+                      type="button"
+                      style={{ background: 'transparent', border: 0, padding: 0, textAlign: 'start', cursor: 'pointer', color: 'inherit' }}
+                      onClick={() => {
+                        setSelected(s);
+                        setShowReportForm(false);
+                        setReportSaved(false);
+                      }}
+                    >
+                      <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <span className="dot" style={{ backgroundColor: CAT_COLORS[s.category] }} aria-hidden="true" />
+                        {lang === 'ar' ? s.nameAr : s.nameFr}
+                      </h3>
+                      <p className="rights-meta">{s.city || s.province} · {t(lang, UI.categories[s.category])}</p>
+                      {s.phone && <p className="rights-meta tabular">{s.phone}</p>}
+                    </button>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', justifyContent: 'flex-end' }}>
+                      {distKm !== undefined && (
+                        <span className="dist-badge tabular">
+                          {formatDistance(distKm, lang, s.coordQuality !== 'gps_exact')}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        style={{ padding: '0.35rem 0.6rem', fontSize: 'var(--text-xs)' }}
+                        onClick={() => openDirections(s)}
+                      >
+                        <Navigation size={13} aria-hidden="true" />
+                        {t(lang, { fr: 'Itinéraire', ar: 'كيف أصل؟', en: 'Route' })}
+                      </button>
+                      <span className={`status-cell ${rep?.status === 'verified' ? 'status-ok' : rep?.status === 'declared' ? 'status-warn' : 'status-miss'}`}>
+                        {rep?.status === 'verified'
+                          ? t(lang, { fr: 'Vérifié', ar: 'مؤكد', en: 'Verified' })
+                          : rep?.status === 'declared'
+                          ? t(lang, { fr: 'Déclaré', ar: 'مصرّح به', en: 'Reported' })
+                          : t(lang, { fr: 'Signaler', ar: 'بلّغ', en: 'Report' })}
+                      </span>
+                    </div>
                   </div>
-                  <span className={`status-cell ${rep?.status === 'verified' ? 'status-ok' : rep?.status === 'declared' ? 'status-warn' : 'status-miss'}`}>
-                    {rep?.status === 'verified'
-                      ? t(lang, { fr: 'Vérifié', ar: 'مؤكد', en: 'Verified' })
-                      : rep?.status === 'declared'
-                      ? t(lang, { fr: 'Déclaré', ar: 'مصرّح به', en: 'Reported' })
-                      : t(lang, { fr: 'Signaler', ar: 'بلّغ', en: 'Report' })}
-                  </span>
-                </button>
-              );
-            })}
+                );
+              })
+            )}
           </div>
         )
       ) : (
@@ -440,26 +1017,74 @@ export default function QadirinMap({
           <aside className="map-inspector" aria-live="polite">
             {selected ? renderDetail(selected) : (
               <div>
-                <h2 className="section-title">{t(lang, { fr: 'Résultats', ar: 'النتائج', en: 'Results' })} ({filtered.length})</h2>
-                {filtered.slice(0, 35).map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className="inspector-list-item"
-                    onClick={() => {
-                      setSelected(s);
-                      setShowReportForm(false);
-                      setReportSaved(false);
-                      mapRef.current?.setView([s.lat, s.lon], 13, { animate: true });
-                    }}
-                  >
-                    <span className="dot" style={{ backgroundColor: CAT_COLORS[s.category], marginTop: 6 }} aria-hidden="true" />
-                    <div>
-                      <strong>{lang === 'ar' ? s.nameAr : s.nameFr}</strong>
-                      <span>{s.city || s.province}</span>
+                <h2 className="section-title">
+                  {gpsPos
+                    ? t(lang, { fr: 'Centres proches', ar: 'المراكز القريبة', en: 'Nearby centers' })
+                    : t(lang, { fr: 'Résultats', ar: 'النتائج', en: 'Results' })}{' '}
+                  ({filtered.length})
+                </h2>
+                {filtered.length === 0 && gpsPos ? (
+                  <div className="nearby-empty" style={{ padding: '1rem 0.25rem' }}>
+                    <p style={{ margin: 0, fontWeight: 700, fontSize: 'var(--text-sm)' }}>
+                      {t(lang, {
+                        fr: `Aucun centre dans ${radiusKm} km.`,
+                        ar: `لا يوجد مركز داخل ${radiusKm} كم.`,
+                        en: `No center within ${radiusKm} km.`,
+                      })}
+                    </p>
+                    {nearestFallbackHint && (
+                      <p className="rights-meta" style={{ margin: 0 }}>
+                        {t(lang, {
+                          fr: `Plus proche : ${formatDistance(nearestFallbackHint.km, lang)}.`,
+                          ar: `الأقرب على بعد ${formatDistance(nearestFallbackHint.km, lang)}.`,
+                          en: `Closest: ${formatDistance(nearestFallbackHint.km, lang)}.`,
+                        })}
+                      </p>
+                    )}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', justifyContent: 'center' }}>
+                      {radiusKm < 100 && (
+                        <button type="button" className="btn-primary" onClick={() => setRadiusKm(radiusKm < 50 ? 50 : 100)}>
+                          {t(lang, {
+                            fr: `${radiusKm < 50 ? 50 : 100} km`,
+                            ar: `${radiusKm < 50 ? 50 : 100} كم`,
+                            en: `${radiusKm < 50 ? 50 : 100} km`,
+                          })}
+                        </button>
+                      )}
+                      <button type="button" className="btn-secondary" onClick={() => setShowNearestFallback(true)}>
+                        {t(lang, { fr: '5 plus proches', ar: 'أقرب 5', en: '5 closest' })}
+                      </button>
                     </div>
-                  </button>
-                ))}
+                  </div>
+                ) : (
+                  filtered.slice(0, 35).map((s) => {
+                    const distKm = distanceById.get(s.id);
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className="inspector-list-item"
+                        onClick={() => {
+                          setSelected(s);
+                          setShowReportForm(false);
+                          setReportSaved(false);
+                          if (!gpsPos) {
+                            mapRef.current?.setView([s.lat, s.lon], 13, { animate: true });
+                          }
+                        }}
+                      >
+                        <span className="dot" style={{ backgroundColor: CAT_COLORS[s.category], marginTop: 6 }} aria-hidden="true" />
+                        <div style={{ flex: 1 }}>
+                          <strong>{lang === 'ar' ? s.nameAr : s.nameFr}</strong>
+                          <span>
+                            {s.city || s.province}
+                            {distKm !== undefined && ` · ${formatDistance(distKm, lang, s.coordQuality !== 'gps_exact')}`}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
               </div>
             )}
           </aside>

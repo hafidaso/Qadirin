@@ -20,7 +20,7 @@ export interface QadirinLiveState {
 export const DEMO_PASSPORT: SharedPassport = {
   id: 'qdr-hiba-01',
   createdAt: '2026-12-21T09:15:00Z',
-  candidateDisplayName: 'Hiba (Ouarzazate)',
+  candidateDisplayName: 'Hiba',
   city: 'Ouarzazate',
   diplomaLabel: 'Bac+1 · Faculté Polydisciplinaire de Ouarzazate',
   skills: ['Excel', 'Gestion administrative', 'Communication écrite'],
@@ -54,6 +54,7 @@ export const DEMO_PASSPORT: SharedPassport = {
     targetJob: 'Assistante administrative',
     targetCity: 'Ouarzazate',
     workMode: 'hybrid',
+    showToCompanies: false,
     wantsAssociationHelp: false,
     allowStatistics: false,
     showNeedsInCv: false,
@@ -158,7 +159,7 @@ const DEFAULT_STATE: QadirinLiveState = {
 export const DEMO_USERS: Record<AccountRole, CurrentUser> = {
   jeune: {
     role: 'jeune',
-    name: 'Hiba (Accès direct)',
+    name: 'Hiba',
     org: 'Ouarzazate · Drâa-Tafilalet',
     regionCode: 'DRT',
     email: 'hiba@demo.qadirin.ma',
@@ -196,12 +197,13 @@ export const DEMO_USERS: Record<AccountRole, CurrentUser> = {
 // Earlier versions saved the visitor's own passport over the demo one: give it back its own identity.
 function splitFromDemo(passports: SharedPassport[]): SharedPassport[] {
   const identity = (p: SharedPassport) =>
-    JSON.stringify([p.candidateDisplayName, p.city, p.diplomaLabel, p.skills, p.needs]);
-  return passports.flatMap((p) =>
-    p.id === DEMO_PASSPORT.id && !p.origin && identity(p) !== identity(DEMO_PASSPORT)
-      ? [{ ...p, id: `qdr-${Date.now().toString(36)}`, origin: 'mine' as const }, DEMO_PASSPORT]
-      : [p]
-  );
+    JSON.stringify([p.candidateDisplayName.replace(' (Ouarzazate)', ''), p.city, p.diplomaLabel, p.skills, p.needs]);
+  return passports.flatMap((p) => {
+    // A demo passport with a profile was saved by this version: edits made in Hiba's demo account stay there.
+    if (p.id !== DEMO_PASSPORT.id || p.origin || p.profile) return [p];
+    if (identity(p) === identity(DEMO_PASSPORT)) return [{ ...p, candidateDisplayName: DEMO_PASSPORT.candidateDisplayName, profile: DEMO_PASSPORT.profile }];
+    return [{ ...p, id: `qdr-${Date.now().toString(36)}`, origin: 'mine' as const }, DEMO_PASSPORT];
+  });
 }
 
 function loadInitial(): QadirinLiveState {
@@ -240,6 +242,10 @@ export function useQadirinStore() {
           : [passport, ...prev.passports],
       };
     });
+  }, []);
+
+  const removePassport = useCallback((id: string) => {
+    setState((prev) => ({ ...prev, passports: prev.passports.filter((p) => p.id !== id) }));
   }, []);
 
   const importPassport = useCallback((passport: SharedPassport) => {
@@ -329,6 +335,7 @@ export function useQadirinStore() {
   return {
     state,
     addOrUpdatePassport,
+    removePassport,
     importPassport,
     respondToPassport,
     submitReport,

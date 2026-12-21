@@ -1,19 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Briefcase,
-  Building2,
   Contrast,
-  Database,
   FileText,
-  HeartHandshake,
   Home,
-  Landmark,
+  LogIn,
+  LogOut,
   Map as MapIcon,
   MessageSquare,
   QrCode,
   UserRound,
   VolumeX,
-  Wifi,
   WifiOff,
 } from 'lucide-react';
 import {
@@ -24,13 +21,17 @@ import {
   metadata,
   regionalStats,
 } from './data/qadirinData';
-import { DEMO_USERS, useQadirinStore } from './store/useQadirinStore';
-import type { AccountRole, CurrentUser, FontScale, Lang, PublishedOffer } from './types';
+import { useAccount } from './store/useAccount';
+import { DEMO_PASSPORT, DEMO_USERS, useQadirinStore } from './store/useQadirinStore';
+import { profileOf } from './utils/cv';
+import type { AccountRole, CurrentUser, FontScale, Lang, PublishedOffer, SharedPassport } from './types';
 import { UI, t } from './i18n';
 import { playNaturalTts, stopAllSpeech, type TtsEngineStatus } from './utils/ttsPlayer';
 import { decodePassport } from './utils/passportLink';
-import { getOfflineCacheInfo } from './utils/offlineCache';
-import RoleGateway from './components/RoleGateway';
+import LandingView, { LANDING_LINKS, type LandingSection } from './components/LandingView';
+import LoginView from './components/LoginView';
+import OrganisationView from './components/OrganisationView';
+import DeleteAccount from './components/DeleteAccount';
 import JeuneHomeView from './components/JeuneHomeView';
 import QadirinMap from './components/QadirinMap';
 import CvView from './components/CvView';
@@ -67,6 +68,10 @@ interface ParsedRoute {
   role: AccountRole | null;
   jeuneTab: JeuneTab;
   passportId?: string;
+  login?: boolean;
+  organisation?: boolean;
+  account?: boolean;
+  section?: LandingSection;
 }
 
 function parseHash(hash: string): ParsedRoute {
@@ -75,6 +80,11 @@ function parseHash(hash: string): ParsedRoute {
   const parts = clean.split('/').filter(Boolean);
   const head = parts[0]?.toLowerCase();
 
+  if (head === 'connexion' || head === 'login') return { role: null, jeuneTab: 'home', login: true };
+  if (head === 'compte') return { role: null, jeuneTab: 'home', account: true };
+  if (head === 'organisation') return { role: null, jeuneTab: 'home', organisation: true };
+  const section = LANDING_LINKS.find((l) => l.id === head)?.id;
+  if (section) return { role: null, jeuneTab: 'home', section };
   if (head === 'passport' && parts[1]) {
     return { role: 'employer', jeuneTab: 'home', passportId: parts[1] };
   }
@@ -135,6 +145,7 @@ export default function App() {
   const {
     state,
     addOrUpdatePassport,
+    removePassport,
     importPassport,
     respondToPassport,
     submitReport,
@@ -142,6 +153,7 @@ export default function App() {
     publishOffer,
     markSyncedNow,
   } = useQadirinStore();
+  const session = useAccount();
 
   const initialRoute = parseHash(window.location.hash);
 
@@ -171,7 +183,9 @@ export default function App() {
   const [ttsStatus, setTtsStatus] = useState<TtsEngineStatus>('idle');
   const isSpeaking = ttsStatus !== 'idle';
   const [isOnline, setIsOnline] = useState<boolean>(() => navigator.onLine);
-  const [cacheInfo] = useState(() => getOfflineCacheInfo());
+  const [publicRoute, setPublicRoute] = useState(initialRoute);
+  // Hiba's demo account and the visitor's own account share the same pages but never the same passport.
+  const [isYouthDemo, setIsYouthDemo] = useState(() => sessionStorage.getItem('qadirin_demo') === '1');
 
   useEffect(() => {
     const onUp = () => setIsOnline(true);
@@ -209,6 +223,7 @@ export default function App() {
         if (prev?.role === r.role) return prev;
         return DEMO_USERS[r.role];
       });
+      setPublicRoute(r);
       setJeuneTab(r.jeuneTab);
       setPassportToken(r.passportId);
       window.scrollTo({ top: 0 });
@@ -240,95 +255,117 @@ export default function App() {
     stopSpeech();
   }, [user, jeuneTab, lang, stopSpeech]);
 
-  const enterRole = (role: AccountRole, customEmail?: string) => {
-    const base = DEMO_USERS[role];
-    setUser(customEmail ? { ...base, email: customEmail, name: customEmail.split('@')[0] } : base);
-    if (role === 'jeune') setJeuneTab('home');
+  const enterRole = (role: AccountRole, demo: boolean) => {
+    setIsYouthDemo(role === 'jeune' && demo);
+    sessionStorage.setItem('qadirin_demo', role === 'jeune' && demo ? '1' : '0');
     window.location.hash = ROLE_PATHS[role];
   };
 
-  const pendingReports = state.reports.filter((r) => r.status === 'declared').length;
-  const myPassport = state.passports.find((p) => p.origin === 'mine');
+  const ownPassport = state.passports.find((p) => p.origin === 'mine');
+  const inAccount = !isYouthDemo && session.signedIn && (!session.account || session.account.role === 'person');
+  const myPassport = isYouthDemo
+    ? state.passports.find((p) => p.id === DEMO_PASSPORT.id)
+    : inAccount
+    ? session.passport
+    : ownPassport;
+  // Until the account has loaded, an empty form could overwrite saved answers.
+  const accountPending = !isYouthDemo && session.loadState !== 'ready';
+  const saveMyPassport = (p: SharedPassport): Promise<boolean> => {
+    if (inAccount) return session.savePassport(p);
+    addOrUpdatePassport(p);
+    return Promise.resolve(true);
+  };
+  const [importCount, setImportCount] = useState(0);
+  const [saveFailed, setSaveFailed] = useState(false);
+
+  // Consents given for this device only are asked again before anything is shared from an account.
+  const moveToAccount = async (p: SharedPassport) => {
+    const profile = { ...profileOf(p), showToCompanies: false, wantsAssociationHelp: false, allowStatistics: false };
+    const ok = await session.savePassport({ ...p, profile });
+    setSaveFailed(!ok);
+    setImportCount((n) => n + 1);
+    if (ok) removePassport(p.id);
+  };
+
+  const openAccount = () => {
+    session.endRecovery();
+    setIsYouthDemo(false);
+    sessionStorage.setItem('qadirin_demo', '0');
+    window.location.hash = '#/compte';
+  };
+  const { recovering, account } = session;
+  const accountHome = account && (account.role === 'person' ? '#/jeune' : '#/organisation');
+  const inOrganisation = !user && publicRoute.organisation && account && account.role !== 'person';
+
+  useEffect(() => {
+    if (recovering) window.location.hash = '#/connexion';
+    else if (window.location.hash === '#/compte' && accountHome) window.location.replace(accountHome);
+  }, [recovering, accountHome, publicRoute]);
+
+  const eraseAccount = async () => {
+    const ok = await session.deleteAccount();
+    if (ok) window.location.hash = '#/';
+    return ok;
+  };
+
+  const leave = async (e: React.MouseEvent) => {
+    if (!inAccount && !inOrganisation) return;
+    e.preventDefault();
+    await session.signOut();
+    window.location.hash = '#/connexion';
+  };
   const sharedPassports = state.passports.filter((p) => p.shareEnabled);
   // Shown on the very first render, before importPassport has stored it.
   const employerPassports =
     linkedPassport && !state.passports.some((p) => p.id === linkedPassport.id)
       ? [linkedPassport, ...sharedPassports]
       : sharedPassports;
-  const pendingPassports = sharedPassports.length;
 
   const applyWithPassport = (offer: PublishedOffer) => {
     if (!myPassport?.shareEnabled) return;
-    addOrUpdatePassport({
+    void saveMyPassport({
       ...myPassport,
       appliedOfferIds: [...(myPassport.appliedOfferIds ?? []), offer.id],
-    });
+    }).then((ok) => setSaveFailed(!ok));
   };
 
-  const accountMenu: {
-    role: AccountRole;
-    href: string;
-    icon: typeof UserRound;
-    label: { fr: string; ar: string; en: string };
-    count?: number;
-  }[] = [
-    {
-      role: 'jeune',
-      href: ROLE_PATHS.jeune,
-      icon: UserRound,
-      label: { fr: 'Jeune (Hiba)', ar: 'حساب هبة', en: 'Youth (Hiba)' },
-    },
-    {
-      role: 'employer',
-      href: ROLE_PATHS.employer,
-      icon: Building2,
-      label: { fr: 'Employeur', ar: 'الشركة', en: 'Employer' },
-      count: pendingPassports,
-    },
-    {
-      role: 'association',
-      href: ROLE_PATHS.association,
-      icon: HeartHandshake,
-      label: { fr: 'Association / COAPH', ar: 'الجمعية / COAPH', en: 'Association / COAPH' },
-      count: pendingReports,
-    },
-    {
-      role: 'decider',
-      href: ROLE_PATHS.decider,
-      icon: Landmark,
-      label: { fr: 'Décideur', ar: 'صانع القرار', en: 'Policymaker' },
-    },
-    {
-      role: 'opendata',
-      href: ROLE_PATHS.opendata,
-      icon: Database,
-      label: { fr: 'data.gov.ma', ar: 'data.gov.ma', en: 'data.gov.ma' },
-    },
-  ];
+  const isDemo = !inOrganisation && (user?.role !== 'jeune' || isYouthDemo);
+  const accountName = inOrganisation
+    ? account.org_name
+    : user?.role === 'jeune' && !isYouthDemo ? myPassport?.candidateDisplayName ?? t(lang, UI.roles.jeune.title) : user?.name;
+
+  const accountStatus =
+    session.loadState === 'error' ? (
+      <div className="panel" role="alert">
+        <p style={{ marginTop: 0 }}>{t(lang, { fr: 'Votre compte n’a pas pu être chargé. Vérifiez votre connexion.', ar: 'تعذّر تحميل حسابك. تحقق من الاتصال.', en: 'Your account could not be loaded. Check your connection.' })}</p>
+        <button type="button" className="btn-secondary" onClick={session.retry}>{t(lang, { fr: 'Réessayer', ar: 'إعادة المحاولة', en: 'Try again' })}</button>
+      </div>
+    ) : (
+      <p role="status">{t(lang, { fr: 'Chargement de votre compte…', ar: 'جارٍ تحميل حسابك…', en: 'Loading your account…' })}</p>
+    );
 
   return (
     <div>
-      <a href="#main-content" className="skip-link">
+      <a
+        href="#main-content"
+        className="skip-link"
+        onClick={(e) => {
+          // The hash is the router: following this link would leave the current page.
+          e.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+      >
         {t(lang, UI.skipToContent)}
       </a>
 
       <div className="a11y-strip" role="region" aria-label="Accessibilité et langue">
         <div className="a11y-strip-inner">
-          <div className="a11y-source" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', alignItems: 'center' }}>
-            <span>{t(lang, UI.openDataNotice)}</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', opacity: 0.9 }}>
-              {isOnline ? <Wifi size={13} aria-hidden="true" /> : <WifiOff size={13} aria-hidden="true" />}
-              {!isOnline
-                ? t(lang, { fr: 'Mode hors ligne actif', ar: 'وضع بدون أنترنت مفعّل', en: 'Offline mode active' })
-                : cacheInfo.saved
-                ? t(lang, {
-                    fr: `Sauvé hors ligne (${Math.max(1, Math.round(cacheInfo.sizeKb / 102.4) / 10)} Mo)`,
-                    ar: `محفوظ بدون أنترنت (${Math.max(1, Math.round(cacheInfo.sizeKb / 102.4) / 10)} Mo)`,
-                    en: `Saved offline (${Math.max(1, Math.round(cacheInfo.sizeKb / 102.4) / 10)} MB)`,
-                  })
-                : t(lang, { fr: 'En ligne', ar: 'متصل', en: 'Online' })}
-            </span>
-          </div>
+          {!isOnline && (
+            <div className="a11y-source" role="status">
+              <WifiOff size={13} aria-hidden="true" />
+              {t(lang, { fr: 'Mode hors ligne', ar: 'وضع بدون أنترنت', en: 'Offline mode' })}
+            </div>
+          )}
           <div className="a11y-controls">
             <div className="seg-group" role="group" aria-label="Langue">
               <button type="button" className="seg-btn" aria-pressed={lang === 'fr'} onClick={() => setLang('fr')}>FR</button>
@@ -372,32 +409,38 @@ export default function App() {
             </span>
           </a>
 
-          <nav className="main-nav" aria-label={t(lang, { fr: 'Comptes et accès directs', ar: 'الدخول للحسابات', en: 'Accounts and direct links' })}>
-            {accountMenu.map(({ role, href, icon: Icon, label, count }) => {
-              const active = user?.role === role;
-              return (
-                <a
-                  key={role}
-                  href={href}
-                  className={`nav-tab ${active ? 'is-active' : ''}`}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  <Icon size={16} aria-hidden="true" />
-                  <span>{t(lang, label)}</span>
-                  {typeof count === 'number' && count > 0 && (
-                    <span className="nav-count tabular" aria-label={`${count}`}>
-                      {count}
-                    </span>
-                  )}
-                </a>
-              );
-            })}
-          </nav>
+          {user || inOrganisation ? (
+            <div className="account-bar">
+              <span className="account-name">
+                <UserRound size={16} aria-hidden="true" />
+                <span>{accountName}</span>
+                {isDemo && <span className="status-cell status-miss">{t(lang, { fr: 'Démo', ar: 'تجريبي', en: 'Demo' })}</span>}
+              </span>
+              <a href="#/connexion" className="btn-secondary" onClick={(e) => void leave(e)}>
+                <LogOut size={16} className="flip-rtl" aria-hidden="true" />
+                {t(lang, { fr: 'Quitter', ar: 'خروج', en: 'Sign out' })}
+              </a>
+            </div>
+          ) : (
+            <>
+              <nav className="main-nav" aria-label={t(lang, { fr: 'Menu principal', ar: 'القائمة الرئيسية', en: 'Main menu' })}>
+                {LANDING_LINKS.map(({ id, label }) => (
+                  <a key={id} href={`#/${id}`} className={`nav-tab ${publicRoute.section === id ? 'is-active' : ''}`}>
+                    {t(lang, label)}
+                  </a>
+                ))}
+              </nav>
+              <a href={accountHome ?? '#/connexion'} className="btn-primary header-login" aria-current={publicRoute.login ? 'page' : undefined}>
+                <LogIn size={17} className="flip-rtl" aria-hidden="true" />
+                {accountHome ? t(lang, { fr: 'Mon espace', ar: 'حسابي', en: 'My space' }) : t(lang, { fr: 'Connexion', ar: 'تسجيل الدخول', en: 'Sign in' })}
+              </a>
+            </>
+          )}
         </div>
 
         {user?.role === 'jeune' && (
           <div className="sub-nav-wrap desktop-sub-nav">
-            <nav className="sub-nav" aria-label={t(lang, { fr: 'Navigation Espace Jeune', ar: 'أقسام حساب هبة', en: 'Youth workspace navigation' })}>
+            <nav className="sub-nav" aria-label={t(lang, { fr: 'Navigation Espace Jeune', ar: 'أقسام حسابي', en: 'Youth workspace navigation' })}>
               <a href={JEUNE_TAB_PATHS.home} className={`sub-tab ${jeuneTab === 'home' ? 'is-active' : ''}`} aria-current={jeuneTab === 'home' ? 'page' : undefined}>
                 <Home size={15} aria-hidden="true" />
                 <span>{t(lang, { fr: 'Accueil', ar: 'الرئيسية', en: 'Home' })}</span>
@@ -432,15 +475,44 @@ export default function App() {
       </header>
 
       {!user ? (
-        <RoleGateway
-          lang={lang}
-          pendingReports={pendingReports}
-          pendingPassports={pendingPassports}
-          onEnterRole={enterRole}
-          onSpeak={() => speakClip('welcome_gateway', t(lang, { fr: 'Bienvenue sur Qadirin. Les droits existent, nous les rendons atteignables.', ar: 'مرحبًا بكم في قادرين. الحقوق موجودة، ونحن نجعلها في المتناول.', en: 'Welcome to Qadirin. Rights exist, and we make them reachable.' }))}
-        />
+        inOrganisation ? (
+          <main id="main-content" tabIndex={-1} className="workspace">
+            <OrganisationView lang={lang} account={account} />
+            <DeleteAccount lang={lang} onDelete={eraseAccount} />
+          </main>
+        ) : (publicRoute.account || publicRoute.organisation) && session.loadState !== 'ready' ? (
+          <main id="main-content" tabIndex={-1} className="workspace">{accountStatus}</main>
+        ) : publicRoute.login || publicRoute.account || publicRoute.organisation ? (
+          <LoginView
+            lang={lang}
+            hasProfile={Boolean(ownPassport)}
+            accountEmail={session.email}
+            recovering={recovering}
+            onAccount={openAccount}
+            onEnter={enterRole}
+          />
+        ) : (
+          <LandingView lang={lang} section={publicRoute.section} onSpeak={speak} />
+        )
       ) : (
-        <main id="main-content" className={`workspace ${user.role === 'jeune' ? 'has-mobile-bar' : ''}`}>
+        <main id="main-content" tabIndex={-1} className={`workspace ${user.role === 'jeune' ? 'has-mobile-bar' : ''}`}>
+          {user.role === 'jeune' && saveFailed && (
+            <p className="caveat-note warn" role="alert">
+              {t(lang, { fr: 'Votre dernier changement n’est pas enregistré. Vérifiez votre connexion et recommencez.', ar: 'لم يُحفظ آخر تغيير. تحقق من الاتصال وأعد المحاولة.', en: 'Your last change is not saved. Check your connection and try again.' })}
+            </p>
+          )}
+          {user.role === 'jeune' && (jeuneTab === 'passport' || jeuneTab === 'cv') && accountPending && accountStatus}
+          {user.role === 'jeune' && inAccount && !accountPending && !session.passport && ownPassport && (
+            <div className="panel" style={{ marginBottom: '1.25rem' }}>
+              <h2 className="section-title">
+                {t(lang, { fr: `Un profil est déjà sur cet appareil : ${ownPassport.candidateDisplayName}`, ar: `يوجد ملف محفوظ على هذا الجهاز: ${ownPassport.candidateDisplayName}`, en: `A profile is already on this device: ${ownPassport.candidateDisplayName}` })}
+              </h2>
+              <p style={{ marginTop: 0 }}>{t(lang, { fr: 'Si c’est le vôtre, déplacez-le dans votre compte pour le retrouver partout.', ar: 'إذا كان ملفك، انقله إلى حسابك لتجده على أي جهاز.', en: 'If it is yours, move it to your account to find it anywhere.' })}</p>
+              <button type="button" className="btn-primary" onClick={() => void moveToAccount(ownPassport)}>
+                {t(lang, { fr: 'C’est le mien, le déplacer', ar: 'هذا ملفي، انقله', en: 'It is mine, move it' })}
+              </button>
+            </div>
+          )}
           {user.role === 'jeune' && jeuneTab === 'home' && (
             <JeuneHomeView
               lang={lang}
@@ -455,7 +527,7 @@ export default function App() {
               structures={allStructures}
               regions={regionalStats.regions}
               reports={state.reports}
-              reporterLabel={user.name}
+              reporterLabel={isYouthDemo ? user.name : t(lang, { fr: 'Citoyen(ne)', ar: 'مواطن(ة)', en: 'Citizen' })}
               onSubmitReport={submitReport}
               onSpeakClip={speakClip}
             />
@@ -473,16 +545,21 @@ export default function App() {
           {user.role === 'jeune' && jeuneTab === 'rights' && (
             <RightsGuideView lang={lang} demarches={demarches} onSpeak={(txt) => speakClip('rights_intro', txt)} />
           )}
-          {user.role === 'jeune' && jeuneTab === 'passport' && (
+          {user.role === 'jeune' && jeuneTab === 'passport' && !accountPending && (
             <QrPassportView
+              key={`${isYouthDemo}-${account?.id}-${importCount}`}
+              inAccount={inAccount}
               lang={lang}
               existing={myPassport}
-              onSavePassport={addOrUpdatePassport}
+              onSavePassport={saveMyPassport}
               onSpeakClip={speakClip}
             />
           )}
-          {user.role === 'jeune' && jeuneTab === 'cv' && (
-            <CvView lang={lang} passport={myPassport} onSave={addOrUpdatePassport} />
+          {user.role === 'jeune' && jeuneTab === 'passport' && inAccount && !accountPending && (
+            <DeleteAccount lang={lang} onDelete={eraseAccount} />
+          )}
+          {user.role === 'jeune' && jeuneTab === 'cv' && !accountPending && (
+            <CvView lang={lang} passport={myPassport} onSave={(p) => void saveMyPassport(p).then((ok) => setSaveFailed(!ok))} />
           )}
           {user.role === 'jeune' && jeuneTab === 'assistant' && (
             <DarijaAssistantView lang={lang} onSpeakClip={speakClip} />

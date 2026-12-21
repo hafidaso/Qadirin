@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Mic, Plus, Sparkles, Trash2 } from
 import { ALL_SKILLS, NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 import { AGE_RANGES, EDUCATION_LEVELS, FILLED_BY, LANGUAGES, WORK_MODES } from '../data/profileOptions';
 import { regionalStats } from '../data/qadirinData';
-import { DEMO_PASSPORT } from '../store/useQadirinStore';
 import { extractPassportFromText } from '../utils/claudeClient';
 import { profileOf } from '../utils/cv';
 import { t, type TrText } from '../i18n';
@@ -12,7 +11,8 @@ import type { CandidateProfile, Lang, SharedPassport, WorkExperience } from '../
 interface ProfileFormProps {
   lang: Lang;
   existing?: SharedPassport;
-  onSave: (p: SharedPassport) => void;
+  inAccount: boolean; // saved in the person's account, otherwise on this device only
+  onSave: (p: SharedPassport) => Promise<boolean>;
 }
 
 const STEPS: TrText[] = [
@@ -51,10 +51,11 @@ interface Recognition {
 
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
-export default function ProfileForm({ lang, existing, onSave }: ProfileFormProps) {
+export default function ProfileForm({ lang, existing, inAccount, onSave }: ProfileFormProps) {
   const [form, setForm] = useState<SharedPassport>(() => existing ?? blankPassport());
   const [step, setStep] = useState(0);
-  const [saved, setSaved] = useState(false);
+  const [saveState, setSaveState] = useState<'' | 'saving' | 'saved' | 'failed'>('');
+  const edits = useRef(0);
   const [nameMissing, setNameMissing] = useState(false);
   const [aiText, setAiText] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
@@ -66,7 +67,8 @@ export default function ProfileForm({ lang, existing, onSave }: ProfileFormProps
   const profile = profileOf(form);
   const patch = (p: Partial<SharedPassport>) => {
     setForm((f) => ({ ...f, ...p }));
-    setSaved(false);
+    edits.current += 1;
+    setSaveState('');
   };
   const patchProfile = (p: Partial<CandidateProfile>) => patch({ profile: { ...profile, ...p } });
   const patchExperience = (i: number, p: Partial<WorkExperience>) =>
@@ -84,26 +86,24 @@ export default function ProfileForm({ lang, existing, onSave }: ProfileFormProps
       setTimeout(() => nameRef.current?.focus());
       return false;
     }
-    onSave({
+    const saving = ++edits.current;
+    setSaveState('saving');
+    void onSave({
       ...form,
       candidateDisplayName: form.candidateDisplayName.trim(),
       city: form.city.trim(),
       profile: { ...profile, experiences: profile.experiences.filter((e) => e.role.trim() || e.description.trim()) },
       needResponses: Object.fromEntries(form.needs.map((n) => [n, form.needResponses[n] ?? 'pending'])),
+    }).then((ok) => {
+      // Ignore the answer if the person has typed something since.
+      if (saving === edits.current) setSaveState(ok ? 'saved' : 'failed');
     });
-    setSaved(true);
     return true;
   };
 
   // Every move between steps saves, so the form can be finished later.
   const goTo = (next: number) => {
     if (next !== step && save()) setStep(next);
-  };
-
-  const fillExample = () => {
-    const { candidateDisplayName, city, diplomaLabel, skills, needs, note, profile: example } = DEMO_PASSPORT;
-    patch({ candidateDisplayName, city, diplomaLabel, skills, needs, note, profile: example });
-    setNameMissing(false);
   };
 
   const win = window as unknown as Record<string, (new () => Recognition) | undefined>;
@@ -125,7 +125,8 @@ export default function ProfileForm({ lang, existing, onSave }: ProfileFormProps
       skills: [...new Set([...f.skills, ...out.skills])],
       needs: [...new Set([...f.needs, ...out.needs])],
     }));
-    setSaved(false);
+    edits.current += 1;
+    setSaveState('');
     setAiMessage(
       out.skills.length || out.needs.length
         ? t(lang, { fr: 'Ce qui a été reconnu est coché, ici et à l’étape 5. Vérifiez avant de continuer.', ar: 'وضعنا علامة على ما تعرّفنا عليه، هنا وفي الخطوة 5. راجعه قبل المتابعة.', en: 'What we recognised is ticked, here and in step 5. Please check it before continuing.' })
@@ -192,7 +193,7 @@ export default function ProfileForm({ lang, existing, onSave }: ProfileFormProps
             {select('p-region', { fr: 'Ma région', ar: 'جهتي', en: 'My region' }, profile.regionCode, Object.fromEntries(regionalStats.regions.map((r) => [r.code, { fr: r.nameFr, ar: r.nameAr, en: r.nameFr }])), (v) => patchProfile({ regionCode: v }))}
             {text('p-city', { fr: 'Ma ville ou mon village', ar: 'مدينتي أو قريتي', en: 'My town or village' }, form.city, 60, (v) => patch({ city: v }))}
             <div>
-              <label className="field-label" htmlFor="p-phone">{t(lang, { fr: 'Mon téléphone (affiché seulement sur mon CV)', ar: 'هاتفي (يظهر فقط في سيرتي الذاتية)', en: 'My phone (shown only on my CV)' })}</label>
+              <label className="field-label" htmlFor="p-phone">{t(lang, { fr: 'Mon téléphone (jamais montré aux entreprises, sauf sur votre CV)', ar: 'هاتفي (لا يظهر للشركات إلا في سيرتك الذاتية)', en: 'My phone (never shown to companies, except on your CV)' })}</label>
               <input id="p-phone" type="tel" dir="ltr" autoComplete="tel" className="input-text" value={profile.phone} maxLength={20} onChange={(e) => patchProfile({ phone: e.target.value })} />
             </div>
           </>
@@ -293,21 +294,30 @@ export default function ProfileForm({ lang, existing, onSave }: ProfileFormProps
         {step === LAST && (
           <>
             <p className="caveat-note" style={{ margin: 0 }}>
-              {t(lang, {
-                fr: 'Aujourd’hui, tout reste sur cet appareil : rien n’est envoyé à une association ni au ministère. Vos choix 2 et 3 vous seront redemandés avant tout envoi.',
-                ar: 'حاليًا يبقى كل شيء على هذا الجهاز: لا يُرسل أي شيء إلى الجمعيات أو الوزارة. سنسألك مجددًا عن الاختيارين 2 و3 قبل أي إرسال.',
-                en: 'For now everything stays on this device: nothing is sent to associations or the ministry. We will ask you again about choices 2 and 3 before sending anything.',
-              })}
+              {inAccount
+                ? t(lang, {
+                    fr: 'Rien n’est coché d’avance. Vous pouvez changer d’avis ici à tout moment, puis enregistrer.',
+                    ar: 'لا يوجد أي اختيار مسبق. يمكنك تغيير رأيك هنا في أي وقت ثم الحفظ.',
+                    en: 'Nothing is ticked in advance. You can change your mind here at any time, then save.',
+                  })
+                : t(lang, {
+                    fr: 'Sans compte, tout reste sur cet appareil : rien n’est envoyé à une association ni au ministère. Ces choix vous seront redemandés si vous créez un compte.',
+                    ar: 'بدون حساب يبقى كل شيء على هذا الجهاز: لا يُرسل أي شيء إلى الجمعيات أو الوزارة. سنسألك مجددًا عن هذه الاختيارات إذا أنشأت حسابًا.',
+                    en: 'Without an account everything stays on this device: nothing is sent to associations or the ministry. We will ask you again about these choices if you create an account.',
+                  })}
             </p>
             <div>
               {check('companies', form.shareEnabled, () => patch({ shareEnabled: !form.shareEnabled }),
-                t(lang, { fr: '1. Entreprises : autoriser le partage de mon passeport', ar: '1. الشركات: أسمح بمشاركة جوازي', en: '1. Companies: allow sharing my passport' }),
+                t(lang, { fr: 'Mon lien : je peux partager mon passeport moi-même', ar: 'رابطي: يمكنني مشاركة جوازي بنفسي', en: 'My link: I can share my passport myself' }),
                 t(lang, { fr: 'Le lien contient votre nom, ville, formation, compétences et besoins, jamais votre téléphone ni votre âge. Vous pouvez arrêter ici, mais un lien déjà envoyé reste lisible par la personne qui l’a reçu.', ar: 'يحتوي الرابط على اسمك ومدينتك وتكوينك ومهاراتك وحاجياتك، دون هاتفك أو عمرك. يمكنك إيقاف المشاركة هنا، لكن من استلم الرابط سابقًا يبقى قادرًا على قراءته.', en: 'The link contains your name, town, education, skills, and needs, never your phone or age. You can stop here, but anyone who already has the link can still read it.' }))}
+              {inAccount && check('directory', profile.showToCompanies, () => patchProfile({ showToCompanies: !profile.showToCompanies }),
+                t(lang, { fr: 'Entreprises : montrer mon profil sans mon nom', ar: 'الشركات: إظهار ملفي دون اسمي', en: 'Companies: show my profile without my name' }),
+                t(lang, { fr: 'Les entreprises vérifiées voient ma région, mes études, mes compétences, mes langues, le travail recherché et mes aménagements utiles. Il faut avoir indiqué son âge (18 ans ou plus).', ar: 'ترى الشركات التي تحققنا منها جهتي ودراستي ومهاراتي ولغاتي والعمل المطلوب والتهيئة اللازمة. يجب تحديد العمر (18 سنة فأكثر).', en: 'Companies we have checked see my region, education, skills, languages, job wanted, and useful adjustments. You must have given your age (18 or over).' }))}
               {check('associations', profile.wantsAssociationHelp, () => patchProfile({ wantsAssociationHelp: !profile.wantsAssociationHelp }),
-                t(lang, { fr: '2. Associations : je souhaite être accompagné(e)', ar: '2. الجمعيات: أرغب في المواكبة والمساعدة', en: '2. Associations: I would like support' }),
-                t(lang, { fr: 'Une association de ma région pourrait voir mon profil et me contacter.', ar: 'يمكن لجمعية في جهتي الاطلاع على ملفي والتواصل معي.', en: 'An association in my region could see my profile and contact me.' }))}
+                t(lang, { fr: 'Associations : je souhaite être accompagné(e)', ar: 'الجمعيات: أرغب في المواكبة والمساعدة', en: 'Associations: I would like support' }),
+                t(lang, { fr: 'Les associations vérifiées de ma région voient mon nom, mon téléphone, ma ville, le travail recherché et mes aménagements utiles.', ar: 'ترى الجمعيات التي تحققنا منها في جهتي اسمي وهاتفي ومدينتي والعمل المطلوب والتهيئة اللازمة.', en: 'Associations we have checked in my region see my name, phone, town, job wanted, and useful adjustments.' }))}
               {check('stats', profile.allowStatistics, () => patchProfile({ allowStatistics: !profile.allowStatistics }),
-                t(lang, { fr: '3. Ministère : compter mes réponses dans les statistiques', ar: '3. الوزارة: احتساب أجوبتي في الإحصائيات', en: '3. Ministry: count my answers in statistics' }),
+                t(lang, { fr: 'Ministère : compter mes réponses dans les statistiques', ar: 'الوزارة: احتساب أجوبتي في الإحصائيات', en: 'Ministry: count my answers in statistics' }),
                 t(lang, { fr: 'Des chiffres seulement, sans nom ni téléphone.', ar: 'أرقام فقط، دون اسم أو هاتف.', en: 'Numbers only, without name or phone.' }))}
             </div>
           </>
@@ -319,10 +329,6 @@ export default function ProfileForm({ lang, existing, onSave }: ProfileFormProps
           <button type="button" className="btn-secondary" onClick={() => goTo(step - 1)}>
             <ArrowLeft size={16} className="flip-rtl" aria-hidden="true" />
             {t(lang, { fr: 'Retour', ar: 'رجوع', en: 'Back' })}
-          </button>
-        ) : !existing ? (
-          <button type="button" className="btn-secondary" onClick={fillExample}>
-            {t(lang, { fr: 'Remplir avec un exemple (Hiba)', ar: 'املأ بمثال (هبة)', en: 'Fill with an example (Hiba)' })}
           </button>
         ) : <span />}
         {step < LAST ? (
@@ -337,9 +343,17 @@ export default function ProfileForm({ lang, existing, onSave }: ProfileFormProps
           </button>
         )}
       </div>
-      {saved && (
+      {saveState === 'failed' && (
+        <p className="caveat-note warn" role="alert">
+          {t(lang, { fr: 'Vos réponses ne sont pas enregistrées. Vérifiez votre connexion, gardez cette page ouverte et réessayez.', ar: 'لم تُحفظ أجوبتك. تحقق من الاتصال، واترك هذه الصفحة مفتوحة، ثم أعد المحاولة.', en: 'Your answers are not saved. Check your connection, keep this page open, and try again.' })}{' '}
+          <button type="button" className="btn-secondary" onClick={save}>{t(lang, { fr: 'Réessayer', ar: 'إعادة المحاولة', en: 'Try again' })}</button>
+        </p>
+      )}
+      {saveState === 'saved' && (
         <div className="feedback-banner" role="status">
-          {step === LAST
+          {inAccount
+            ? t(lang, { fr: 'Enregistré dans votre compte.', ar: 'تم الحفظ في حسابك.', en: 'Saved in your account.' })
+            : step === LAST
             ? form.shareEnabled
               ? t(lang, { fr: 'Enregistré sur cet appareil. Partagez votre passeport avec le code QR ou WhatsApp.', ar: 'تم الحفظ على هذا الجهاز. شارك جوازك عبر كود QR أو واتساب.', en: 'Saved on this device. Share your passport with the QR code or WhatsApp.' })
               : t(lang, { fr: 'Enregistré sur cet appareil. Il n’est pas partagé.', ar: 'تم الحفظ على هذا الجهاز، وهو غير مشارَك.', en: 'Saved on this device. It is not shared.' })

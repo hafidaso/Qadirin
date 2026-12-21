@@ -13,6 +13,7 @@ export const EMPTY_PROFILE: CandidateProfile = {
   targetJob: '',
   targetCity: '',
   workMode: '',
+  showToCompanies: false,
   wantsAssociationHelp: false,
   allowStatistics: false,
   showNeedsInCv: false,
