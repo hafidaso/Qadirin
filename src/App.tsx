@@ -1,13 +1,14 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Accessibility,
+  Bell,
   Briefcase,
+  ChevronDown,
   Menu,
   Volume2,
   Contrast,
   FileText,
   Home,
-  LogIn,
   LogOut,
   Map as MapIcon,
   MessageSquare,
@@ -27,10 +28,12 @@ import { DEMO_PASSPORT, DEMO_USERS, useQadirinStore } from './store/useQadirinSt
 import { profileOf } from './utils/cv';
 import type { AccessibilityReport, AccountRole, CurrentUser, FontScale, Lang, PublishedOffer, SharedPassport } from './types';
 import { UI, t } from './i18n';
+import { MAP_LINK, NAV_MENUS } from './data/navigation';
+import { supabase } from './utils/supabase';
 import { playNaturalTts, stopAllSpeech, type TtsEngineStatus } from './utils/ttsPlayer';
 import { decodePassport } from './utils/passportLink';
 import { notifyDemoCompany, toggleApplication } from './utils/application';
-import LandingView, { SERVICE_LINKS } from './components/LandingView';
+import LandingView from './components/LandingView';
 import { LANDING_LINKS, ProjectView, type LandingSection } from './components/ProjectView';
 import LoginView from './components/LoginView';
 import WorkspaceBoundary from './components/WorkspaceBoundary';
@@ -50,6 +53,8 @@ const DarijaAssistantView = lazy(() => import('./components/DarijaAssistantView'
 const RightsGuideView = lazy(() => import('./components/RightsGuideView'));
 
 const OffersAndConcoursView = lazy(() => import('./components/OffersAndConcoursView'));
+
+const JobAdapterView = lazy(() => import('./components/JobAdapterView'));
 
 const EmployerAccountView = lazy(() => import('./components/EmployerAccountView'));
 
@@ -83,7 +88,8 @@ interface ParsedRoute {
   jeuneTab: JeuneTab;
   passportId?: string;
   login?: boolean;
-  discovery?: 'offers' | 'map' | 'rights';
+  signup?: boolean;
+  discovery?: 'offers' | 'map' | 'rights' | 'adapt';
   query?: string;
   organisation?: boolean;
   account?: boolean;
@@ -97,9 +103,10 @@ function parseHash(hash: string): ParsedRoute {
   const parts = clean.split('/').filter(Boolean);
   const head = parts[0]?.toLowerCase();
 
-  const discovery = head === 'emploi' ? 'offers' : head === 'lieux' ? 'map' : head === 'droits' ? 'rights' : undefined;
+  const discovery = head === 'emploi' ? 'offers' : head === 'lieux' ? 'map' : head === 'droits' ? 'rights' : head === 'amenagement' ? 'adapt' : undefined;
   if (discovery) return { role: null, jeuneTab: 'home', discovery, query };
   if (head === 'connexion' || head === 'login') return { role: null, jeuneTab: 'home', login: true, query };
+  if (head === 'inscription') return { role: null, jeuneTab: 'home', signup: true, query };
   if (head === 'compte') return { role: null, jeuneTab: 'home', account: true };
   if (head === 'organisation') return { role: null, jeuneTab: 'home', organisation: true };
   const section = LANDING_LINKS.find((l) => l.id === head)?.id;
@@ -199,10 +206,14 @@ export default function App() {
   const isSpeaking = ttsStatus !== 'idle';
   const [isOnline, setIsOnline] = useState<boolean>(() => navigator.onLine);
   const [publicRoute, setPublicRoute] = useState(initialRoute);
-  const [openMenu, setOpenMenu] = useState<'access' | 'navigation' | null>(null);
+  const [openMenu, setOpenMenu] = useState<'access' | 'navigation' | 'account' | (typeof NAV_MENUS)[number]['id'] | null>(null);
+  // The space opened last (demo or profile without an account) stays reachable from the public pages.
+  const [visitedRole, setVisitedRole] = useState(initialRoute.role);
   const routeQuery = new URLSearchParams(publicRoute.query);
   const languageLabel = t(lang, { fr: 'Langue', ar: 'اللغة', en: 'Language' });
   const navigationLabel = t(lang, { fr: 'Menu principal', ar: 'القائمة الرئيسية', en: 'Main menu' });
+  const signInLabel = t(lang, { fr: 'Se connecter', ar: 'دخول', en: 'Sign in' });
+  const signUpLabel = t(lang, { fr: 'S’inscrire', ar: 'إنشاء حساب', en: 'Sign up' });
   const accessLabel = t(lang, { fr: 'Accessibilité', ar: 'الولوجية', en: 'Accessibility' });
   // Hiba's demo account and the visitor's own account share the same pages but never the same passport.
   const [isYouthDemo, setIsYouthDemo] = useState(() => sessionStorage.getItem('qadirin_demo') === '1');
@@ -243,6 +254,7 @@ export default function App() {
         if (prev?.role === r.role) return prev;
         return DEMO_USERS[r.role];
       });
+      if (r.role) setVisitedRole(r.role);
       setOpenMenu(null);
       setPublicRoute(r);
       setJeuneTab(r.jeuneTab);
@@ -256,6 +268,19 @@ export default function App() {
   useEffect(() => {
     if (publicRoute !== initialRoute) document.getElementById('main-content')?.focus({ preventScroll: true });
   }, [initialRoute, publicRoute]);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Element && !event.target.closest('.site-header')) setOpenMenu(null);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
+  }, [openMenu]);
 
   const stopSpeech = useCallback(() => {
     stopAllSpeech();
@@ -321,6 +346,27 @@ export default function App() {
   const { recovering, account } = session;
   const accountHome = account && (account.role === 'person' ? '#/jeune' : '#/organisation');
   const inOrganisation = !user && publicRoute.organisation && account && account.role !== 'person';
+  const ownOrganisation = !user && account && account.role !== 'person' ? account : null;
+  const spaceRole = user?.role ?? (account ? (account.role === 'person' ? 'jeune' : null) : visitedRole);
+  const spaceHome = ownOrganisation ? '#/organisation' : spaceRole && ROLE_PATHS[spaceRole];
+
+  // Companies waiting for this person's answer. Checked again on each page and after each answer.
+  const personId = inAccount ? account?.id : undefined;
+  const [pendingRequests, setPendingRequests] = useState(0);
+  const [answerCount, setAnswerCount] = useState(0);
+  useEffect(() => {
+    if (!personId) {
+      setPendingRequests(0);
+      return;
+    }
+    let current = true;
+    void supabase?.rpc('my_contact_requests').then(({ data, error }) => {
+      if (current && !error) setPendingRequests((data as { status: string }[]).filter((r) => r.status === 'pending').length);
+    });
+    return () => {
+      current = false;
+    };
+  }, [personId, publicRoute, answerCount]);
 
   useEffect(() => {
     if (recovering) window.location.hash = '#/connexion';
@@ -334,7 +380,8 @@ export default function App() {
   };
 
   const leave = async (e: React.MouseEvent) => {
-    if ((!inAccount || user?.role !== 'jeune') && !inOrganisation) return;
+    setVisitedRole(null);
+    if ((!inAccount || spaceRole !== 'jeune') && !ownOrganisation) return;
     e.preventDefault();
     await session.signOut();
     window.location.hash = '#/connexion';
@@ -369,10 +416,32 @@ export default function App() {
     // Once is enough: the application may be withdrawn later on this device.
   }, [mailedOfferId]);
 
-  const isDemo = !inOrganisation && (user?.role !== 'jeune' || isYouthDemo);
-  const accountName = inOrganisation
-    ? account.org_name
-    : user?.role === 'jeune' && !isYouthDemo ? myPassport?.candidateDisplayName ?? t(lang, UI.mySpace) : user?.name;
+  const isDemo = !ownOrganisation && (spaceRole !== 'jeune' || isYouthDemo);
+  const accountName = ownOrganisation
+    ? ownOrganisation.org_name
+    : spaceRole === 'jeune' && !isYouthDemo ? myPassport?.candidateDisplayName ?? '' : spaceRole ? DEMO_USERS[spaceRole].name : '';
+  const spaceLinks = spaceRole === 'jeune'
+    ? [
+        { href: JEUNE_TAB_PATHS.home, label: { fr: 'Accueil de mon espace', ar: 'رئيسية فضائي', en: 'My space home' } },
+        { href: JEUNE_TAB_PATHS.passport, label: { fr: 'Mon profil', ar: 'ملفي المهني', en: 'My profile' } },
+        { href: JEUNE_TAB_PATHS.cv, label: { fr: 'Mon CV', ar: 'سيرتي الذاتية', en: 'My CV' } },
+        { href: JEUNE_TAB_PATHS.offers, label: { fr: 'Mes offres', ar: 'فرص الشغل', en: 'My jobs' } },
+        { href: JEUNE_TAB_PATHS.assistant, label: { fr: 'Assistant', ar: 'المساعد', en: 'Assistant' } },
+      ]
+    : spaceHome ? [{ href: spaceHome, label: { fr: 'Ouvrir mon espace', ar: 'فتح فضائي', en: 'Open my space' } }] : [];
+  const pendingLabel = t(lang, { fr: `Notifications : ${pendingRequests} demande(s) en attente`, ar: `الإشعارات: ${pendingRequests} طلبات في الانتظار`, en: `Notifications: ${pendingRequests} pending request(s)` });
+  const currentPage = (href: string) => (window.location.hash === href ? 'page' : undefined);
+  const toggleMenu = (id: NonNullable<typeof openMenu>) => ({
+    id: `toggle-${id}`,
+    type: 'button' as const,
+    'aria-controls': `header-${id}`,
+    'aria-expanded': openMenu === id,
+    onClick: () => setOpenMenu(openMenu === id ? null : id),
+  });
+  // A link to the page already open changes no hash, so the menu is closed here.
+  const closeOnLink = (event: React.MouseEvent) => {
+    if (event.target instanceof Element && event.target.closest('a')) setOpenMenu(null);
+  };
 
   const accountStatus =
     session.loadState === 'error' ? (
@@ -414,38 +483,39 @@ export default function App() {
             </span>
           </a>
 
-          {user || inOrganisation ? (
-            <div className="account-bar">
-              <span className="account-name">
-                <UserRound size={16} aria-hidden="true" />
-                <span>{accountName}</span>
-                {isDemo && <span className="status-cell status-miss">{t(lang, { fr: 'Démo', ar: 'تجريبي', en: 'Demo' })}</span>}
-              </span>
-              <a href="#/connexion" className="btn-secondary" onClick={(e) => void leave(e)}>
-                <LogOut size={16} className="flip-rtl" aria-hidden="true" />
-                {t(lang, { fr: 'Quitter', ar: 'خروج', en: 'Sign out' })}
-              </a>
-            </div>
-          ) : (
-            <>
-              <nav className="main-nav talent-public-nav" aria-label={navigationLabel}>
-                {SERVICE_LINKS.map(({ href, label }) => <a key={href} href={href} className="nav-tab" aria-current={window.location.hash.split('?')[0] === href ? 'page' : undefined}>{t(lang, label)}</a>)}
-                <a href="#/connexion?espace=employeur" className="nav-tab">{t(lang, { fr: 'Employeurs', ar: 'المشغّلون', en: 'Employers' })}</a>
-              </nav>
-            </>
-          )}
+          <nav className="main-nav talent-public-nav" aria-label={navigationLabel} onClick={closeOnLink}>
+            {NAV_MENUS.map(({ id, label, links }, index) => (
+              <Fragment key={id}>
+                {index === 2 && <a href={MAP_LINK.href} className="nav-tab" aria-current={publicRoute.discovery === 'map' && !routeQuery.has('type') ? 'page' : undefined}>{t(lang, MAP_LINK.label)}</a>}
+                <div className="nav-menu">
+                  <button {...toggleMenu(id)} className={`nav-tab ${links.some(({ href }) => currentPage(href)) ? 'is-active' : ''}`}>{t(lang, label)}<ChevronDown size={16} aria-hidden="true" /></button>
+                  <div id={`header-${id}`} className="header-popover header-menu" hidden={openMenu !== id}>
+                    {links.map((link) => <a key={link.href} href={link.href} aria-current={currentPage(link.href)}>{t(lang, link.label)}</a>)}
+                  </div>
+                </div>
+              </Fragment>
+            ))}
+          </nav>
           <div className="talent-header-controls">
             <label className="language-picker"><span className="sr-only">{languageLabel}</span>
               <select value={lang} onChange={(event) => setLang(event.target.value as Lang)}>
                 <option value="fr" lang="fr">FR</option><option value="ar" lang="ar">ع</option><option value="en" lang="en">EN</option>
               </select>
             </label>
-            <button className="header-control" id="toggle-access" type="button" aria-controls="header-access" aria-expanded={openMenu === 'access'} onClick={() => setOpenMenu(openMenu === 'access' ? null : 'access')}>
+            <button className="header-control" {...toggleMenu('access')}>
               <Accessibility size={21} aria-hidden="true" /><span className="header-access-label">{accessLabel}</span>
             </button>
             {isSpeaking && <button className="header-control" type="button" onClick={stopSpeech} aria-label={t(lang, UI.stopReading)}><VolumeX size={21} aria-hidden="true" /></button>}
-            {!user && !inOrganisation && <a href={accountHome ?? '#/connexion'} className="btn-primary header-login" aria-current={publicRoute.login ? 'page' : undefined}><LogIn size={18} aria-hidden="true" className="flip-rtl" />{accountHome ? t(lang, { fr: 'Mon espace', ar: 'حسابي', en: 'My space' }) : t(lang, { fr: 'Se connecter', ar: 'دخول', en: 'Sign in' })}</a>}
-            <button className="header-control header-nav-toggle" id="toggle-navigation" type="button" aria-label={navigationLabel} aria-controls="header-navigation" aria-expanded={openMenu === 'navigation'} onClick={() => setOpenMenu(openMenu === 'navigation' ? null : 'navigation')}><Menu size={22} aria-hidden="true" /></button>
+            {personId && <a href="#/jeune" className="header-control header-bell" aria-label={pendingLabel} title={pendingLabel}><Bell size={21} aria-hidden="true" />{pendingRequests > 0 && <span className="nav-count" aria-hidden="true">{pendingRequests}</span>}</a>}
+            {spaceHome ? (
+              <button className="header-control" {...toggleMenu('account')}>
+                <UserRound size={21} aria-hidden="true" /><span className="header-access-label">{t(lang, UI.mySpace)}</span><ChevronDown size={16} aria-hidden="true" />
+              </button>
+            ) : <>
+              <a href="#/connexion" className="btn-secondary header-login" aria-current={publicRoute.login ? 'page' : undefined}>{signInLabel}</a>
+              <a href="#/inscription" className="btn-primary header-login" aria-current={publicRoute.signup ? 'page' : undefined}>{signUpLabel}</a>
+            </>}
+            <button className="header-control header-nav-toggle" aria-label={navigationLabel} {...toggleMenu('navigation')}><Menu size={22} aria-hidden="true" /></button>
           </div>
           <div id="header-access" className="header-popover" hidden={openMenu !== 'access'}>
             <div className="a11y-control-row" role="group" aria-label={t(lang, UI.textSize)}>
@@ -461,18 +531,28 @@ export default function App() {
               speak([content?.textContent, intro?.textContent].filter(Boolean).join(' '));
             }}><Volume2 size={17} aria-hidden="true" />{t(lang, UI.readAloud)}</button>
           </div>
-          <nav id="header-navigation" className="header-popover header-menu" aria-label={navigationLabel} hidden={openMenu !== 'navigation'} onClick={(event) => {
-            if (event.target instanceof Element && event.target.closest('a')) setOpenMenu(null);
-          }}>
-            {user?.role === 'jeune' ? <>
-              <a href="#/jeune/cv">{t(lang, { fr: 'Mon CV', ar: 'سيرتي الذاتية', en: 'My CV' })}</a>
-              <a href="#/jeune/droits">{t(lang, { fr: 'Mes droits', ar: 'حقوقي', en: 'My rights' })}</a>
-            </> : <>
-              {SERVICE_LINKS.map(({ href, label }) => <a key={href} href={href}>{t(lang, label)}</a>)}
-              <a href="#/connexion?espace=employeur">{t(lang, { fr: 'Employeurs', ar: 'المشغّلون', en: 'Employers' })}</a>
-              <a href={accountHome ?? '#/connexion'}>{t(lang, { fr: 'Se connecter', ar: 'دخول', en: 'Sign in' })}</a>
-            </>}
-            {LANDING_LINKS.map(({ id, label }) => <a key={id} href={`#/${id}`}>{t(lang, label)}</a>)}
+          {spaceHome && (
+            <nav id="header-account" className="header-popover header-menu" aria-label={t(lang, UI.mySpace)} hidden={openMenu !== 'account'} onClick={closeOnLink}>
+              {(accountName || isDemo) && <p className="account-name">
+                <span>{accountName}</span>
+                {isDemo && <span className="status-cell status-miss">{t(lang, { fr: 'Démo', ar: 'تجريبي', en: 'Demo' })}</span>}
+              </p>}
+              {spaceLinks.map(({ href, label }) => <a key={href} href={href} aria-current={currentPage(href)}>{t(lang, label)}</a>)}
+              <a href="#/connexion" onClick={(e) => void leave(e)}><LogOut size={16} className="flip-rtl" aria-hidden="true" />{t(lang, { fr: 'Quitter', ar: 'خروج', en: 'Sign out' })}</a>
+            </nav>
+          )}
+          <nav id="header-navigation" className="header-popover header-menu" aria-label={navigationLabel} hidden={openMenu !== 'navigation'} onClick={closeOnLink}>
+            {!spaceHome && <div className="header-menu-account">
+              <a href="#/connexion" className="btn-secondary">{signInLabel}</a>
+              <a href="#/inscription" className="btn-primary">{signUpLabel}</a>
+            </div>}
+            <a href={MAP_LINK.href}><strong>{t(lang, MAP_LINK.label)}</strong></a>
+            {NAV_MENUS.map(({ id, label, links }) => (
+              <div key={id} role="group" aria-labelledby={`menu-${id}`}>
+                <p id={`menu-${id}`}>{t(lang, label)}</p>
+                {links.map((link) => <a key={link.href} href={link.href} aria-current={currentPage(link.href)}>{t(lang, link.label)}</a>)}
+              </div>
+            ))}
           </nav>
         </div>
 
@@ -522,10 +602,11 @@ export default function App() {
             </main>
           ) : (publicRoute.account || publicRoute.organisation) && session.loadState !== 'ready' ? (
             <main id="main-content" tabIndex={-1} className="workspace">{accountStatus}</main>
-          ) : publicRoute.login || publicRoute.account || publicRoute.organisation ? (
+          ) : publicRoute.login || publicRoute.signup || publicRoute.account || publicRoute.organisation ? (
             <LoginView
               key={publicRoute.query}
-              forEmployer={routeQuery.has('espace')}
+              signup={publicRoute.signup}
+              signupAs={routeQuery.get('profil')}
               lang={lang}
               hasProfile={Boolean(ownPassport)}
               accountEmail={session.email}
@@ -537,7 +618,8 @@ export default function App() {
             <main id="main-content" tabIndex={-1} className="workspace discovery-workspace">
               {publicRoute.discovery === 'offers' && <OffersAndConcoursView key={publicRoute.query} lang={lang} offers={offers} offersFailed={online.failed} concours={concours} query={publicRoute.query} onSpeak={speak} />}
               {publicRoute.discovery === 'rights' && <RightsGuideView lang={lang} demarches={demarches} onSpeak={speak} />}
-              {publicRoute.discovery === 'map' && <QadirinMap key={publicRoute.query} lang={lang} structures={allStructures} regions={regionalStats.regions} reports={PUBLIC_REPORTS} initialQuery={routeQuery.get('q') ?? ''} initialView={routeQuery.get('vue') === 'carte' ? 'map' : 'list'} onSpeakClip={speakClip} />}
+              {publicRoute.discovery === 'adapt' && <JobAdapterView lang={lang} onSpeak={speak} />}
+              {publicRoute.discovery === 'map' && <QadirinMap key={publicRoute.query} lang={lang} structures={allStructures} regions={regionalStats.regions} reports={PUBLIC_REPORTS} initialQuery={routeQuery.get('q') ?? ''} initialCats={routeQuery.get('type')?.split(',')} initialView={routeQuery.get('vue') === 'carte' ? 'map' : 'list'} onSpeakClip={speakClip} />}
             </main>
           ) : publicRoute.section ? (
             <ProjectView lang={lang} section={publicRoute.section} />
@@ -564,7 +646,7 @@ export default function App() {
               </div>
             )}
             {user.role === 'jeune' && jeuneTab === 'home' && inAccount && account && (
-              <ContactRequests lang={lang} phone={profileOf(session.passport).phone.trim()} />
+              <ContactRequests lang={lang} onAnswered={() => setAnswerCount((n) => n + 1)} phone={profileOf(session.passport).phone.trim()} />
             )}
             {user.role === 'jeune' && jeuneTab === 'home' && (
               <JeuneHomeView

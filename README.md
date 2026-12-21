@@ -4,9 +4,11 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
 
 ## Site public et espaces
 
-- **`#/`** : Présentation du projet (`#/projet`, `#/engagements` : IA prosociale, `#/comptes`, `#/sources`, `#/a-propos`)
+- **`#/`** : Présentation du projet (`#/projet`, `#/engagements` : engagements et IA prosociale, `#/comptes`, `#/sources`, `#/a-propos`)
 - **`#/sources`** : Page publique des 10 jeux `data.gov.ma` : producteur, date, usage et limites
-- **`#/connexion`** : Connexion directe (e-mail et mot de passe), le type de compte n’est demandé qu’à l’inscription ; dessous, profil sans compte (sur l'appareil) ou compte de démonstration.
+- **`#/emploi`**, **`#/lieux`**, **`#/droits`**, **`#/amenagement`** : Offres, carte, démarches et aménagement des postes, ouverts à tous sans compte. Le menu public est dans `src/data/navigation.ts` (seulement les pages déjà prêtes).
+- **`#/inscription`** : Choix du profil (candidat, employeur, association, administration), puis création du compte
+- **`#/connexion`** : Connexion unique (e-mail et mot de passe), puis ouverture automatique du bon espace ; compte de démonstration ou profil sans compte (sur l'appareil) aussi possibles
 - **`#/jeune`** : **Espace personnel** (son propre profil, ou la démo de Hiba)
   - `#/jeune` : Accueil guidé et lecture vocale
   - `#/jeune/carte` : **1 414 structures officielles** (liste rapide économe en données + carte Leaflet, pilote Drâa-Tafilalet `Midelt = 0 COAPH`, signalement en 5 questions + **pré-audit photo Claude Vision**)

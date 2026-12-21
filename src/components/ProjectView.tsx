@@ -7,11 +7,11 @@ import SourcesView from './SourcesView';
 export type LandingSection = 'projet' | 'engagements' | 'comptes' | 'sources' | 'a-propos';
 
 export const LANDING_LINKS: { id: LandingSection; label: { fr: string; ar: string; en: string } }[] = [
-  { id: 'projet', label: { fr: 'Le projet', ar: 'المشروع', en: 'The project' } },
-  { id: 'engagements', label: { fr: 'IA prosociale', ar: 'ذكاء اصطناعي لصالح الإنسان', en: 'Prosocial AI' } },
+  { id: 'projet', label: { fr: 'Comment ça marche ?', ar: 'كيف تعمل المنصة؟', en: 'How does it work?' } },
+  { id: 'engagements', label: { fr: 'Nos engagements', ar: 'التزاماتنا', en: 'Our commitments' } },
   { id: 'comptes', label: { fr: 'Pour qui ?', ar: 'لمن؟', en: 'Who is it for?' } },
-  { id: 'sources', label: { fr: 'Nos sources', ar: 'مصادرنا', en: 'Our sources' } },
-  { id: 'a-propos', label: { fr: 'Qui sommes-nous ?', ar: 'من نحن؟', en: 'About us' } },
+  { id: 'sources', label: { fr: 'Données ouvertes', ar: 'البيانات المفتوحة', en: 'Open data' } },
+  { id: 'a-propos', label: { fr: 'À propos de Qadirin', ar: 'عن قادرين', en: 'About Qadirin' } },
 ];
 
 // Every line describes something the site does today: check it here when a feature changes.

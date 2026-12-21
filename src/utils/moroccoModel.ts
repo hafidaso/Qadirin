@@ -133,9 +133,9 @@ export function createMoroccoModel(
   const place = (region: string) => {
     const corners = [...blocks.values()].filter((b) => !region || b.region === region).flatMap((b) =>
       SHAPES[b.mesh.name].flat().filter((_, i) => i % 4 === 0).flatMap(([lon, lat]) => [0, Math.max(0.4, b.goal.height)].map((y) => new THREE.Vector3(toX(lon), y, toZ(lat)))));
-    // On a wide stage the country is seen from the south-east, so that its long diagonal lies across the screen.
-    const turn = camera.aspect > 1 ? 0.55 : 0.1;
-    const direction = new THREE.Vector3(Math.sin(turn) * 0.78, 0.72, Math.cos(turn) * 0.78).normalize();
+    // A slight turn on a wide stage: it fills the width and keeps the country easy to recognise.
+    const turn = camera.aspect > 1 ? 0.3 : 0.1;
+    const direction = new THREE.Vector3(Math.sin(turn) * 0.7, 0.85, Math.cos(turn) * 0.7).normalize();
     probe.copy(camera);
     const target = new THREE.Box3().setFromPoints(corners).getCenter(new THREE.Vector3());
     let distance = 20;
@@ -151,7 +151,7 @@ export function createMoroccoModel(
       const half = Math.tan((camera.fov * Math.PI) / 360) * distance;
       target.addScaledVector(new THREE.Vector3().setFromMatrixColumn(probe.matrixWorld, 0), middle.x * half * camera.aspect);
       target.addScaledVector(new THREE.Vector3().setFromMatrixColumn(probe.matrixWorld, 1), middle.y * half);
-      distance = Math.max(region ? 7 : 5, distance * Math.max(size.x / 1.72, size.y / 1.6));
+      distance = Math.max(region ? 7 : 5, distance * Math.max(size.x / 1.8, size.y / 1.76));
     }
     flight.target.copy(target);
     flight.position.copy(target).addScaledVector(direction, distance);

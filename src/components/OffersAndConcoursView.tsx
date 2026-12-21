@@ -3,7 +3,7 @@ import { Send, Undo2, Volume2 } from 'lucide-react';
 import { qadirinSummary } from '../data/qadirinData';
 import WorkplaceAccessibility from './WorkplaceAccessibility';
 import { matchesSearch, offerLabel, offerLocation, offerText } from '../utils/discovery';
-import { DISABILITIES } from '../data/offerSheet';
+import { CONTRACTS, DISABILITIES } from '../data/offerSheet';
 import OfferSheet from './OfferSheet';
 import ConcoursCoachPanel from './ConcoursCoachPanel';
 import { AdReader, OpportunityPlan } from './OpportunityPlan';
@@ -46,6 +46,7 @@ export default function OffersAndConcoursView({
   const [onlyRemote, setOnlyRemote] = useState(false);
   const [onlyNoDiploma, setOnlyNoDiploma] = useState(false);
   const [disability, setDisability] = useState('');
+  const [contract, setContract] = useState(params.get('contrat') ?? '');
   const [gradeFilter, setGradeFilter] = useState('ALL');
 
   const activeSkills = myPassport?.skills ?? [];
@@ -56,6 +57,7 @@ export default function OffersAndConcoursView({
       .filter((o) => {
         if (selectedOffer && o.id !== selectedOffer) return false;
         if (!matchesSearch(offerLocation(o), city)) return false;
+        if (contract && o.contract !== contract) return false;
         if (disability && !o.disabilities.some((key) => key === disability)) return false;
         if (onlyRamp && o.accessRamp !== 'confirmed') return false;
         if (onlyWritten && o.accessWritten !== 'confirmed') return false;
@@ -69,7 +71,7 @@ export default function OffersAndConcoursView({
         return { offer, matchPct };
       })
       .sort((a, b) => b.matchPct - a.matchPct);
-  }, [offers, selectedOffer, city, search, disability, onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma, activeSkills]);
+  }, [offers, selectedOffer, city, search, disability, contract, onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma, activeSkills]);
 
   const filteredConcours = useMemo(() => {
     return concours.reservedRows.filter((row) => {
@@ -79,9 +81,9 @@ export default function OffersAndConcoursView({
   }, [concours.reservedRows, gradeFilter, search]);
 
   const heading = t(lang, {
-    fr: 'Trouver un emploi',
-    ar: 'إيجاد عمل',
-    en: 'Find a job',
+    fr: 'Offres d’emploi',
+    ar: 'عروض الشغل',
+    en: 'Job offers',
   });
 
   const subtitle = t(lang, {
@@ -127,6 +129,12 @@ export default function OffersAndConcoursView({
             <select className="input-select" value={disability} onChange={(event) => { setSelectedOffer(''); setDisability(event.target.value); }}>
               <option value="">{t(lang, { fr: 'Tous', ar: 'الكل', en: 'All' })}</option>
               {Object.entries(DISABILITIES).map(([key, label]) => <option key={key} value={key}>{t(lang, label)}</option>)}
+            </select>
+          </label>}
+          {section === 'partners' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Contrat', ar: 'نوع العقد', en: 'Contract' })}</span>
+            <select className="input-select" value={contract} onChange={(event) => { setSelectedOffer(''); setContract(event.target.value); }}>
+              <option value="">{t(lang, { fr: 'Tous', ar: 'الكل', en: 'All' })}</option>
+              {Object.entries(CONTRACTS).map(([key, label]) => <option key={key} value={key}>{t(lang, label)}</option>)}
             </select>
           </label>}
           <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Offres ou archives', ar: 'العروض أو الأرشيف', en: 'Jobs or archive' })}>

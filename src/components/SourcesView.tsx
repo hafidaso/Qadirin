@@ -39,9 +39,9 @@ const USES: Record<string, TrText> = {
     en: 'Competitions of public bodies and municipalities. We found no reserved posts in them.',
   },
   idarati: {
-    fr: `${counts.demarches} démarches expliquées dans « Mes droits ».`,
-    ar: `${counts.demarches} إجراءً مشروحًا في «حقوقي».`,
-    en: `${counts.demarches} procedures explained in “My rights”.`,
+    fr: `${counts.demarches} démarches expliquées dans « Droits, aides et démarches ».`,
+    ar: `${counts.demarches} إجراءً مشروحًا في «الحقوق والمساعدات والإجراءات».`,
+    en: `${counts.demarches} procedures explained in “Rights, support and procedures”.`,
   },
   cnss: {
     fr: 'Le nombre de salariés par région et par secteur, pour choisir les métiers à viser.',

@@ -45,6 +45,7 @@ interface QadirinMapProps {
   regions: RegionStat[];
   reports: AccessibilityReport[];
   initialQuery?: string;
+  initialCats?: string[]; // all kinds of places when absent
   initialView?: 'list' | 'map';
   reporterLabel?: string;
   onSubmitReport?: (r: Omit<AccessibilityReport, 'id' | 'createdAt' | 'status'>) => void;
@@ -79,6 +80,7 @@ export default function QadirinMap({
   regions,
   reports,
   initialQuery = '',
+  initialCats,
   initialView = 'list',
   reporterLabel,
   onSubmitReport,
@@ -93,16 +95,9 @@ export default function QadirinMap({
   const [scope, setScope] = useState<'drt' | 'rsk' | 'tta' | 'all'>(initialQuery || !onSubmitReport ? 'all' : 'drt');
   const [regionFilter, setRegionFilter] = useState('ALL');
   const [query, setQuery] = useState(initialQuery);
-  const [activeCats, setActiveCats] = useState<Record<StructureCategory, boolean>>({
-    coaph: true,
-    handicap_assoc: true,
-    mjcc: true,
-    ofppt: true,
-    anapec: true,
-    entraide: true,
-    hospital: true,
-    bts: true,
-  });
+  const [activeCats, setActiveCats] = useState(
+    () => Object.fromEntries(ALL_CATS.map((cat) => [cat, !initialCats || initialCats.includes(cat)])) as Record<StructureCategory, boolean>
+  );
 
   // GPS nearby filter + live directions state
   const [gpsPos, setGpsPos] = useState<GpsPosition | null>(null);

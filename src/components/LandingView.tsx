@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Search, Volume2, Wrench } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Volume2 } from 'lucide-react';
 import { allStructures, metadata } from '../data/qadirinData';
 import { DEMO_PASSPORT } from '../store/useQadirinStore';
 import { DISABILITIES } from '../data/offerSheet';
@@ -10,11 +10,11 @@ import WorkplaceAccessibility from './WorkplaceAccessibility';
 import { offerLabel, offersLink, offerTerms } from '../utils/discovery';
 import { searchPlaces } from '../utils/placeSearch';
 
-export const SERVICE_LINKS = [
-  { href: '#/emploi', icon: Briefcase, label: { fr: 'Trouver un emploi', ar: 'إيجاد عمل', en: 'Find a job' }, desc: { fr: 'Explorez les offres d’emploi.', ar: 'تصفّح عروض الشغل.', en: 'Explore job offers.' } },
+const SERVICE_LINKS = [
+  { href: '#/emploi', icon: Briefcase, label: { fr: 'Offres d’emploi', ar: 'عروض الشغل', en: 'Job offers' }, desc: { fr: 'Explorez les offres d’emploi.', ar: 'تصفّح عروض الشغل.', en: 'Explore job offers.' } },
   { href: '#/jeune/cv', icon: FileText, label: { fr: 'Créer mon CV', ar: 'إنشاء سيرتي الذاتية', en: 'Create my CV' }, desc: { fr: 'Valorisez vos compétences et exportez votre CV.', ar: 'أبرز مهاراتك وحمّل سيرتك الذاتية.', en: 'Showcase your skills and export your CV.' } },
-  { href: '#/lieux', icon: MapPin, label: { fr: 'Lieux accessibles', ar: 'أماكن قريبة', en: 'Nearby support' }, title: { fr: 'Trouver un accompagnement', ar: 'العثور على الدعم', en: 'Find local support' }, desc: { fr: 'Repérez les centres, formations et associations.', ar: 'اعثر على المراكز والتكوينات والجمعيات.', en: 'Find support centres, training and associations.' } },
-  { href: '#/droits', icon: Scale, label: { fr: 'Mes droits', ar: 'حقوقي', en: 'My rights' }, title: { fr: 'Connaître mes droits', ar: 'التعرّف على حقوقي', en: 'Know my rights' }, desc: { fr: 'Consultez les aides et les démarches utiles.', ar: 'اطّلع على المساعدات والإجراءات.', en: 'Find assistance and practical guidance.' } },
+  { href: '#/lieux', icon: MapPin, label: { fr: 'Trouver un accompagnement', ar: 'العثور على الدعم', en: 'Find local support' }, desc: { fr: 'Repérez les centres, formations et associations.', ar: 'اعثر على المراكز والتكوينات والجمعيات.', en: 'Find support centres, training and associations.' } },
+  { href: '#/droits', icon: Scale, label: { fr: 'Droits, aides et démarches', ar: 'الحقوق والمساعدات والإجراءات', en: 'Rights, support and procedures' }, desc: { fr: 'Consultez les aides et les démarches utiles.', ar: 'اطّلع على المساعدات والإجراءات.', en: 'Find assistance and practical guidance.' } },
 ];
 
 const journey = [
@@ -43,20 +43,18 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
   onDemo: () => void;
   onSpeak: (text: string) => void;
 }) {
-  const [keyword, setKeyword] = useState('');
-  const [city, setCity] = useState('');
   const [placeQuery, setPlaceQuery] = useState('');
   const featured = offers.slice(0, 3);
   const demoOffer = offers.find((offer) => offer.id === 'off-1');
   const heading = [
-    { fr: 'Votre talent.', ar: 'موهبتك.', en: 'Your talent.' },
-    { fr: 'Votre avenir.', ar: 'مستقبلك.', en: 'Your future.' },
-    { fr: 'À votre rythme.', ar: 'على إيقاعك.', en: 'At your pace.' },
+    { fr: 'Le talent est partout.', ar: 'الموهبة في كل مكان.', en: 'Talent is everywhere.' },
+    { fr: 'L’accessibilité aussi', ar: 'والولوجية يجب', en: 'Accessibility' },
+    { fr: 'devrait l’être.', ar: 'أن تكون كذلك.', en: 'should be too.' },
   ];
   const intro = t(lang, {
-    fr: 'Trouvez un emploi, préparez votre CV et découvrez les aménagements disponibles pour travailler dans de bonnes conditions au Maroc.',
-    ar: 'اكتشف فرص عمل تناسب مهاراتك، وأنشئ سيرتك الذاتية، وتعرّف على التسهيلات المتاحة في بيئة العمل بالمغرب.',
-    en: 'Find a job, prepare your CV and discover workplace adjustments that can help you work in Morocco.',
+    fr: 'Qadirin réunit les talents, les entreprises et les acteurs de l’inclusion pour construire un Maroc professionnel accessible à tous.',
+    ar: 'تجمع قادرين الكفاءات والشركات والفاعلين في مجال الإدماج لبناء مغرب مهني متاح للجميع.',
+    en: 'Qadirin brings together talent, companies and inclusion organisations to build a professional Morocco that is accessible to all.',
   });
   const demoLabel = t(lang, { fr: 'Offre de démonstration', ar: 'عرض تجريبي', en: 'Demo opportunity' });
   const action = t(lang, { fr: 'Rechercher', ar: 'بحث', en: 'Search' });
@@ -74,18 +72,11 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
           <p className="talent-kicker"><span aria-hidden="true" />{t(lang, { fr: 'L’emploi inclusif au Maroc', ar: 'التشغيل الدامج في المغرب', en: 'Inclusive employment in Morocco' })}</p>
           <h1 id="talent-title">{heading.map((line, index) => <span key={line.fr} className={index === 2 ? 'talent-highlight' : undefined}>{t(lang, line)}</span>)}</h1>
           <p className="talent-intro">{intro}</p>
-          <form className="talent-search" role="search" onSubmit={(event) => {
-            event.preventDefault();
-            window.location.hash = offersLink({ keyword, city });
-          }}>
-            <label><span><Briefcase size={15} aria-hidden="true" />{t(lang, { fr: 'Métier ou compétence', ar: 'المهنة أو المهارة', en: 'Job or skill' })}</span><input type="search" value={keyword} onChange={(event) => setKeyword(event.target.value)} placeholder={t(lang, { fr: 'Ex. Excel', ar: 'مثال: إكسيل', en: 'e.g. Excel' })} /></label>
-            <label><span><MapPin size={15} aria-hidden="true" />{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}</span><input type="search" value={city} onChange={(event) => setCity(event.target.value)} placeholder={t(lang, { fr: 'Ex. Ouarzazate', ar: 'مثال: ورزازات', en: 'e.g. Ouarzazate' })} /></label>
-            <button className="btn-primary" type="submit"><Search size={18} aria-hidden="true" />{action}</button>
-          </form>
+          <div className="talent-cta">
+            <a className="btn-primary" href="#/emploi">{t(lang, { fr: 'Explorer les opportunités', ar: 'استكشف الفرص', en: 'Explore opportunities' })}</a>
+            <a className="btn-secondary" href="#/projet">{t(lang, { fr: 'Découvrir la plateforme', ar: 'اكتشف المنصة', en: 'Discover the platform' })}</a>
+          </div>
           <div className="talent-actions">
-            <a href="#/emploi?adapter=1"><Wrench size={17} aria-hidden="true" />{t(lang, { fr: 'Rendre une annonce accessible pour moi', ar: 'اجعل إعلان عمل مناسبًا لي', en: 'Make a job ad accessible for me' })}</a>
-            <a href="#/jeune/cv"><FileText size={17} aria-hidden="true" />{t(lang, { fr: 'Créer mon CV gratuitement', ar: 'إنشاء سيرتي الذاتية مجانًا', en: 'Create my CV for free' })}</a>
-            <button type="button" onClick={onDemo}>{hiba}<ArrowRight className="flip-rtl" size={17} aria-hidden="true" /></button>
             <button type="button" onClick={() => onSpeak(`${heading.map((line) => t(lang, line)).join(' ')} ${intro} ${SERVICE_LINKS.map((service) => t(lang, service.label)).join('. ')}.`)}><Volume2 size={17} aria-hidden="true" />{t(lang, { fr: 'Écouter cette page', ar: 'الاستماع إلى الصفحة', en: 'Listen to this page' })}</button>
           </div>
         </div>
@@ -104,8 +95,8 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
 
       <section className="talent-section" aria-labelledby="service-title">
         <h2 id="service-title">{t(lang, { fr: 'Que souhaitez-vous faire aujourd’hui ?', ar: 'ماذا تريد أن تفعل اليوم؟', en: 'What would you like to do today?' })}</h2>
-        <div className="talent-services">{SERVICE_LINKS.map(({ href, icon: Icon, label, title, desc }) => (
-          <a href={href} key={href}><Icon size={27} aria-hidden="true" /><h3>{t(lang, title ?? label)}</h3><p>{t(lang, desc)}</p><ArrowRight size={21} className="flip-rtl" aria-hidden="true" /></a>
+        <div className="talent-services">{SERVICE_LINKS.map(({ href, icon: Icon, label, desc }) => (
+          <a href={href} key={href}><Icon size={27} aria-hidden="true" /><h3>{t(lang, label)}</h3><p>{t(lang, desc)}</p><ArrowRight size={21} className="flip-rtl" aria-hidden="true" /></a>
         ))}</div>
       </section>
 

@@ -4,7 +4,7 @@ import type { Demarche, Lang } from '../types';
 import { UI, t } from '../i18n';
 import { matchesSearch } from '../utils/discovery';
 import details from '../data/demarche_details.json';
-import { guideFor } from '../data/rightsGuides';
+import { guideFor, guideSpeech, titleSpeech } from '../data/rightsGuides';
 
 type Official = { page: string; days: number | null; docs: string[]; laws: string[] };
 const OFFICIAL = details.items as Record<string, Official>;
@@ -223,7 +223,7 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
               <button
                 type="button"
                 className="btn-secondary"
-                onClick={() => onSpeak([lang === 'ar' ? item.titleAr : item.titleFr, ...(guide ? [guide.notice, guide.gives, guide.who, ...guide.steps].map((x) => x && t(lang, x)) : [])].filter(Boolean).join('. '))}
+                onClick={() => onSpeak([titleSpeech(item, lang), ...(guide ? [guideSpeech(guide, lang)] : [])].join('\n'))}
               >
                 <Volume2 size={14} aria-hidden="true" />
                 {t(lang, { fr: 'Écouter', ar: 'استماع', en: 'Listen' })}

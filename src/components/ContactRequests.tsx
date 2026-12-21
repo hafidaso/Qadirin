@@ -11,7 +11,7 @@ interface ContactRequest {
 }
 
 // Companies asking for this person's name and phone. Nothing is revealed before "accept".
-export default function ContactRequests({ lang, phone }: { lang: Lang; phone: string }) {
+export default function ContactRequests({ lang, phone, onAnswered }: { lang: Lang; phone: string; onAnswered: () => void }) {
   const [requests, setRequests] = useState<ContactRequest[]>([]);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -36,7 +36,10 @@ export default function ContactRequests({ lang, phone }: { lang: Lang; phone: st
     setFailedId('');
     const { data, error } = await supabase.rpc('answer_contact_request', { request: id, accept });
     if (error || !data) setFailedId(id);
-    else setRequests((list) => list.map((r) => (r.id === id ? { ...r, status: accept ? 'accepted' : 'declined' } : r)));
+    else {
+      setRequests((list) => list.map((r) => (r.id === id ? { ...r, status: accept ? 'accepted' : 'declined' } : r)));
+      onAnswered();
+    }
     setBusy(false);
   };
 

@@ -150,9 +150,9 @@ export default function OfferForm({ lang, company, online, onPublish }: {
         en: 'The job was not published. Your answers are still here: check your connection and try again.',
       })}</p>}
       {status === 'published' && <div className="feedback-banner" role="status">{t(lang, online ? {
-        fr: 'Offre publiée ! Tout le monde peut la voir dans « Trouver un emploi ».',
-        ar: 'تم نشر العرض! يمكن للجميع رؤيته في صفحة «إيجاد عمل».',
-        en: 'Job published! Everyone can see it under “Find a job”.',
+        fr: 'Offre publiée ! Tout le monde peut la voir dans « Offres d’emploi ».',
+        ar: 'تم نشر العرض! يمكن للجميع رؤيته في صفحة «عروض الشغل».',
+        en: 'Job published! Everyone can see it under “Job offers”.',
       } : {
         fr: 'Offre publiée ! Elle apparaît dans la rubrique « Offres » des candidats, sur cet appareil.',
         ar: 'تم نشر العرض! يظهر الآن في قسم «الفرص» لدى المترشحين على هذا الجهاز.',

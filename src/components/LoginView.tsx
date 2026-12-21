@@ -1,12 +1,13 @@
 import { ArrowRight, Building2, FileText, HeartHandshake, Landmark, UserRound } from 'lucide-react';
 import { supabase } from '../utils/supabase';
-import AuthForm from './AuthForm';
+import AuthForm, { type SignupRole } from './AuthForm';
 import { t, type TrText } from '../i18n';
 import type { AccountRole, Lang } from '../types';
 
 interface LoginViewProps {
   lang: Lang;
-  forEmployer: boolean;
+  signup?: boolean;
+  signupAs: string | null; // account type in the address, not yet checked
   hasProfile: boolean;
   accountEmail: string; // '' = signed out
   recovering: boolean;
@@ -21,7 +22,14 @@ const DEMOS: { role: AccountRole; icon: typeof Building2; label: TrText }[] = [
   { role: 'decider', icon: Landmark, label: { fr: 'Ministère', ar: 'وزارة', en: 'Ministry' } },
 ];
 
-export default function LoginView({ lang, forEmployer, hasProfile, accountEmail, recovering, onAccount, onEnter }: LoginViewProps) {
+const PROFILES: { role: SignupRole; icon: typeof Building2; label: TrText; desc: TrText }[] = [
+  { role: 'person', icon: UserRound, label: { fr: 'Candidat', ar: 'مترشح(ة)', en: 'Candidate' }, desc: { fr: 'Je recherche une opportunité professionnelle.', ar: 'أبحث عن فرصة مهنية.', en: 'I am looking for a job opportunity.' } },
+  { role: 'employer', icon: Building2, label: { fr: 'Employeur', ar: 'مشغّل', en: 'Employer' }, desc: { fr: 'Je souhaite recruter des talents.', ar: 'أرغب في توظيف الكفاءات.', en: 'I want to recruit talent.' } },
+  { role: 'association', icon: HeartHandshake, label: { fr: 'Association ou centre COAPH', ar: 'جمعية أو مركز COAPH', en: 'Association or COAPH centre' }, desc: { fr: 'J’accompagne des personnes en situation de handicap.', ar: 'أواكب الأشخاص في وضعية إعاقة.', en: 'I support people with disabilities.' } },
+  { role: 'decider', icon: Landmark, label: { fr: 'Ministère ou administration', ar: 'وزارة أو إدارة', en: 'Ministry or public body' }, desc: { fr: 'Je consulte les chiffres pour orienter les projets.', ar: 'أطّلع على الأرقام لتوجيه المشاريع.', en: 'I use figures to guide projects.' } },
+];
+
+export default function LoginView({ lang, signup, signupAs, hasProfile, accountEmail, recovering, onAccount, onEnter }: LoginViewProps) {
   const entry = (Icon: typeof Building2, title: string, desc: string, onClick: () => void) => (
     <button type="button" className="login-entry" onClick={onClick}>
       <Icon size={22} aria-hidden="true" />
@@ -41,6 +49,33 @@ export default function LoginView({ lang, forEmployer, hasProfile, accountEmail,
     );
   }
 
+  if (signup && supabase && !accountEmail) {
+    const chosen = PROFILES.find(({ role }) => role === signupAs);
+    return (
+      <main id="main-content" tabIndex={-1} className="public-wrap login-wrap">
+        {chosen ? (
+          <AuthForm lang={lang} signupAs={chosen} onDone={onAccount} />
+        ) : (
+          <>
+            <h1>{t(lang, { fr: 'Quel est votre profil ?', ar: 'ما هي صفتك؟', en: 'What is your profile?' })}</h1>
+            <ul className="login-list">
+              {PROFILES.map(({ role, icon: Icon, label, desc }) => (
+                <li key={role}>
+                  <a className="login-entry" href={`#/inscription?profil=${role}`}>
+                    <Icon size={22} aria-hidden="true" />
+                    <span className="login-entry-text"><strong>{t(lang, label)}</strong><span>{t(lang, desc)}</span></span>
+                    <ArrowRight size={18} className="flip-rtl" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="login-links"><a href="#/connexion">{t(lang, { fr: 'J’ai déjà un compte', ar: 'لدي حساب', en: 'I already have an account' })}</a></div>
+          </>
+        )}
+      </main>
+    );
+  }
+
   return (
     <main id="main-content" tabIndex={-1} className="public-wrap login-wrap">
       <section className="login-top" aria-labelledby="login-demo">
@@ -54,7 +89,7 @@ export default function LoginView({ lang, forEmployer, hasProfile, accountEmail,
         </div>
       </section>
       {supabase && !accountEmail ? (
-        <AuthForm lang={lang} forEmployer={forEmployer} onDone={onAccount} />
+        <AuthForm lang={lang} onDone={onAccount} />
       ) : (
         <h1>{t(lang, { fr: 'Connexion', ar: 'تسجيل الدخول', en: 'Sign in' })}</h1>
       )}

@@ -6,7 +6,7 @@ export interface TtsClipDef {
 }
 
 /**
- * 12 core natural TTS scripts for Qadirin · قادرين (FR / AR / EN).
+ * 11 core natural TTS scripts for Qadirin · قادرين (FR / AR / EN).
  */
 export const TTS_CLIPS: Record<string, TtsClipDef> = {
   welcome_gateway: {
@@ -31,14 +31,6 @@ export const TTS_CLIPS: Record<string, TtsClipDef> = {
       fr: 'Voici les centres d’orientation, les maisons de jeunes, les formations et les hôpitaux près de chez vous. Choisissez votre ville dans la liste, ou affichez la carte si vous avez du réseau.',
       ar: 'هذه أقرب مراكز التوجيه ودور الشباب والتكوين والمستشفيات. اختر مدينتك من القائمة أو افتح الخريطة.',
       en: 'Here are the support centers, youth houses, training institutes, and hospitals near you. Pick your city from the fast list, or switch to the map anytime.',
-    },
-  },
-  rights_intro: {
-    id: 'rights_intro',
-    texts: {
-      fr: 'Vous avez droit à la carte gratuite de personne handicapée, au quota de 7 pour cent dans la fonction publique, et à de nombreux services CNOPS et universitaires.',
-      ar: 'لك الحق في بطاقة الشخص في وضعية إعاقة مجانًا، وحصة 7 بالمئة في الوظيفة العمومية، وخدمات CNOPS والمرافق الجامعي.',
-      en: 'You are entitled to the free disability card, the 7 percent public-sector quota, CNOPS health coverage extensions, and university assistant authorizations.',
     },
   },
   passport_intro: {
@@ -84,9 +76,9 @@ export const TTS_CLIPS: Record<string, TtsClipDef> = {
   faq_carte: {
     id: 'faq_carte',
     texts: {
-      fr: 'La carte de personne handicapée est gratuite et valable 7 ans. Déposez votre certificat médical sur khadamaty.social.gov.ma ou au COAPH le plus proche.',
-      ar: 'بطاقة الشخص في وضعية إعاقة مجانية وصالحة 7 سنوات. أودع طلبك عبر khadamaty.social.gov.ma أو في أقرب مركز COAPH.',
-      en: 'The disability card is free and valid for 7 years. Submit your medical certificate online at khadamaty.social.gov.ma or through your nearest COAPH center.',
+      fr: 'La carte de personne handicapée est gratuite et valable 7 ans. Elle n’est pas encore ouverte à tous : demandez d’abord au COAPH le plus proche.',
+      ar: 'بطاقة الشخص في وضعية إعاقة مجانية وصالحة 7 سنوات. لم تُفتح للجميع بعد: اسأل أولًا أقرب مركز COAPH.',
+      en: 'The disability card is free and valid for 7 years. It is not open to everyone yet: ask your nearest COAPH center first.',
     },
   },
   faq_tanger: {

@@ -1,10 +1,12 @@
+import clipList from '../data/audio_clips.json';
 import { TTS_CLIPS } from '../data/ttsClips';
 import type { Lang } from '../types';
+import { audioKey } from './audioKey';
 
 export type TtsEngineStatus = 'idle' | 'studio_mp3' | 'local_neural' | 'browser';
 
 const LOCAL_TTS_URL = (import.meta.env.VITE_LOCAL_TTS_URL as string | undefined) || '';
-const STUDIO_CLIPS_ENABLED = (import.meta.env.VITE_STUDIO_AUDIO as string | undefined) === 'true';
+const RECORDED = new Set<string>(clipList);
 
 let currentAudio: HTMLAudioElement | null = null;
 let lastAudioUrl: string | null = null;
@@ -96,10 +98,10 @@ async function tryLocalNeuralTts(text: string, lang: Lang, onEnd: () => void): P
 }
 
 /**
- * Hybrid Natural TTS Engine for Qadirin:
- * 1) Pre-rendered Studio MP3 (Oussamamaat/golha-darija-tts) when VITE_STUDIO_AUDIO=true
- * 2) Local Open-Source Neural TTS API (Tilas/neutts-air-darija-v1 Apache-2.0 CPU) when VITE_LOCAL_TTS_URL is configured
- * 3) Smart browser speechSynthesis choosing the highest-quality installed Arabic/French voice
+ * Reads a text aloud, first way that works:
+ * 1) recorded natural voice (scripts/make_audio.ts), one file per line of text
+ * 2) local neural voice server, when VITE_LOCAL_TTS_URL is set
+ * 3) the best voice of the browser
  */
 export async function playNaturalTts(opts: {
   text: string;
@@ -113,11 +115,12 @@ export async function playNaturalTts(opts: {
   const resolvedText = clipId && TTS_CLIPS[clipId] ? TTS_CLIPS[clipId].texts[lang] : text;
   const finish = () => onStatus('idle');
 
-  // 1. Pre-rendered Golha / Studio MP3 clip (instant & offline-ready for pitch!)
-  if (STUDIO_CLIPS_ENABLED && clipId) {
-    const studioUrl = `/audio/${lang}/${clipId}.mp3`;
-    const played = await tryPlayAudioUrl(studioUrl, finish);
-    if (played) {
+  // 1. Recorded natural voice. A text that has changed since the recording is not in the list, so it is never misread.
+  const recorded = resolvedText.split('\n').map((part) => audioKey(part, lang));
+  if (recorded.every((key) => RECORDED.has(key))) {
+    const playFrom = (i: number): Promise<boolean> =>
+      tryPlayAudioUrl(`/audio/${recorded[i]}.mp3`, () => (i + 1 < recorded.length ? void playFrom(i + 1).then((ok) => ok || finish()) : finish()));
+    if (await playFrom(0)) {
       onStatus('studio_mp3');
       return;
     }

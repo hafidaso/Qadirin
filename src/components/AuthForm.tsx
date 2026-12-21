@@ -5,11 +5,12 @@ import { supabase } from '../utils/supabase';
 import { t, type TrText } from '../i18n';
 import type { Lang } from '../types';
 
+export type SignupRole = 'person' | 'employer' | 'association' | 'decider';
 type Mode = 'signin' | 'signup' | 'forgot' | 'newPassword';
 
 interface AuthFormProps {
   lang: Lang;
-  forEmployer?: boolean;
+  signupAs?: { role: SignupRole; label: TrText }; // absent = sign in
   recovering?: boolean;
   onDone: () => void;
 }
@@ -38,12 +39,12 @@ function errorText(code: string | undefined): TrText {
   }
 }
 
-export default function AuthForm({ lang, forEmployer = false, recovering = false, onDone }: AuthFormProps) {
-  const [mode, setMode] = useState<Mode>(recovering ? 'newPassword' : 'signin');
+export default function AuthForm({ lang, signupAs, recovering = false, onDone }: AuthFormProps) {
+  const [mode, setMode] = useState<Mode>(recovering ? 'newPassword' : signupAs ? 'signup' : 'signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState(forEmployer ? 'employer' : 'person');
+  const role = signupAs?.role ?? 'person';
   const [orgName, setOrgName] = useState('');
   const [region, setRegion] = useState('');
   const [agreed, setAgreed] = useState(false);
@@ -119,15 +120,10 @@ export default function AuthForm({ lang, forEmployer = false, recovering = false
 
       {mode === 'signup' && (
         <>
-          <div>
-            <label className="field-label" htmlFor="au-role">{t(lang, { fr: 'Ce compte est pour', ar: 'هذا الحساب لـ', en: 'This account is for' })}</label>
-            <select id="au-role" className="input-select" value={role} onChange={(e) => setRole(e.target.value)}>
-              <option value="person">{t(lang, { fr: 'Une personne qui cherche un emploi', ar: 'شخص يبحث عن عمل', en: 'A person looking for work' })}</option>
-              <option value="employer">{t(lang, { fr: 'Une entreprise', ar: 'شركة', en: 'A company' })}</option>
-              <option value="association">{t(lang, { fr: 'Une association ou un centre COAPH', ar: 'جمعية أو مركز COAPH', en: 'An association or COAPH center' })}</option>
-              <option value="decider">{t(lang, { fr: 'Un ministère ou une administration', ar: 'وزارة أو إدارة', en: 'A ministry or public body' })}</option>
-            </select>
-          </div>
+          {signupAs && <p className="login-profile">
+            <span>{t(lang, { fr: 'Votre profil :', ar: 'صفتك:', en: 'Your profile:' })} <strong>{t(lang, signupAs.label)}</strong></span>
+            <a href="#/inscription">{t(lang, { fr: 'Changer', ar: 'تغيير', en: 'Change' })}</a>
+          </p>}
           {role !== 'person' && (
           <div>
             <label className="field-label" htmlFor="au-org">{t(lang, { fr: 'Nom de l’organisation', ar: 'اسم المؤسسة', en: 'Organisation name' })}</label>
@@ -189,11 +185,16 @@ export default function AuthForm({ lang, forEmployer = false, recovering = false
       </button>
       {mode === 'signin' && (
         <div className="login-links">
-          <button type="button" onClick={() => switchTo('signup')}>{t(lang, { fr: 'Créer un compte', ar: 'إنشاء حساب جديد', en: 'Create an account' })}</button>
+          <a href="#/inscription">{t(lang, { fr: 'Créer un compte', ar: 'إنشاء حساب جديد', en: 'Create an account' })}</a>
           <button type="button" onClick={() => switchTo('forgot')}>{t(lang, { fr: 'Mot de passe oublié ?', ar: 'نسيت كلمة المرور؟', en: 'Forgot your password?' })}</button>
         </div>
       )}
-      {(mode === 'signup' || mode === 'forgot') && (
+      {mode === 'signup' && (
+        <div className="login-links">
+          <a href="#/connexion">{t(lang, { fr: 'J’ai déjà un compte', ar: 'لدي حساب', en: 'I already have an account' })}</a>
+        </div>
+      )}
+      {mode === 'forgot' && (
         <div className="login-links">
           <button type="button" onClick={() => switchTo('signin')}>{t(lang, { fr: 'J’ai déjà un compte', ar: 'لدي حساب', en: 'I already have an account' })}</button>
         </div>

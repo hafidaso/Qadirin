@@ -1366,7 +1366,6 @@ main:focus {
 }
 
 .public-wrap a.btn-primary,
-.account-bar a,
 .header-login {
   text-decoration: none;
 }
@@ -1561,7 +1560,6 @@ a.btn-primary:hover {
   border-top: 1px solid var(--border);
 }
 
-.account-bar,
 .account-name {
   display: flex;
   align-items: center;
@@ -1579,12 +1577,7 @@ a.btn-primary:hover {
   white-space: nowrap;
 }
 
-.account-name svg {
-  flex-shrink: 0;
-}
-
-.header-login,
-.account-bar a {
+.header-login {
   min-height: 44px;
   white-space: nowrap;
 }
@@ -1599,10 +1592,6 @@ a.btn-primary:hover {
 
   .landing-hero {
     gap: 2rem;
-  }
-
-  .account-name > svg {
-    display: none;
   }
 }
 
@@ -1812,6 +1801,14 @@ a.btn-primary:hover {
   margin: 0;
 }
 
+/* Wider than the other pages: the map is the page. */
+.model,
+.model-head {
+  --wide: min(100vw - 3rem, 1640px);
+  width: var(--wide);
+  margin-inline: calc(50% - var(--wide) / 2);
+}
+
 .model {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 24rem;
@@ -1821,7 +1818,7 @@ a.btn-primary:hover {
 .model-stage {
   position: sticky;
   top: 1rem;
-  height: min(82vh, 820px);
+  height: clamp(480px, 100vh - 13.5rem, 860px);
   overflow: hidden;
   border-radius: var(--radius-md);
   background: #d5e6e0;
@@ -1841,7 +1838,7 @@ a.btn-primary:hover {
   left: 0;
   pointer-events: none;
   white-space: nowrap;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.3;
 }
 
@@ -2013,6 +2010,12 @@ a.btn-primary:hover {
 }
 
 @media (max-width: 900px) {
+  .model,
+  .model-head {
+    width: auto;
+    margin-inline: 0;
+  }
+
   .model {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
