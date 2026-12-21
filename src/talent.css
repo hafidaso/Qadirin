@@ -301,3 +301,24 @@ summary:hover { color: var(--accent); }
 @media (max-width: 680px) { .decision-facts > div { grid-template-columns: minmax(0, 1fr); } }
 .decision > h3 { margin: 1.25rem 0 0; }
 .decision > .panel { padding: 0; border: 0; background: none; box-shadow: none; }
+.decision-main { border-inline-start: 6px solid var(--accent); }
+.decision-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.decision-figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-block-start: 1px solid var(--border); padding-block-start: .75rem; }
+.decision-figures dd { margin: 0; font-size: 2.25rem; font-weight: 800; line-height: 1.2; }
+.decision-figures dt { color: var(--ink-muted); }
+.region-bars { display: grid; gap: 2px; margin-block: 1rem; }
+.region-bars button { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 5rem 9.5rem; align-items: center; gap: .75rem; min-block-size: 44px; padding: .35rem .6rem; font: inherit; color: var(--ink); text-align: start; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; }
+.region-bars button:hover { background: var(--surface-subtle); }
+.region-bars button[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
+.region-track > span { display: block; block-size: 14px; background: var(--accent); border-start-end-radius: 4px; border-end-end-radius: 4px; }
+.region-value { text-align: end; }
+.region-gap { font-size: var(--text-sm); font-weight: 700; }
+.region-detail { border-block-start: 1px solid var(--border); padding-block-start: 1rem; }
+.region-detail h3 { margin: 0; }
+@media (max-width: 760px) {
+  .region-bars button { grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .75rem; }
+  .region-track { grid-column: 1 / -1; grid-row: 2; }
+  .region-gap:empty { display: none; }
+  .region-gap { grid-column: 1 / -1; }
+}
+.region-detail td.tabular { text-align: start; direction: inherit; }
