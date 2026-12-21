@@ -35,6 +35,8 @@ test('Arabic ads are read too, and what is not written stays unknown', () => {
 
 test('help is found in the city, else in the region, else nowhere', () => {
   expect(helpNear('anapec', person)?.regionCode).toBe('DRT');
+  // The official file places a Berrechid agency in Ouarzazate.
+  expect(helpNear('anapec', { city: 'Ouarzazate', regionCode: 'DRT' })?.nameFr).toContain('OUARZAZATE');
   expect(helpNear('coaph', person)?.regionCode).toBe('DRT');
   expect(helpNear('coaph', { city: '', regionCode: '' })).toBeUndefined();
 });

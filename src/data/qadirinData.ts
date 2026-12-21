@@ -19,13 +19,21 @@ import type {
   Structure,
 } from '../types';
 
+// Four ANAPEC agencies whose name and address say one city while the city and GPS columns of the official file say another.
+const MISPLACED: Record<string, Partial<Structure>> = {
+  'anapec-1179': { city: 'Sefrou', province: 'Sefrou', lat: 33.8305, lon: -4.8353, coordQuality: 'province_centroid' },
+  'anapec-3149': { city: 'Berrechid', province: 'Berrechid', lat: 33.2655, lon: -7.5876, coordQuality: 'province_centroid' },
+  'anapec-3471': { city: 'El Jadida', province: 'El Jadida', lat: 33.2316, lon: -8.5007, coordQuality: 'province_centroid' },
+  'anapec-3741': { city: 'Larache', province: 'Larache', lat: 35.1932, lon: -6.1557, coordQuality: 'province_centroid' },
+};
+
 export const allStructures: Structure[] = [
   ...(baseStructuresRaw as Structure[]),
   ...(mjccRaw as Structure[]),
   ...(hopitauxRaw as Structure[]),
   ...(btsRaw as Structure[]),
   // The source file rounded some numbers (212536000000) or kept only the country code: nobody can call those.
-].map((s) => ({
+].map((s) => ({ ...s, ...MISPLACED[s.id] })).map((s) => ({
   ...s,
   phone: /^212(\d{3}0{6})?$/.test(s.phone) ? '' : s.phone,
   // The 2022 file still files some provinces under their region from before 2015 (Essaouira, Ouarzazate, Midelt…).

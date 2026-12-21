@@ -33,20 +33,21 @@ export function OpportunityPlan({ lang, job, passport }: { lang: Lang; job: Oppo
           en: `This job can become accessible. To request: ${plan.adapt.length}. To check: ${plan.ask.length}. Already fine: ${plan.ready.length}.`,
         });
 
-  const lines = (items: typeof plan.adapt) => items.map(({ need, rules }) => `- ${needLabel(need)} : ${ruleText(rules[0])}`);
+  const officialRef = plan.adapt.some(({ rules }) => rules.some((rule) => rule.legalRef.includes('data.gov.ma')));
   const letter = [
     t(lang, { fr: 'Bonjour,', ar: 'السلام عليكم،', en: 'Hello,' }),
     t(lang, { fr: `Le poste « ${job.title} » m’intéresse.`, ar: `يهمني منصب «${job.title}».`, en: `I am interested in the position “${job.title}”.` }) +
       (plan.haveSkills.length ? ` ${t(lang, { fr: 'J’ai ces compétences :', ar: 'لدي هذه المهارات:', en: 'I have these skills:' })} ${plan.haveSkills.map((s) => skillLabel(lang, s)).join(lang === 'ar' ? '، ' : ', ')}.` : ''),
-    ...(plan.adapt.length ? [t(lang, { fr: 'Pour bien travailler, je vous propose ces aménagements :', ar: 'لكي أعمل في ظروف جيدة، أقترح هذه التهيئات:', en: 'To work well, I suggest these adjustments:' }), ...lines(plan.adapt)] : []),
+    ...(plan.adapt.length ? [t(lang, { fr: 'Pour bien travailler, je vous propose ces aménagements :', ar: 'لكي أعمل في ظروف جيدة، أقترح هذه التهيئات:', en: 'To work well, I suggest these adjustments:' }), ...plan.adapt.map(({ need, rules }) => `- ${needLabel(need)} : ${rules.map(ruleText).join(lang === 'ar' ? '؛ ' : ' ; ')}`)] : []),
     ...(plan.ask.length ? [t(lang, { fr: 'Pouvez-vous me confirmer ces points ?', ar: 'هل يمكنكم تأكيد هذه النقاط؟', en: 'Could you confirm these points?' }), ...plan.ask.map(({ need }) => `- ${needLabel(need)}`)] : []),
-    t(lang, { fr: 'Les normes viennent du guide officiel d’accessibilité publié sur data.gov.ma. Je suis disponible pour en parler.', ar: 'المعايير مأخوذة من الدليل الرسمي للولوجيات المنشور على data.gov.ma. أنا رهن إشارتكم للحديث في الموضوع.', en: 'The standards come from the official accessibility guide published on data.gov.ma. I am available to discuss them.' }),
+    ...(officialRef ? [t(lang, { fr: 'Les normes d’accessibilité viennent du guide officiel publié sur data.gov.ma.', ar: 'معايير الولوجيات مأخوذة من الدليل الرسمي المنشور على data.gov.ma.', en: 'The accessibility standards come from the official guide published on data.gov.ma.' })] : []),
+    t(lang, { fr: 'Je suis disponible pour en parler.', ar: 'أنا رهن إشارتكم للحديث في الموضوع.', en: 'I am available to discuss this.' }),
   ].join('\n');
 
   const helpers: { category: StructureCategory; why: string }[] = [
     ...(open ? [{ category: 'coaph' as const, why: t(lang, { fr: 'Vous aider à demander les aménagements', ar: 'لمساعدتك في طلب التهيئات', en: 'Help you request the adjustments' }) }] : []),
     { category: 'anapec', why: t(lang, { fr: 'Vous accompagner dans la candidature', ar: 'لمواكبتك في الترشح', en: 'Support your application' }) },
-    ...(plan.missingSkills.length || plan.degree === 'gap' ? [{ category: 'ofppt' as const, why: t(lang, { fr: 'Demander une formation pour ce qui vous manque', ar: 'للسؤال عن تكوين في ما ينقصك', en: 'Ask about training for what is missing' }) }] : []),
+    ...(passport && (plan.missingSkills.length || plan.degree === 'gap') ? [{ category: 'ofppt' as const, why: t(lang, { fr: 'Demander une formation pour ce qui vous manque', ar: 'للسؤال عن تكوين في ما ينقصك', en: 'Ask about training for what is missing' }) }] : []),
   ];
 
   const rulesList = (items: typeof plan.adapt, ask: boolean) => (
