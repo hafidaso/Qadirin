@@ -5,7 +5,7 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
 ## Site public et espaces
 
 - **`#/`** : Présentation du projet (`#/projet`, `#/comptes`, `#/a-propos`)
-- **`#/connexion`** : Choix du profil, puis compte personnel (sur l'appareil) ou compte de démonstration. Il n'y a pas encore d'authentification.
+- **`#/connexion`** : Choix du profil, puis compte réel (e-mail et mot de passe), profil sans compte (sur l'appareil) ou compte de démonstration.
 - **`#/jeune`** : **Espace personnel** (son propre profil, ou la démo de Hiba)
   - `#/jeune` : Accueil guidé et lecture vocale
   - `#/jeune/carte` : **1 414 structures officielles** (liste rapide économe en données + carte Leaflet, pilote Drâa-Tafilalet `Midelt = 0 COAPH`, signalement en 5 questions + **pré-audit photo Claude Vision**)
@@ -43,6 +43,16 @@ CLAUDE_MODEL=claude-sonnet-4-5
 ```
 
 Sans clé, toutes les fonctions IA basculent proprement vers le mode local hors ligne. Pour la production : `node server/claudeProxy.mjs`.
+
+### Activer les comptes réels (Supabase)
+
+Ajoutez `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` dans `.env.local` et chez l'hébergeur. Sans ces valeurs, l'application fonctionne sur l'appareil seulement.
+
+- **Base** : `supabase/migrations/`. Règles d'accès testées par `supabase/tests/access_rules.sql`.
+- **Approuver une organisation** : Supabase > Table Editor > `accounts`, vérifier l'organisation (et sa région), puis mettre `approved` à `true`.
+- **Adresse du site** : Supabase > Authentication > URL Configuration, sinon les liens envoyés par e-mail n'ouvrent pas l'application.
+- **E-mails** : configurer un serveur SMTP, le service par défaut n'écrit qu'aux membres de l'équipe Supabase.
+- **Avant toute donnée réelle** : vérifier les obligations CNDP (loi 09-08).
 
 ## Regénérer les données `data.gov.ma`
 

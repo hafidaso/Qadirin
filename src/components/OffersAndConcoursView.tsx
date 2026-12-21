@@ -233,9 +233,9 @@ export default function OffersAndConcoursView({
                     <span className="rights-meta">
                       {applied
                         ? t(lang, {
-                            fr: 'Candidature enregistrée sur cet appareil (démonstration : aucune entreprise réelle n’est contactée).',
-                            ar: 'تم تسجيل ترشيحك على هذا الجهاز (نسخة تجريبية: لا يتم الاتصال بأي شركة حقيقية).',
-                            en: 'Application saved on this device (demo: no real company is contacted).',
+                            fr: 'Candidature enregistrée (démonstration : aucune entreprise réelle n’est contactée).',
+                            ar: 'تم تسجيل ترشيحك (نسخة تجريبية: لا يتم الاتصال بأي شركة حقيقية).',
+                            en: 'Application saved (demo: no real company is contacted).',
                           })
                         : t(lang, {
                             fr: 'Envoi sans diagnostic médical : seuls vos besoins pratiques sont transmis.',

@@ -28,6 +28,8 @@ function errorText(code: string | undefined): TrText {
       return { fr: 'Choisissez un mot de passe différent de l’ancien.', ar: 'اختر كلمة مرور مختلفة عن القديمة.', en: 'Choose a password different from the old one.' };
     case 'email_address_invalid':
       return { fr: 'Cette adresse e-mail n’est pas valide.', ar: 'عنوان البريد غير صالح.', en: 'This email address is not valid.' };
+    case 'email_address_not_authorized':
+      return { fr: 'Les inscriptions ne sont pas encore ouvertes. Vous pouvez continuer sans compte.', ar: 'التسجيل غير مفتوح بعد. يمكنك المتابعة بدون حساب.', en: 'Sign-up is not open yet. You can continue without an account.' };
     case 'over_email_send_rate_limit':
     case 'over_request_rate_limit':
       return { fr: 'Trop d’essais. Attendez un moment, puis réessayez.', ar: 'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.', en: 'Too many attempts. Wait a moment, then try again.' };
