@@ -497,7 +497,7 @@ export default function App() {
         {!user ? (
           inOrganisation ? (
             <main id="main-content" tabIndex={-1} className="workspace">
-              <OrganisationView lang={lang} account={account} />
+              <OrganisationView lang={lang} account={account} onSpeak={speak} />
               <DeleteAccount lang={lang} onDelete={eraseAccount} />
             </main>
           ) : (publicRoute.account || publicRoute.organisation) && session.loadState !== 'ready' ? (

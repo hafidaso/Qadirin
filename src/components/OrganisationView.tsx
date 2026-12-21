@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, useEffect, useState } from 'react';
 import { ALL_SKILLS, NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 import { EDUCATION_LEVELS, LANGUAGES, WORK_MODES } from '../data/profileOptions';
 import { regionalStats } from '../data/qadirinData';
@@ -6,6 +6,8 @@ import ContactCandidate from './ContactCandidate';
 import { supabase } from '../utils/supabase';
 import { t, type TrText } from '../i18n';
 import type { Account, Lang } from '../types';
+
+const DeciderAccountView = lazy(() => import('./DeciderAccountView'));
 
 const SOURCES = { employer: 'company_candidates', association: 'association_people', decider: 'ministry_stats' } as const;
 
@@ -40,7 +42,7 @@ type Row = Record<string, unknown>;
 const text = (v: unknown) => (typeof v === 'string' ? v : '');
 const has = (v: unknown, id: string) => Array.isArray(v) && v.includes(id);
 
-export default function OrganisationView({ lang, account }: { lang: Lang; account: Account }) {
+export default function OrganisationView({ lang, account, onSpeak }: { lang: Lang; account: Account; onSpeak: (text: string) => void }) {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -95,6 +97,71 @@ export default function OrganisationView({ lang, account }: { lang: Lang; accoun
     );
   }
 
+  const content = failed ? (
+    <div className="panel" role="alert">
+      <p style={{ marginTop: 0 }}>{t(lang, { fr: 'Les données n’ont pas pu être chargées.', ar: 'تعذّر تحميل البيانات.', en: 'The data could not be loaded.' })}</p>
+      <button type="button" className="btn-secondary" onClick={() => setAttempt((n) => n + 1)}>{t(lang, { fr: 'Réessayer', ar: 'إعادة المحاولة', en: 'Try again' })}</button>
+    </div>
+  ) : !rows ? (
+    <p role="status">{t(lang, { fr: 'Chargement…', ar: 'جارٍ التحميل…', en: 'Loading…' })}</p>
+  ) : !rows.length ? (
+    <div className="panel"><p style={{ margin: 0 }}>{t(lang, empty)}</p></div>
+  ) : role === 'decider' ? (
+    <div className="landing-audiences" style={{ marginTop: 0 }}>
+      {Object.entries(DIMENSIONS).map(([id, label]) => {
+        const stats = rows.filter((r) => r.dimension === id && statLabel(id, r.key));
+        return stats.length > 0 && (
+          <table key={id} className="data-table">
+            <caption className="field-label" style={{ textAlign: 'start' }}>{t(lang, label)}</caption>
+            <tbody>
+              {stats.map((r) => (
+                <tr key={text(r.key)}>
+                  <th scope="row">{statLabel(id, r.key)}</th>
+                  <td className="tabular">{Number(r.total)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        );
+      })}
+    </div>
+  ) : (
+    <div className="panel">
+      {rows.map((r, i) => (
+        <article key={text(r.ref) || i} className="org-row">
+          {role === 'employer' ? (
+            <>
+              <h2 className="section-title">{text(r.name) || <>{t(lang, { fr: 'Profil', ar: 'ملف', en: 'Profile' })} <span dir="ltr">{text(r.ref).slice(0, 6)}</span></>}</h2>
+              <p className="rights-meta">{[regionName(r.region_code), option(EDUCATION_LEVELS, r.education), option(WORK_MODES, r.work_mode)].filter(Boolean).join(' · ')}</p>
+              {line(jobLabel, text(r.target_job))}
+              {line({ fr: 'Compétences :', ar: 'المهارات:', en: 'Skills:' }, ALL_SKILLS.filter((s) => has(r.skills, s)).map((s) => skillLabel(lang, s)).join(' · '))}
+              {line({ fr: 'Langues :', ar: 'اللغات:', en: 'Languages:' }, Object.keys(LANGUAGES).filter((l) => has(r.languages, l)).map((l) => t(lang, LANGUAGES[l])).join(' · '))}
+            </>
+          ) : (
+            <>
+              <h2 className="section-title">{text(r.name)}</h2>
+              <p className="rights-meta">{text(r.city)}</p>
+              {line({ fr: 'Téléphone :', ar: 'الهاتف:', en: 'Phone:' }, text(r.phone))}
+              {line(jobLabel, text(r.target_job))}
+            </>
+          )}
+          {line(needLabel, needs(r.needs))}
+          {role === 'employer' && <ContactCandidate lang={lang} candidate={text(r.ref)} status={text(r.request_status)} phone={text(r.phone)} />}
+        </article>
+      ))}
+    </div>
+  );
+
+  if (role === 'decider') {
+    return (
+      <DeciderAccountView lang={lang} onSpeak={onSpeak}>
+        <h3>{t(lang, title)}</h3>
+        <p className="rights-meta">{t(lang, intro)}</p>
+        {content}
+      </DeciderAccountView>
+    );
+  }
+
   return (
     <section aria-labelledby="org-h">
       <div className="view-head">
@@ -104,60 +171,7 @@ export default function OrganisationView({ lang, account }: { lang: Lang; accoun
         </div>
       </div>
 
-      {failed ? (
-        <div className="panel" role="alert">
-          <p style={{ marginTop: 0 }}>{t(lang, { fr: 'Les données n’ont pas pu être chargées.', ar: 'تعذّر تحميل البيانات.', en: 'The data could not be loaded.' })}</p>
-          <button type="button" className="btn-secondary" onClick={() => setAttempt((n) => n + 1)}>{t(lang, { fr: 'Réessayer', ar: 'إعادة المحاولة', en: 'Try again' })}</button>
-        </div>
-      ) : !rows ? (
-        <p role="status">{t(lang, { fr: 'Chargement…', ar: 'جارٍ التحميل…', en: 'Loading…' })}</p>
-      ) : !rows.length ? (
-        <div className="panel"><p style={{ margin: 0 }}>{t(lang, empty)}</p></div>
-      ) : role === 'decider' ? (
-        <div className="landing-audiences" style={{ marginTop: 0 }}>
-          {Object.entries(DIMENSIONS).map(([id, label]) => {
-            const stats = rows.filter((r) => r.dimension === id && statLabel(id, r.key));
-            return stats.length > 0 && (
-              <table key={id} className="data-table">
-                <caption className="field-label" style={{ textAlign: 'start' }}>{t(lang, label)}</caption>
-                <tbody>
-                  {stats.map((r) => (
-                    <tr key={text(r.key)}>
-                      <th scope="row">{statLabel(id, r.key)}</th>
-                      <td className="tabular">{Number(r.total)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="panel">
-          {rows.map((r, i) => (
-            <article key={text(r.ref) || i} className="org-row">
-              {role === 'employer' ? (
-                <>
-                  <h2 className="section-title">{text(r.name) || <>{t(lang, { fr: 'Profil', ar: 'ملف', en: 'Profile' })} <span dir="ltr">{text(r.ref).slice(0, 6)}</span></>}</h2>
-                  <p className="rights-meta">{[regionName(r.region_code), option(EDUCATION_LEVELS, r.education), option(WORK_MODES, r.work_mode)].filter(Boolean).join(' · ')}</p>
-                  {line(jobLabel, text(r.target_job))}
-                  {line({ fr: 'Compétences :', ar: 'المهارات:', en: 'Skills:' }, ALL_SKILLS.filter((s) => has(r.skills, s)).map((s) => skillLabel(lang, s)).join(' · '))}
-                  {line({ fr: 'Langues :', ar: 'اللغات:', en: 'Languages:' }, Object.keys(LANGUAGES).filter((l) => has(r.languages, l)).map((l) => t(lang, LANGUAGES[l])).join(' · '))}
-                </>
-              ) : (
-                <>
-                  <h2 className="section-title">{text(r.name)}</h2>
-                  <p className="rights-meta">{text(r.city)}</p>
-                  {line({ fr: 'Téléphone :', ar: 'الهاتف:', en: 'Phone:' }, text(r.phone))}
-                  {line(jobLabel, text(r.target_job))}
-                </>
-              )}
-              {line(needLabel, needs(r.needs))}
-              {role === 'employer' && <ContactCandidate lang={lang} candidate={text(r.ref)} status={text(r.request_status)} phone={text(r.phone)} />}
-            </article>
-          ))}
-        </div>
-      )}
+      {content}
     </section>
   );
 }

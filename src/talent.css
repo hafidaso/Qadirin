@@ -299,3 +299,5 @@ summary:hover { color: var(--accent); }
 .decision-facts dt { font-weight: 700; }
 .decision-facts dd { margin: 0; }
 @media (max-width: 680px) { .decision-facts > div { grid-template-columns: minmax(0, 1fr); } }
+.decision > h3 { margin: 1.25rem 0 0; }
+.decision > .panel { padding: 0; border: 0; background: none; box-shadow: none; }

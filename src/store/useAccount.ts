@@ -60,17 +60,20 @@ export function useAccount() {
     (next: SharedPassport): Promise<boolean> => {
       if (!supabase || !userId) return Promise.resolve(false);
       const db = supabase;
+      const shareEnabled = passport?.shareEnabled ?? false;
       setPassport(next);
       const run = saveQueue.current.then(async () => {
         const { error } = await db
           .from('profiles')
           .upsert({ user_id: userId, data: next, updated_at: new Date().toISOString() });
+        // Answers stay on screen to retry, but sharing must never look changed when it is not.
+        if (error) setPassport((shown) => (shown === next ? { ...next, shareEnabled } : shown));
         return !error;
       });
       saveQueue.current = run;
       return run;
     },
-    [userId]
+    [userId, passport]
   );
 
   const signOut = useCallback(async () => {

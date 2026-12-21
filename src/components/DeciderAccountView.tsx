@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Volume2 } from 'lucide-react';
 import { qadirinSummary, regionalStats } from '../data/qadirinData';
 import type { Lang } from '../types';
@@ -153,7 +154,13 @@ const MINISTERIAL_PROJECTS: MinisterialProject[] = [
 // Most employees per centre first.
 const REGIONS = [...regionalStats.regions].sort((a, b) => (b.employeesPerCoaph ?? 0) - (a.employeesPerCoaph ?? 0));
 
-export default function DeciderAccountView({ lang, onSpeak }: { lang: Lang; onSpeak: (text: string) => void }) {
+interface DeciderAccountViewProps {
+  lang: Lang;
+  onSpeak: (text: string) => void;
+  children?: ReactNode; // figures on registered people, for a real ministry account
+}
+
+export default function DeciderAccountView({ lang, onSpeak, children }: DeciderAccountViewProps) {
   const number = new Intl.NumberFormat(lang === 'ar' ? 'ar-MA' : lang);
   const { rgph2024, draaProvinces } = qadirinSummary;
   const millions = number.format(parseFloat(rgph2024.totalPsh.replace(',', '.')));
@@ -238,6 +245,7 @@ export default function DeciderAccountView({ lang, onSpeak }: { lang: Lang; onSp
           ar: 'المصدر: إحصاء 2024، أرقام وطنية. لا نتوفر بعد على هذا العدد حسب الجهات.',
           en: 'Source: 2024 census (RGPH), national figures. We do not have this number by region yet.',
         })}</p>
+        {children}
       </section>
 
       <section className="panel decision" aria-labelledby="q-first">
