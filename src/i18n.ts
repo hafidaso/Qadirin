@@ -40,17 +40,17 @@ export const UI = {
     jeune: {
       title: { fr: 'Mon espace', ar: 'فضائي الشخصي', en: 'My space' },
       desc: {
-        fr: 'Droits, lieux proches, assistant vocal, passeport QR et signalement en 5 questions.',
-        ar: 'الحقوق، الأماكن القريبة، المساعد الصوتي، جواز QR والتبليغ في 5 أسئلة.',
-        en: 'Rights, nearby support, voice assistant, QR passport, and 5-question reporting.',
+        fr: 'Droits, lieux proches, assistant vocal, profil professionnel et signalement en 5 questions.',
+        ar: 'الحقوق، الأماكن القريبة، المساعد الصوتي، الملف المهني والتبليغ في 5 أسئلة.',
+        en: 'Rights, nearby support, voice assistant, professional profile, and 5-question reporting.',
       },
     },
     employer: {
       title: { fr: 'Entreprise', ar: 'الشركة', en: 'Company' },
       desc: {
-        fr: 'Lire les passeports reçus, adapter un poste (Loi 10-03), publier une offre accessible.',
-        ar: 'قراءة الجوازات الواردة، تكييف المناصب (قانون 10-03)، ونشر عرض شغل ولوج.',
-        en: 'Review received passports, adapt jobs (Law 10-03), and post accessible roles.',
+        fr: 'Lire les profils reçus, adapter un poste (Loi 10-03), publier une offre accessible.',
+        ar: 'قراءة الملفات الواردة، تكييف المناصب (قانون 10-03)، ونشر عرض شغل ولوج.',
+        en: 'Review received profiles, adapt jobs (Law 10-03), and post accessible roles.',
       },
     },
     association: {
@@ -67,14 +67,6 @@ export const UI = {
         fr: 'Suivre les besoins par région et prioriser les projets.',
         ar: 'تتبع الحاجيات حسب الجهات وتحديد أولويات المشاريع.',
         en: 'Track needs by region and prioritise projects.',
-      },
-    },
-    opendata: {
-      title: { fr: 'Gestion des données ouvertes', ar: 'تدبير البيانات المفتوحة', en: 'Open data management' },
-      desc: {
-        fr: 'Contrôler les 10 fichiers officiels et exporter les données.',
-        ar: 'مراقبة الملفات الرسمية العشرة وتصدير البيانات.',
-        en: 'Check the 10 official datasets and export data.',
       },
     },
   } as Record<AccountRole, { title: TrText; desc: TrText }>,

@@ -320,52 +320,7 @@ Return STRICT JSON only: {"q1StepFree": boolean, "q2ElevatorOrGround": boolean, 
   return null;
 }
 
-// 5. Decider 1-Click Strategic Policy Brief
-export async function generatePolicyBrief(
-  payload: {
-    verifiedReports: number;
-    declaredReports: number;
-    rampMissing: number;
-    sanitaryMissing: number;
-    lsmMissing: number;
-    passportsCount: number;
-  },
-  lang: Lang
-): Promise<{ text: string; mode: 'claude' | 'local' }> {
-  const stats = {
-    rgph2024: qadirinSummary.rgph2024,
-    draaProvinces: qadirinSummary.draaProvinces,
-    topCoaphGaps: regionalStats.regions.slice(0, 3),
-    concours: { opened2018_2025: 1450, recruited: 1246, fillRatePct: 85.9, epReserved: 0, ctReserved: 0 },
-    liveSignals: payload,
-  };
-  const res = await callClaude({
-    system: `Write a crisp 1-page executive policy brief (<= 300 words, Markdown headings) for a Moroccan Minister / Regional Director / INDH team in ${langName(lang)}.
-Cite ONLY the verified JSON numbers provided. Highlight Midelt (0 COAPH), Tangier-Tetouan (219,504 CNSS employees per COAPH), the degree gap (85.5% admin seats vs 67.7% no schooling), and 3 concrete 90-day actions.`,
-    userContent: JSON.stringify(stats, null, 2),
-    maxTokens: 700,
-  });
-  if (res.ok) return { text: res.text, mode: 'claude' };
-
-  if (lang === 'ar') {
-    return {
-      mode: 'local',
-      text: `## مذكرة استراتيجية — الإدماج المهني (قادرين · بيانات data.gov.ma)\n\n- **الوضعية الوطنية (إحصاء 2024):** 1.73 مليون شخص في وضعية إعاقة، نسبة الشغل **8.9%** فقط، و**67.7%** بدون مستوى دراسي.\n- **الأولوية الترابية — ميدلت:** 0 مركز COAPH و0 مؤسسة BTS مقابل 7 دور شباب نشطة ومستشفيين عموميين.\n- **الأولوية الوطنية — طنجة-تطوان:** 2 مراكز COAPH فقط لـ **439 007** أجير CNSS (**219 504** أجير لكل مركز).\n- **المباريات الموحدة:** 1 450 منصبًا مفتوحًا مقابل 1 246 توظيفًا فعليًا (**85.9%**)؛ 85.5% بدرجة متصرف (إجازة/ماستر).\n- **الإشارات الميدانية الحية (مجهولة الهوية):** ${payload.verifiedReports} مؤكد، ${payload.declaredReports} مصرّح به، ${payload.sanitaryMissing} بلا مرافق صحية مهيأة.\n\n### توصيات 90 يومًا\n1. إحداث شباك توجيه متنقل في ميدلت انطلاقًا من دور الشباب الـ7.\n2. تعزيز الموارد البشرية لمراكز COAPH في طنجة-تطوان-الحسيمة.\n3. نشر بيانات حصة 7% داخل ملفات المؤسسات العمومية والجماعات الترابية على data.gov.ma.`,
-    };
-  }
-  if (lang === 'en') {
-    return {
-      mode: 'local',
-      text: `## Policy Brief — Inclusive Employment (Qadirin · data.gov.ma)\n\n- **National baseline (Census 2024):** 1.73M persons with disabilities, **8.9%** employed, **67.7%** with no formal schooling.\n- **Draa-Tafilalet priority — Midelt:** 0 COAPH centers and 0 BTS colleges despite 7 active youth centers and 2 public hospitals.\n- **National priority — Tangier-Tetouan:** only 2 COAPH centers for **439,007** CNSS employees (**219,504** employees/center).\n- **Reserved public exams:** 1,450 seats opened vs 1,246 hired (**85.9%**); 85.5% require Bachelor’s/Master’s degrees.\n- **Live anonymized signals:** ${payload.verifiedReports} verified, ${payload.declaredReports} reported, ${payload.sanitaryMissing} lacking accessible restrooms.\n\n### 90-Day Action Plan\n1. Launch a mobile COAPH desk in Midelt anchored in its 7 active youth centers.\n2. Expand COAPH capacity in Tangier-Tetouan-Al Hoceima.\n3. Publish 7% quota breakdowns for public agencies and municipalities on data.gov.ma.`,
-    };
-  }
-  return {
-    mode: 'local',
-    text: `## Note stratégique — Insertion inclusive (Qadirin · data.gov.ma)\n\n- **Constat national (RGPH 2024) :** 1,73 M PSH, **8,9 %** en emploi et **67,7 %** sans niveau scolaire.\n- **Priorité Drâa-Tafilalet — Midelt :** 0 centre COAPH et 0 BTS malgré 7 maisons de jeunes actives et 2 hôpitaux.\n- **Priorité nationale — Tanger-Tétouan :** 2 COAPH pour **439 007** salariés CNSS (**219 504** salariés/centre).\n- **Concours unifiés :** 1 450 postes ouverts / 1 246 recrutés (**85,9 %**), dont 85,5 % Administrateur.\n- **Signaux terrain anonymisés (en direct) :** ${payload.verifiedReports} vérifiés, ${payload.declaredReports} déclarés, ${payload.sanitaryMissing} sans sanitaires PMR.\n\n### 3 actions à 90 jours\n1. Déployer un guichet mobile d’orientation à Midelt via les 7 maisons de jeunes actives.\n2. Renforcer la couverture COAPH de Tanger-Tétouan-Al Hoceïma.\n3. Standardiser et ouvrir la ventilation du quota de 7 % des établissements publics et collectivités sur data.gov.ma.`,
-  };
-}
-
-// 6. Reserved Exam Prep Coach (PDF Idea #25)
+// 5. Reserved Exam Prep Coach (PDF Idea #25)
 export interface QuizQuestion {
   q: string;
   options: string[];

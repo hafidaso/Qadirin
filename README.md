@@ -4,20 +4,20 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
 
 ## Site public et espaces
 
-- **`#/`** : Présentation du projet (`#/projet`, `#/comptes`, `#/a-propos`)
+- **`#/`** : Présentation du projet (`#/projet`, `#/comptes`, `#/sources`, `#/a-propos`)
+- **`#/sources`** : Page publique des 10 jeux `data.gov.ma` : producteur, date, usage et limites
 - **`#/connexion`** : Choix du profil, puis compte réel (e-mail et mot de passe), profil sans compte (sur l'appareil) ou compte de démonstration.
 - **`#/jeune`** : **Espace personnel** (son propre profil, ou la démo de Hiba)
   - `#/jeune` : Accueil guidé et lecture vocale
   - `#/jeune/carte` : **1 414 structures officielles** (liste rapide économe en données + carte Leaflet, pilote Drâa-Tafilalet `Midelt = 0 COAPH`, signalement en 5 questions + **pré-audit photo Claude Vision**)
-  - `#/jeune/offres` : **Offres partenaires (démo)** + **20 concours réservés `emploi-public.ma`** + **entraîneur IA concours**
+  - `#/jeune/offres` : **Offres partenaires (démo)** + **archives de 20 concours réservés terminés** (`emploi-public.ma`) + **entraîneur IA concours**
   - `#/jeune/droits` : **38 démarches officielles** (`idarati.gov.ma` & `service-public.ma`)
-  - `#/jeune/passeport` : **Formulaire unifié en 6 étapes** (sans diagnostic médical, enregistré sur l'appareil, passeport QR et partage WhatsApp avec accord)
+  - `#/jeune/passeport` : **Formulaire unifié en 6 étapes** (sans diagnostic médical, enregistré sur l'appareil, bouton **Partager mon profil** : lien, code QR et WhatsApp avec accord)
   - `#/jeune/cv` : **CV** créé depuis le formulaire (AR/FR/EN, PDF via impression, aide IA à la formulation)
   - `#/jeune/assistant` : **Assistant IA RAG** ancré strictement sur `data.gov.ma` + dictée et lecture vocale
-- **`#/employeur`** : Passeports reçus (sans diagnostic médical), réponse en direct, atelier *Adapter un poste* (`Guide MATNUHPV / Loi 10-03`), **Audit & réécriture inclusive d'offre (IA)** et publication d'offres
+- **`#/employeur`** : Profils reçus (sans diagnostic médical), réponse en direct, atelier *Adapter un poste* (`Guide MATNUHPV / Loi 10-03`), **Audit & réécriture inclusive d'offre (IA)** et publication d'offres
 - **`#/association`** : Validation terrain des signalements (`déclaré` → `vérifié` en direct sur la carte) et couverture Drâa-Tafilalet
-- **`#/decideur`** : Zones blanches (`Midelt`, `Tanger-Tétouan`), RGPH 2024 (`1,73 M`, `8,9 %` emploi), audit concours (`1 450` ouverts / `1 246` recrutés = `85,9 %`), **note stratégique IA (Policy Brief)** et signaux 100 % anonymisés (`Loi 09-08`)
-- **`#/opendata`** : Synchronisation des 10 jeux `data.gov.ma`, contrôle du cache hors ligne et export **CSV / JSON ODbL**
+- **`#/decideur`** : Trois questions : où sont les manques (`Midelt`, `Tanger-Tétouan`), combien de personnes (RGPH 2024), quel premier projet
 
 ## Accessibilité, langues & mode hors ligne
 

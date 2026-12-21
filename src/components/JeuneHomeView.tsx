@@ -46,7 +46,7 @@ export default function JeuneHomeView({ lang, offers, passport, onSpeakClip }: {
         <div><h1 id="jhome-heading" dir="auto">{heading}</h1><p dir="auto">{subtitle}</p></div>
         <button type="button" className="btn-secondary" onClick={() => onSpeakClip('jeune_home', `${heading}. ${subtitle}`)}><Volume2 size={18} aria-hidden="true" />{t(lang, UI.readAloud)}</button>
       </div>
-      {passport?.employerReply && <p className="caveat-note"><a href="#/jeune/passeport">{t(lang, { fr: 'Lire la réponse à mon passeport', ar: 'قراءة الرد على جوازي', en: 'Read the reply to my passport' })}</a></p>}
+      {passport?.employerReply && <p className="caveat-note"><a href="#/jeune/passeport">{t(lang, { fr: 'Lire la réponse à mon profil', ar: 'قراءة الرد على ملفي', en: 'Read the reply to my profile' })}</a></p>}
       <div className="candidate-grid">
         <div className="candidate-primary">
           <section className="candidate-next">
@@ -55,7 +55,7 @@ export default function JeuneHomeView({ lang, offers, passport, onSpeakClip }: {
             <a href={next.href} className="btn-primary"><next.icon size={18} aria-hidden="true" />{t(lang, { fr: 'Continuer', ar: 'متابعة', en: 'Continue' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></a>
           </section>
           <section className="candidate-opportunities">
-            <div className="section-heading"><h2>{t(lang, { fr: 'Offres de démonstration', ar: 'عروض تجريبية', en: 'Demo opportunities' })}</h2><a className="talent-detail" href="#/jeune/offres">{t(lang, { fr: 'Offres et concours', ar: 'العروض والمباريات', en: 'Jobs and competitions' })}<ArrowRight size={17} className="flip-rtl" aria-hidden="true" /></a></div>
+            <div className="section-heading"><h2>{t(lang, { fr: 'Offres de démonstration', ar: 'عروض تجريبية', en: 'Demo opportunities' })}</h2><a className="talent-detail" href="#/jeune/offres">{t(lang, { fr: 'Toutes les offres', ar: 'كل العروض', en: 'All jobs' })}<ArrowRight size={17} className="flip-rtl" aria-hidden="true" /></a></div>
             <ul>{listed.map((offer) => <li key={offer.id}><a href={offersLink({ offer: offer.id }, '#/jeune/offres')}><Briefcase size={22} aria-hidden="true" /><span><strong dir="auto">{offerLabel(offer, lang).title}</strong><small dir="auto">{offerLabel(offer, lang).city} · {offer.contract}</small></span><ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></a></li>)}</ul>
           </section>
         </div>

@@ -11,17 +11,14 @@ import {
   LogOut,
   Map as MapIcon,
   MessageSquare,
-  QrCode,
   UserRound,
   VolumeX,
   WifiOff,
 } from 'lucide-react';
 import {
   allStructures,
-  cnssPrestations,
   concours,
   demarches,
-  metadata,
   regionalStats,
 } from './data/qadirinData';
 import { useAccount } from './store/useAccount';
@@ -58,8 +55,6 @@ const AssociationAccountView = lazy(() => import('./components/AssociationAccoun
 
 const DeciderAccountView = lazy(() => import('./components/DeciderAccountView'));
 
-const OpenDataSystemView = lazy(() => import('./components/OpenDataSystemView'));
-
 type JeuneTab = 'home' | 'map' | 'offers' | 'rights' | 'passport' | 'cv' | 'assistant';
 
 const PUBLIC_REPORTS: AccessibilityReport[] = [];
@@ -69,7 +64,6 @@ const ROLE_PATHS: Record<AccountRole, string> = {
   employer: '#/employeur',
   association: '#/association',
   decider: '#/decideur',
-  opendata: '#/opendata',
 };
 
 const JEUNE_TAB_PATHS: Record<JeuneTab, string> = {
@@ -103,7 +97,7 @@ function parseHash(hash: string): ParsedRoute {
 
   const discovery = head === 'emploi' ? 'offers' : head === 'lieux' ? 'map' : head === 'droits' ? 'rights' : undefined;
   if (discovery) return { role: null, jeuneTab: 'home', discovery, query };
-  if (head === 'connexion' || head === 'login') return { role: null, jeuneTab: 'home', login: true };
+  if (head === 'connexion' || head === 'login') return { role: null, jeuneTab: 'home', login: true, query };
   if (head === 'compte') return { role: null, jeuneTab: 'home', account: true };
   if (head === 'organisation') return { role: null, jeuneTab: 'home', organisation: true };
   const section = LANDING_LINKS.find((l) => l.id === head)?.id;
@@ -142,9 +136,8 @@ function parseHash(hash: string): ParsedRoute {
   if (head === 'decideur' || head === 'decider') {
     return { role: 'decider', jeuneTab: 'home' };
   }
-  if (head === 'opendata' || head === 'data') {
-    return { role: 'opendata', jeuneTab: 'home' };
-  }
+  // Links to the former open data account.
+  if (head === 'opendata' || head === 'data') return { role: null, jeuneTab: 'home', section: 'sources' };
   return { role: null, jeuneTab: 'home' };
 }
 
@@ -169,7 +162,6 @@ export default function App() {
     submitReport,
     moderateReport,
     publishOffer,
-    markSyncedNow,
   } = useQadirinStore();
   const session = useAccount();
 
@@ -484,7 +476,7 @@ export default function App() {
                 <span>{t(lang, { fr: 'Mes droits', ar: 'حقوقي', en: 'Rights' })}</span>
               </a>
               <a href={JEUNE_TAB_PATHS.passport} className={`sub-tab ${jeuneTab === 'passport' ? 'is-active' : ''}`} aria-current={jeuneTab === 'passport' ? 'page' : undefined}>
-                <QrCode size={15} aria-hidden="true" />
+                <UserRound size={15} aria-hidden="true" />
                 <span>{t(lang, { fr: 'Mon profil', ar: 'ملفي المهني', en: 'My profile' })}</span>
               </a>
               <a href={JEUNE_TAB_PATHS.cv} className={`sub-tab ${jeuneTab === 'cv' ? 'is-active' : ''}`} aria-current={jeuneTab === 'cv' ? 'page' : undefined}>
@@ -594,6 +586,7 @@ export default function App() {
                 inAccount={inAccount}
                 lang={lang}
                 existing={myPassport}
+                startSharing={routeQuery.has('partage')}
                 onSavePassport={saveMyPassport}
                 onSpeakClip={speakClip}
               />
@@ -632,28 +625,7 @@ export default function App() {
             )}
 
             {user.role === 'decider' && (
-              <DeciderAccountView
-                lang={lang}
-                reports={state.reports}
-                passports={sharedPassports}
-                regionalStats={regionalStats}
-                concours={concours}
-                cnssPrestations={cnssPrestations}
-                metadata={metadata}
-                onSpeak={speak}
-              />
-            )}
-
-            {user.role === 'opendata' && (
-              <OpenDataSystemView
-                lang={lang}
-                metadata={metadata}
-                reports={state.reports}
-                passports={sharedPassports}
-                lastSyncAt={state.lastSyncAt}
-                onSyncNow={markSyncedNow}
-                onSpeak={speak}
-              />
+              <DeciderAccountView lang={lang} onSpeak={speak} />
             )}
           </main>
         )}

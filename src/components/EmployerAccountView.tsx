@@ -109,7 +109,7 @@ export default function EmployerAccountView({
 
       <div className="seg-group-light role-actions" role="group" aria-label={t(lang, { fr: 'Outils employeur', ar: 'أدوات المشغّل', en: 'Hiring tools' })}>
           <button type="button" className="seg-btn" aria-pressed={subTab === 'passports'} onClick={() => setSubTab('passports')}>
-            {t(lang, { fr: `Passeports reçus (${passports.length})`, ar: `الجوازات الواردة (${passports.length})`, en: `Received passports (${passports.length})` })}
+            {t(lang, { fr: `Profils reçus (${passports.length})`, ar: `الملفات الواردة (${passports.length})`, en: `Received profiles (${passports.length})` })}
           </button>
           <button type="button" className="seg-btn" aria-pressed={subTab === 'adapter'} onClick={() => setSubTab('adapter')}>
             {t(lang, { fr: 'Adapter un poste', ar: 'تكييف منصب', en: 'Adapt a job' })}
@@ -146,8 +146,8 @@ export default function EmployerAccountView({
             <div className="panel" role="status">
               <h2 className="section-title">
                 {highlightPassportId
-                  ? t(lang, { fr: 'Ce passeport n’est pas disponible', ar: 'هذا الجواز غير متاح', en: 'This passport is not available' })
-                  : t(lang, { fr: 'Aucun passeport reçu', ar: 'لا يوجد أي جواز وارد', en: 'No passport received' })}
+                  ? t(lang, { fr: 'Ce profil n’est pas disponible', ar: 'هذا الملف غير متاح', en: 'This profile is not available' })
+                  : t(lang, { fr: 'Aucun profil reçu', ar: 'لا يوجد أي ملف وارد', en: 'No profile received' })}
               </h2>
               {highlightPassportId && (
                 <p style={{ margin: 0 }}>

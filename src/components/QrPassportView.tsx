@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
-import { Copy, ExternalLink, FileText, Volume2 } from 'lucide-react';
-import { NEED_OPTIONS } from '../data/adaptationCatalog';
+import { Copy, ExternalLink, FileText, Share2, Volume2 } from 'lucide-react';
+import { NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 import ProfileForm from './ProfileForm';
 import { encodePassport } from '../utils/passportLink';
 import type { Lang, SharedPassport } from '../types';
@@ -11,6 +11,7 @@ interface QrPassportViewProps {
   lang: Lang;
   existing?: SharedPassport;
   inAccount: boolean;
+  startSharing: boolean; // opened from a link that asks to allow sharing first
   onSavePassport: (p: SharedPassport) => Promise<boolean>;
   onSpeakClip: (clipId: string, fallback: string) => void;
 }
@@ -19,11 +20,29 @@ export default function QrPassportView({
   lang,
   existing,
   inAccount,
+  startSharing,
   onSavePassport,
   onSpeakClip,
 }: QrPassportViewProps) {
   const [qrSvg, setQrSvg] = useState('');
   const [copied, setCopied] = useState(false);
+  const [sharing, setSharing] = useState(startSharing);
+  const [shareState, setShareState] = useState<'' | 'busy' | 'failed'>('');
+  // The form and the share button save the same profile: each keeps the other's last change.
+  const latest = useRef(existing);
+
+  const saveForm = (p: SharedPassport) => {
+    latest.current = { ...p, shareEnabled: latest.current?.shareEnabled ?? false };
+    return onSavePassport(latest.current);
+  };
+
+  const setShareEnabled = async (shareEnabled: boolean) => {
+    if (!latest.current) return;
+    setShareState('busy');
+    const ok = await onSavePassport({ ...latest.current, shareEnabled });
+    if (ok) latest.current = { ...latest.current, shareEnabled };
+    setShareState(ok ? '' : 'failed');
+  };
 
   // Built from the saved passport, never from unsaved form edits.
   const shareUrl = existing?.shareEnabled ? `${window.location.origin}/#/passport/${encodePassport(existing)}` : '';
@@ -40,15 +59,19 @@ export default function QrPassportView({
 
   const buildWhatsappMessage = () => {
     if (!existing) return '';
-    const { candidateDisplayName: name, city, skills } = existing;
-    const needLabels = existing.needs
+    const { candidateDisplayName: name, city } = existing;
+    const skills = existing.skills.map((s) => skillLabel(lang, s)).join(', ');
+    const needs = existing.needs
       .map((id) => NEED_OPTIONS.find((n) => n.id === id)?.label[lang])
       .filter(Boolean)
       .join(', ');
-    if (lang === 'en') {
-      return `Hello, here is my Qadirin Accommodation Passport (${name}, ${city}). Skills: ${skills.join(', ')}. Workplace needs (no medical diagnosis): ${needLabels}. Direct link: ${shareUrl}`;
-    }
-    return `Bonjour, voici mon Passeport Qadirin (${name}, ${city}). Compétences : ${skills.join(', ')}. Besoins pratiques (sans diagnostic médical) : ${needLabels}. Lien direct : ${shareUrl}`;
+    const who = [name, city].filter(Boolean).join(', ');
+    return [
+      t(lang, { fr: `Bonjour, voici mon profil professionnel Qadirin (${who}).`, ar: `مرحبًا، هذا ملفي المهني على قادرين (${who}).`, en: `Hello, here is my Qadirin professional profile (${who}).` }),
+      skills && t(lang, { fr: `Compétences : ${skills}.`, ar: `المهارات: ${skills}.`, en: `Skills: ${skills}.` }),
+      needs && t(lang, { fr: `Aménagements utiles : ${needs}.`, ar: `التهيئة اللازمة: ${needs}.`, en: `Useful adjustments: ${needs}.` }),
+      shareUrl,
+    ].filter(Boolean).join('\n');
   };
 
   const copyMessage = async () => {
@@ -68,9 +91,9 @@ export default function QrPassportView({
   });
 
   const subtitle = t(lang, {
-    fr: 'Un seul formulaire pour votre CV et votre passeport. Répondez à ce que vous voulez, vous pourrez continuer plus tard.',
-    ar: 'استمارة واحدة لسيرتك الذاتية وجوازك. أجب عمّا تريد، ويمكنك المتابعة لاحقًا.',
-    en: 'One form for your CV and your passport. Answer what you want, you can continue later.',
+    fr: 'Un seul formulaire pour votre CV et votre profil. Répondez à ce que vous voulez, vous pourrez continuer plus tard.',
+    ar: 'استمارة واحدة لسيرتك الذاتية وملفك المهني. أجب عمّا تريد، ويمكنك المتابعة لاحقًا.',
+    en: 'One form for your CV and your profile. Answer what you want, you can continue later.',
   });
 
   return (
@@ -80,14 +103,62 @@ export default function QrPassportView({
           <h1 id="pass-heading">{heading}</h1>
           <p>{subtitle}</p>
         </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+        {existing && (
+          <button type="button" className="btn-primary" aria-expanded={sharing} aria-controls="share-panel" onClick={() => setSharing(!sharing)}>
+            <Share2 size={16} aria-hidden="true" />
+            {t(lang, { fr: 'Partager mon profil', ar: 'مشاركة ملفي', en: 'Share my profile' })}
+          </button>
+        )}
         <button type="button" className="btn-secondary" onClick={() => onSpeakClip('passport_intro', `${heading}. ${subtitle}`)}>
           <Volume2 size={16} aria-hidden="true" />
           {t(lang, UI.readAloud)}
         </button>
+        </div>
       </div>
 
-      <div className="split-grid form-first">
-        <ProfileForm lang={lang} existing={existing} inAccount={inAccount} onSave={onSavePassport} />
+      <div id="share-panel" hidden={!sharing || !existing}>
+        {existing && (
+          <section className="panel share-panel" aria-labelledby="share-h">
+            {qrSvg && (
+              <div className="qr-box">
+                <div style={{ width: 240, maxWidth: '100%' }} dangerouslySetInnerHTML={{ __html: qrSvg }} role="img" aria-label={t(lang, { fr: 'Code QR de mon profil', ar: 'كود QR لملفي', en: 'My profile QR code' })} />
+              </div>
+            )}
+            <div>
+              <h2 id="share-h" className="section-title">{t(lang, { fr: 'Partager mon profil', ar: 'مشاركة ملفي', en: 'Share my profile' })}</h2>
+              <p>{t(lang, { fr: 'Le lien montre votre nom, ville, formation, compétences, aménagements utiles et remarque. Il ne montre jamais votre téléphone ni votre âge.', ar: 'يعرض الرابط اسمك ومدينتك وتكوينك ومهاراتك والتهيئة اللازمة وملاحظتك، ولا يعرض هاتفك أو عمرك أبدًا.', en: 'The link shows your name, town, education, skills, useful adjustments, and note. It never shows your phone or age.' })}</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                {shareUrl ? (
+                  <>
+                    <a href={`https://wa.me/?text=${encodeURIComponent(buildWhatsappMessage())}`} target="_blank" rel="noreferrer" className="btn-primary" style={{ textDecoration: 'none' }}>
+                      WhatsApp <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                    <button type="button" className="btn-secondary" onClick={copyMessage}>
+                      <Copy size={15} aria-hidden="true" />
+                      {copied
+                        ? t(lang, { fr: 'Copié !', ar: 'تم النسخ!', en: 'Copied!' })
+                        : t(lang, { fr: 'Copier le message', ar: 'نسخ الرسالة', en: 'Copy message' })}
+                    </button>
+                    <button type="button" className="btn-secondary" disabled={shareState === 'busy'} onClick={() => void setShareEnabled(false)}>
+                      {t(lang, { fr: 'Arrêter le partage', ar: 'إيقاف المشاركة', en: 'Stop sharing' })}
+                    </button>
+                  </>
+                ) : (
+                  <button type="button" className="btn-primary" disabled={shareState === 'busy'} onClick={() => void setShareEnabled(true)}>
+                    {t(lang, { fr: 'J’accepte, créer mon lien', ar: 'أوافق، أنشئ الرابط', en: 'I agree, create my link' })}
+                  </button>
+                )}
+              </div>
+              <p className="rights-meta">{t(lang, { fr: 'Une personne qui a déjà reçu le lien pourra toujours le lire, même si vous arrêtez le partage.', ar: 'من استلم الرابط سابقًا يبقى قادرًا على قراءته، حتى إذا أوقفت المشاركة.', en: 'Anyone who already has the link can still read it, even if you stop sharing.' })}</p>
+              {shareState === 'failed' && <p role="alert" style={{ color: 'var(--alert-fg)' }}>{t(lang, { fr: 'Votre choix n’est pas enregistré. Vérifiez votre connexion et réessayez.', ar: 'لم يُحفظ اختيارك. تحقق من الاتصال وأعد المحاولة.', en: 'Your choice is not saved. Check your connection and try again.' })}</p>}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <div className={existing ? 'split-grid form-first' : undefined}>
+        <ProfileForm lang={lang} existing={existing} inAccount={inAccount} onSave={saveForm} />
 
         <div style={{ display: 'grid', gap: '1.25rem' }}>
           {existing && (
@@ -100,47 +171,6 @@ export default function QrPassportView({
               </a>
             </div>
           )}
-          {!shareUrl && (
-            <div className="panel">
-              <h2 className="section-title">{t(lang, { fr: 'Votre code QR', ar: 'كود QR الخاص بك', en: 'Your QR code' })}</h2>
-              <p style={{ margin: 0 }}>
-                {existing
-                  ? t(lang, { fr: 'Le partage est arrêté. Pour obtenir un code, autorisez-le à l’étape 6 puis enregistrez.', ar: 'المشاركة متوقفة. للحصول على الكود، اسمح بها في الخطوة 6 ثم احفظ.', en: 'Sharing is off. To get a code, allow it in step 6 and save.' })
-                  : t(lang, { fr: 'Il apparaîtra ici si vous autorisez le partage à l’étape 6.', ar: 'سيظهر هنا إذا سمحت بالمشاركة في الخطوة 6.', en: 'It will appear here if you allow sharing in step 6.' })}
-              </p>
-            </div>
-          )}
-          {existing && shareUrl && <div className="panel" style={{ display: 'flex', flexWrap: 'wrap', gap: '1.15rem', alignItems: 'center' }}>
-            {qrSvg && (
-              <div className="qr-box">
-                <div style={{ width: 240, maxWidth: '100%' }} dangerouslySetInnerHTML={{ __html: qrSvg }} role="img" aria-label={t(lang, { fr: 'Code QR de mon passeport', ar: 'كود QR لجوازي', en: 'My passport QR code' })} />
-                <span className="tabular" style={{ fontSize: 'var(--text-sm)', fontWeight: 700 }}>{existing.id}</span>
-              </div>
-            )}
-            <div style={{ flex: '1 1 200px', display: 'grid', gap: '0.55rem' }}>
-              <h2 className="section-title" style={{ margin: 0 }}>
-                {t(lang, { fr: 'Mon code QR prêt à partager', ar: 'كود QR جاهز للمشاركة', en: 'Your QR code ready to share' })}
-              </h2>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <button type="button" className="btn-secondary" onClick={copyMessage}>
-                  <Copy size={15} aria-hidden="true" />
-                  {copied
-                    ? t(lang, { fr: 'Copié !', ar: 'تم النسخ!', en: 'Copied!' })
-                    : t(lang, { fr: 'Copier', ar: 'نسخ', en: 'Copy message' })}
-                </button>
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(buildWhatsappMessage())}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-primary"
-                  style={{ textDecoration: 'none' }}
-                >
-                  WhatsApp <ExternalLink size={14} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </div>}
-
           {existing && Boolean(existing.employerReply || existing.appliedOfferIds?.length) && (
             <div className="panel">
               <h2 className="section-title">{t(lang, { fr: 'Réponse de l’employeur', ar: 'رد الشركة', en: 'Employer response' })}</h2>
@@ -164,7 +194,7 @@ export default function QrPassportView({
               )}
               <div className="divider-top" style={{ marginTop: '0.85rem' }}>
                 <a href="#/jeune/offres" className="btn-secondary" style={{ textDecoration: 'none' }}>
-                  {t(lang, { fr: 'Voir les offres et concours →', ar: 'تصفح فرص الشغل والمباريات ←', en: 'Browse jobs & public exams →' })}
+                  {t(lang, { fr: 'Voir les offres →', ar: 'تصفح فرص الشغل ←', en: 'Browse jobs →' })}
                 </a>
               </div>
             </div>

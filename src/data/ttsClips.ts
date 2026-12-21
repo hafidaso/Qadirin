@@ -12,17 +12,17 @@ export const TTS_CLIPS: Record<string, TtsClipDef> = {
   welcome_gateway: {
     id: 'welcome_gateway',
     texts: {
-      fr: 'Bienvenue sur Qadirin. Les droits existent, nous les rendons atteignables. Touchez le grand bouton pour accéder directement aux aides, aux centres proches et à votre passeport, sans créer de compte.',
-      ar: 'مرحبًا بكم في منصة قادرين. الحقوق موجودة، ونحن نجعلها في المتناول. اضغط على الزر الرئيسي للوصول مباشرةً إلى حقوقك، والمراكز القريبة، وجوازك بدون إنشاء حساب.',
-      en: 'Welcome to Qadirin. Rights exist, and we make them reachable. Tap the main button to access your rights, nearby support centers, and your QR passport with no account required.',
+      fr: 'Bienvenue sur Qadirin. Les droits existent, nous les rendons atteignables. Touchez le grand bouton pour accéder directement aux aides, aux centres proches et à votre profil, sans créer de compte.',
+      ar: 'مرحبًا بكم في منصة قادرين. الحقوق موجودة، ونحن نجعلها في المتناول. اضغط على الزر الرئيسي للوصول مباشرةً إلى حقوقك، والمراكز القريبة، وملفك المهني بدون إنشاء حساب.',
+      en: 'Welcome to Qadirin. Rights exist, and we make them reachable. Tap the main button to access your rights, nearby support centers, and your profile with no account required.',
     },
   },
   jeune_home: {
     id: 'jeune_home',
     texts: {
-      fr: 'Choisissez ce que vous voulez faire maintenant : connaître vos droits, trouver un centre près de chez vous, préparer votre passeport QR, voir les offres et concours, ou poser une question.',
-      ar: 'اختر ما تريد فعله الآن: معرفة حقوقك، إيجاد أقرب مركز، تجهيز جوازك، تصفح الفرص والمباريات، أو طرح سؤال.',
-      en: 'Choose what you would like to do: learn about your rights, find a center near you, create your QR passport, browse jobs and public exams, or ask a question.',
+      fr: 'Choisissez ce que vous voulez faire maintenant : connaître vos droits, trouver un centre près de chez vous, préparer votre profil, voir les offres, ou poser une question.',
+      ar: 'اختر ما تريد فعله الآن: معرفة حقوقك، إيجاد أقرب مركز، تجهيز ملفك المهني، تصفح فرص الشغل، أو طرح سؤال.',
+      en: 'Choose what you would like to do: learn about your rights, find a center near you, create your profile, browse jobs, or ask a question.',
     },
   },
   map_intro: {
@@ -44,17 +44,17 @@ export const TTS_CLIPS: Record<string, TtsClipDef> = {
   passport_intro: {
     id: 'passport_intro',
     texts: {
-      fr: 'Remplissez un seul formulaire en six étapes pour créer votre CV et votre passeport. Vous pouvez vous arrêter et continuer plus tard. Aucun diagnostic médical n’est demandé.',
-      ar: 'املأ استمارة واحدة من ست خطوات لإنشاء سيرتك الذاتية وجوازك. يمكنك التوقف والمتابعة لاحقًا، ولا نطلب أي تشخيص طبي.',
-      en: 'Fill in one form in six steps to create your CV and your passport. You can stop and continue later. No medical diagnosis is ever required.',
+      fr: 'Remplissez un seul formulaire en six étapes pour créer votre CV et votre profil. Vous pouvez vous arrêter et continuer plus tard. Aucun diagnostic médical n’est demandé.',
+      ar: 'املأ استمارة واحدة من ست خطوات لإنشاء سيرتك الذاتية وملفك المهني. يمكنك التوقف والمتابعة لاحقًا، ولا نطلب أي تشخيص طبي.',
+      en: 'Fill in one form in six steps to create your CV and your profile. You can stop and continue later. No medical diagnosis is ever required.',
     },
   },
   offers_intro: {
     id: 'offers_intro',
     texts: {
-      fr: 'Retrouvez ici les concours réservés officiels publiés par l’État et les offres accessibles proposées par des entreprises partenaires.',
-      ar: 'ستجد هنا المباريات الرسمية المخصصة من الدولة، إضافةً إلى عروض الشغل الولوجة من الشركات الشريكة.',
-      en: 'Explore official reserved public-sector exams from data.gov.ma alongside accessible job offers posted by partner employers.',
+      fr: 'Retrouvez ici des offres de démonstration. Les anciens concours réservés sont dans les archives : ils sont terminés.',
+      ar: 'ستجد هنا عروض عمل تجريبية. أما المباريات المخصصة السابقة فهي في الأرشيف لأنها انتهت.',
+      en: 'Find demo jobs here. Past reserved competitions are in the archive because they are over.',
     },
   },
   'faq_ouarzazate-coaph': {

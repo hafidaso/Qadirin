@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Building2, Database, FileText, HeartHandshake, Landmark, UserRound } from 'lucide-react';
+import { ArrowRight, Building2, FileText, HeartHandshake, Landmark, UserRound } from 'lucide-react';
 import { supabase } from '../utils/supabase';
 import AuthForm from './AuthForm';
 import { UI, t } from '../i18n';
@@ -19,7 +19,6 @@ const ORGANISATIONS: { role: AccountRole; icon: typeof Building2 }[] = [
   { role: 'employer', icon: Building2 },
   { role: 'association', icon: HeartHandshake },
   { role: 'decider', icon: Landmark },
-  { role: 'opendata', icon: Database },
 ];
 
 export default function LoginView({ lang, initialGroup = null, hasProfile, accountEmail, recovering, onAccount, onEnter }: LoginViewProps) {

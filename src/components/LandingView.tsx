@@ -9,7 +9,7 @@ import WorkplaceAccessibility from './WorkplaceAccessibility';
 import { offerLabel, offersLink, terms } from '../utils/discovery';
 
 export const SERVICE_LINKS = [
-  { href: '#/emploi', icon: Briefcase, label: { fr: 'Trouver un emploi', ar: 'إيجاد عمل', en: 'Find a job' }, desc: { fr: 'Explorez les offres et les concours.', ar: 'تصفّح عروض الشغل والمباريات.', en: 'Explore jobs and public competitions.' } },
+  { href: '#/emploi', icon: Briefcase, label: { fr: 'Trouver un emploi', ar: 'إيجاد عمل', en: 'Find a job' }, desc: { fr: 'Explorez les offres d’emploi.', ar: 'تصفّح عروض الشغل.', en: 'Explore job offers.' } },
   { href: '#/jeune/cv', icon: FileText, label: { fr: 'Créer mon CV', ar: 'إنشاء سيرتي الذاتية', en: 'Create my CV' }, desc: { fr: 'Valorisez vos compétences et exportez votre CV.', ar: 'أبرز مهاراتك وحمّل سيرتك الذاتية.', en: 'Showcase your skills and export your CV.' } },
   { href: '#/lieux', icon: MapPin, label: { fr: 'Lieux accessibles', ar: 'أماكن قريبة', en: 'Nearby support' }, title: { fr: 'Trouver un accompagnement', ar: 'العثور على الدعم', en: 'Find local support' }, desc: { fr: 'Repérez les centres, formations et associations.', ar: 'اعثر على المراكز والتكوينات والجمعيات.', en: 'Find support centres, training and associations.' } },
   { href: '#/droits', icon: Scale, label: { fr: 'Mes droits', ar: 'حقوقي', en: 'My rights' }, title: { fr: 'Connaître mes droits', ar: 'التعرّف على حقوقي', en: 'Know my rights' }, desc: { fr: 'Consultez les aides et les démarches utiles.', ar: 'اطّلع على المساعدات والإجراءات.', en: 'Find assistance and practical guidance.' } },
@@ -25,10 +25,10 @@ const journey = [
 
 const journeyDetails = [
   { fr: 'Hiba renseigne sa formation, son expérience et le métier qu’elle recherche.', ar: 'تُدخل هبة معلومات عن تكوينها وخبرتها والعمل الذي تبحث عنه.', en: 'Hiba adds her education, experience and the job she is looking for.' },
-  { fr: 'Elle ajoute ses compétences à son passeport professionnel.', ar: 'تضيف مهاراتها إلى جوازها المهني.', en: 'She adds her skills to her professional passport.' },
+  { fr: 'Elle ajoute ses compétences à son profil professionnel.', ar: 'تضيف مهاراتها إلى ملفها المهني.', en: 'She adds her skills to her professional profile.' },
   { fr: 'Elle consulte les offres de démonstration et les archives des concours publics.', ar: 'تتصفّح العروض التجريبية وأرشيف المباريات العمومية.', en: 'She explores demo jobs and the public competition archive.' },
   { fr: 'Elle examine l’accès aux locaux, la communication écrite et les possibilités de télétravail.', ar: 'تراجع إمكانية دخول المقر والتواصل الكتابي والعمل عن بُعد.', en: 'She checks access to the premises, written communication and remote working options.' },
-  { fr: 'Elle prépare son CV et décide si elle souhaite partager son passeport.', ar: 'تُعدّ سيرتها الذاتية وتختار ما إذا كانت ستشارك جوازها المهني.', en: 'She prepares her CV and chooses whether to share her passport.' },
+  { fr: 'Elle prépare son CV et décide si elle souhaite partager son profil.', ar: 'تُعدّ سيرتها الذاتية وتختار ما إذا كانت ستشارك ملفها المهني.', en: 'She prepares her CV and chooses whether to share her profile.' },
 ];
 
 const coaphSource = metadata.datasets.find(({ id }) => id === 'coaph');

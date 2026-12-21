@@ -43,9 +43,9 @@ const USES: Record<string, TrText> = {
     en: `${counts.demarches} procedures explained in “My rights”.`,
   },
   cnss: {
-    fr: 'Les chiffres de la protection sociale et des salariés par secteur, dans l’espace du ministère.',
-    ar: 'أرقام الحماية الاجتماعية والأجراء حسب القطاع، في فضاء الوزارة.',
-    en: 'Social protection and employee figures by sector, in the ministry workspace.',
+    fr: 'Le nombre de salariés par région, pour comparer les besoins dans l’espace du ministère.',
+    ar: 'عدد الأجراء في كل جهة، لمقارنة الحاجيات في فضاء الوزارة.',
+    en: 'The number of employees in each region, to compare needs in the ministry workspace.',
   },
   'guide-access': {
     fr: 'Les règles d’accessibilité qui aident les entreprises à adapter un poste.',

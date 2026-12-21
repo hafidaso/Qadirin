@@ -1,7 +1,7 @@
 export type Lang = 'fr' | 'ar' | 'en';
 export type FontScale = 'normal' | 'large' | 'xlarge';
 
-export type AccountRole = 'jeune' | 'employer' | 'association' | 'decider' | 'opendata';
+export type AccountRole = 'jeune' | 'employer' | 'association' | 'decider';
 
 export type StructureCategory =
   | 'coaph'

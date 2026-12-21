@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CheckCircle2, ExternalLink, Send, Volume2 } from 'lucide-react';
+import { CheckCircle2, Send, Volume2 } from 'lucide-react';
 import { qadirinSummary } from '../data/qadirinData';
 import WorkplaceAccessibility from './WorkplaceAccessibility';
 import { offerLabel, offerLocation, terms } from '../utils/discovery';
@@ -30,7 +30,7 @@ export default function OffersAndConcoursView({
   const params = new URLSearchParams(query);
   const [selectedOffer, setSelectedOffer] = useState(params.get('offre') ?? '');
   const [city, setCity] = useState(params.get('lieu') ?? '');
-  const [section, setSection] = useState<'all' | 'partners' | 'concours'>(selectedOffer || city ? 'partners' : 'all');
+  const [section, setSection] = useState<'partners' | 'concours'>('partners');
   const [search, setSearch] = useState(params.get('q') ?? '');
   const [onlyRamp, setOnlyRamp] = useState(false);
   const [onlyWritten, setOnlyWritten] = useState(false);
@@ -84,9 +84,9 @@ export default function OffersAndConcoursView({
   });
 
   const subtitle = t(lang, {
-    fr: 'Explorez les offres de démonstration et les archives officielles des concours publics.',
-    ar: 'تصفّح العروض التجريبية والأرشيف الرسمي للمباريات العمومية.',
-    en: 'Explore demo jobs and official public competition archives.',
+    fr: 'Explorez les offres de démonstration. Les anciens concours publics sont dans les archives.',
+    ar: 'تصفّح العروض التجريبية. تجد المباريات العمومية السابقة في الأرشيف.',
+    en: 'Explore demo jobs. Past public competitions are in the archive.',
   });
 
   return (
@@ -106,7 +106,9 @@ export default function OffersAndConcoursView({
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'end' }}>
           <div style={{ flex: '1 1 260px' }}>
             <label className="field-label" htmlFor="offers-search">
-              {t(lang, { fr: 'Rechercher un métier, une ville ou un grade', ar: 'ابحث عن وظيفة أو مدينة أو درجة', en: 'Search a job, city, or grade' })}
+              {section === 'concours'
+                ? t(lang, { fr: 'Rechercher un grade ou une année', ar: 'ابحث عن درجة أو سنة', en: 'Search a grade or year' })
+                : t(lang, { fr: 'Rechercher un métier ou une compétence', ar: 'ابحث عن وظيفة أو مهارة', en: 'Search a job or skill' })}
             </label>
             <input
               id="offers-search"
@@ -114,16 +116,15 @@ export default function OffersAndConcoursView({
               className="input-text"
               value={search}
               onChange={(e) => { setSelectedOffer(''); setSearch(e.target.value); }}
-              placeholder={t(lang, { fr: 'Ex. Excel, Technicien…', ar: 'مثال: إكسيل، تقني…', en: 'e.g. Excel, technician…' })}
+              placeholder={section === 'concours'
+                ? t(lang, { fr: 'Ex. Technicien, 2024…', ar: 'مثال: Technicien، 2024…', en: 'e.g. Technicien, 2024…' })
+                : t(lang, { fr: 'Ex. Excel, assistante…', ar: 'مثال: إكسيل، مساعدة…', en: 'e.g. Excel, assistant…' })}
             />
           </div>
           {section !== 'concours' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}</span><input className="input-text" type="search" value={city} onChange={(event) => {setSelectedOffer(''); setCity(event.target.value);}} /></label>}
-          <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Type d’opportunité', ar: 'نوع الفرصة', en: 'Opportunity type' })}>
-            <button type="button" className="seg-btn" aria-pressed={section === 'all'} onClick={() => setSection('all')}>
-              {t(lang, { fr: 'Tout', ar: 'الكل', en: 'All' })}
-            </button>
+          <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Offres ou archives', ar: 'العروض أو الأرشيف', en: 'Jobs or archive' })}>
             <button type="button" className="seg-btn" aria-pressed={section === 'partners'} onClick={() => setSection('partners')}>
-              {t(lang, { fr: `Entreprises (${offers.length})`, ar: `الشركات (${offers.length})`, en: `Companies (${offers.length})` })}
+              {t(lang, { fr: `Offres (${offers.length})`, ar: `العروض (${offers.length})`, en: `Jobs (${offers.length})` })}
             </button>
             <button type="button" className="seg-btn" aria-pressed={section === 'concours'} onClick={() => setSection('concours')}>
               {t(lang, { fr: 'Archives des concours', ar: 'أرشيف المباريات', en: 'Competition archive' })}
@@ -207,10 +208,10 @@ export default function OffersAndConcoursView({
                           })}
                     </span>
                     {(!onApplyWithPassport || (!applied && !myPassport?.shareEnabled)) ? (
-                      <a href={onApplyWithPassport ? "#/jeune/passeport" : `#/jeune/offres?offre=${encodeURIComponent(offer.id)}`} className="btn-primary" style={{ textDecoration: 'none' }}>
+                      <a href={onApplyWithPassport ? '#/jeune/passeport?partage=1' : `#/jeune/offres?offre=${encodeURIComponent(offer.id)}`} className="btn-primary" style={{ textDecoration: 'none' }}>
                         {!onApplyWithPassport ? t(lang, { fr: 'Continuer dans mon espace', ar: 'المتابعة في حسابي', en: 'Continue in my workspace' }) : myPassport
                           ? t(lang, { fr: 'Autoriser d’abord le partage', ar: 'اسمح بالمشاركة أولًا', en: 'Allow sharing first' })
-                          : t(lang, { fr: 'Créer d’abord mon passeport', ar: 'أنشئ جوازي أولًا', en: 'Create my passport first' })}
+                          : t(lang, { fr: 'Créer d’abord mon profil', ar: 'أنشئ ملفي أولًا', en: 'Create my profile first' })}
                       </a>
                     ) : <button
                       type="button"
@@ -226,7 +227,7 @@ export default function OffersAndConcoursView({
                       ) : (
                         <>
                           <Send size={15} aria-hidden="true" />
-                          {t(lang, { fr: 'Postuler avec mon passeport', ar: 'ترشّح بجوازي', en: 'Apply with my passport' })}
+                          {t(lang, { fr: 'Postuler avec mon profil', ar: 'ترشّح بملفي', en: 'Apply with my profile' })}
                         </>
                       )}
                     </button>}
@@ -249,15 +250,21 @@ export default function OffersAndConcoursView({
         </div>
       )}
 
-      {section !== 'partners' && (
+      {section === 'concours' && (
         <div className="panel">
+          {/* shortcut: every row in the 2025 file is over, compare exam dates with today if the data is refreshed */}
+          <p className="caveat-note warn" style={{ marginTop: 0 }}>
+            <strong>{t(lang, { fr: 'Ces concours sont terminés : vous ne pouvez plus postuler.', ar: 'انتهت هذه المباريات: لا يمكنك الترشح لها.', en: 'These competitions are over: you can no longer apply.' })}</strong>{' '}
+            {t(lang, { fr: 'Les nouveaux concours sont annoncés sur', ar: 'تُنشر المباريات الجديدة على', en: 'New competitions are announced on' })}{' '}
+            <a href="https://www.emploi-public.ma" target="_blank" rel="noreferrer" dir="ltr">emploi-public.ma</a>
+          </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '0.85rem' }}>
             <div>
               <h2 className="section-title" style={{ margin: 0 }}>
                 {t(lang, {
-                  fr: 'Concours unifiés réservés PSH (100 % data.gov.ma)',
-                  ar: 'المباريات الموحدة المخصصة (100% data.gov.ma)',
-                  en: 'Reserved public-sector exams (100% data.gov.ma)',
+                  fr: `Archives des concours réservés (${filteredConcours.length})`,
+                  ar: `أرشيف المباريات المخصصة (${filteredConcours.length})`,
+                  en: `Archive of reserved competitions (${filteredConcours.length})`,
                 })}
               </h2>
               <p className="rights-meta" style={{ margin: '0.2rem 0 0' }}>
@@ -281,9 +288,6 @@ export default function OffersAndConcoursView({
                   <option key={g.grade} value={g.grade}>{g.grade}</option>
                 ))}
               </select>
-              <a href="https://www.emploi-public.ma" target="_blank" rel="noreferrer" className="btn-secondary" style={{ textDecoration: 'none' }}>
-                emploi-public.ma <ExternalLink size={14} aria-hidden="true" />
-              </a>
             </div>
           </div>
 
@@ -301,7 +305,7 @@ export default function OffersAndConcoursView({
               </thead>
               <tbody>
                 {filteredConcours.map((row, i) => (
-                  <tr key={`${row.year}-${row.grade}-${i}`} className={row.year === 2025 ? 'row-highlight' : ''}>
+                  <tr key={`${row.year}-${row.grade}-${i}`}>
                     <td className="tabular"><strong>{row.year}</strong></td>
                     <td><strong>{row.grade}</strong></td>
                     <td>{row.levelLabel}</td>
@@ -323,14 +327,8 @@ export default function OffersAndConcoursView({
           <ConcoursCoachPanel lang={lang} />
         </div>
       )}
-      <details className="market-method"><summary>{t(lang, { fr: 'Sources et chiffres des concours', ar: 'مصادر وأرقام المباريات', en: 'Competition sources and figures' })}</summary>
+      {section === 'concours' && <details className="market-method"><summary>{t(lang, { fr: 'Sources et chiffres des concours', ar: 'مصادر وأرقام المباريات', en: 'Competition sources and figures' })}</summary>
       <div className="metrics-row">
-        <div className="metric-cell">
-          <div className="metric-value accent tabular">{offers.length}</div>
-          <div className="metric-label">
-            {t(lang, { fr: 'Offres partenaires / démo actives', ar: 'عروض شريكة / تجريبية نشطة', en: 'Active partner / demo offers' })}
-          </div>
-        </div>
         <div className="metric-cell">
           <div className="metric-value tabular">{concours.summary.reservedLines}</div>
           <div className="metric-label">
@@ -351,7 +349,7 @@ export default function OffersAndConcoursView({
         </div>
       </div>
 
-      </details>
+      </details>}
     </section>
   );
 }

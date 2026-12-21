@@ -308,9 +308,6 @@ export default function ProfileForm({ lang, existing, inAccount, onSave }: Profi
                   })}
             </p>
             <div>
-              {check('companies', form.shareEnabled, () => patch({ shareEnabled: !form.shareEnabled }),
-                t(lang, { fr: 'Mon lien : je peux partager mon passeport moi-même', ar: 'رابطي: يمكنني مشاركة جوازي بنفسي', en: 'My link: I can share my passport myself' }),
-                t(lang, { fr: 'Le lien contient votre nom, ville, formation, compétences et besoins, jamais votre téléphone ni votre âge. Vous pouvez arrêter ici, mais un lien déjà envoyé reste lisible par la personne qui l’a reçu.', ar: 'يحتوي الرابط على اسمك ومدينتك وتكوينك ومهاراتك وحاجياتك، دون هاتفك أو عمرك. يمكنك إيقاف المشاركة هنا، لكن من استلم الرابط سابقًا يبقى قادرًا على قراءته.', en: 'The link contains your name, town, education, skills, and needs, never your phone or age. You can stop here, but anyone who already has the link can still read it.' }))}
               {inAccount && check('directory', profile.showToCompanies, () => patchProfile({ showToCompanies: !profile.showToCompanies }),
                 t(lang, { fr: 'Entreprises : montrer mon profil sans mon nom', ar: 'الشركات: إظهار ملفي دون اسمي', en: 'Companies: show my profile without my name' }),
                 t(lang, { fr: 'Les entreprises vérifiées voient ma région, mes études, mes compétences, mes langues, le travail recherché et mes aménagements utiles. Mon nom et mon téléphone seulement si j’accepte leur demande. Il faut avoir indiqué son âge (18 ans ou plus).', ar: 'ترى الشركات التي تحققنا منها جهتي ودراستي ومهاراتي ولغاتي والعمل المطلوب والتهيئة اللازمة. ولا ترى اسمي وهاتفي إلا إذا قبلت طلبها. يجب تحديد العمر (18 سنة فأكثر).', en: 'Companies we have checked see my region, education, skills, languages, job wanted, and useful adjustments. My name and phone only if I accept their request. You must have given your age (18 or over).' }))}
@@ -355,9 +352,7 @@ export default function ProfileForm({ lang, existing, inAccount, onSave }: Profi
           {inAccount
             ? t(lang, { fr: 'Enregistré dans votre compte.', ar: 'تم الحفظ في حسابك.', en: 'Saved in your account.' })
             : step === LAST
-            ? form.shareEnabled
-              ? t(lang, { fr: 'Enregistré sur cet appareil. Partagez votre passeport avec le code QR ou WhatsApp.', ar: 'تم الحفظ على هذا الجهاز. شارك جوازك عبر كود QR أو واتساب.', en: 'Saved on this device. Share your passport with the QR code or WhatsApp.' })
-              : t(lang, { fr: 'Enregistré sur cet appareil. Il n’est pas partagé.', ar: 'تم الحفظ على هذا الجهاز، وهو غير مشارَك.', en: 'Saved on this device. It is not shared.' })
+            ? t(lang, { fr: 'Enregistré sur cet appareil. Pour l’envoyer, utilisez « Partager mon profil » en haut de la page.', ar: 'تم الحفظ على هذا الجهاز. لإرساله، استعمل زر «مشاركة ملفي» أعلى الصفحة.', en: 'Saved on this device. To send it, use “Share my profile” at the top of the page.' })
             : t(lang, { fr: 'Enregistré sur cet appareil. Vous pouvez continuer plus tard.', ar: 'تم الحفظ على هذا الجهاز. يمكنك المتابعة لاحقًا.', en: 'Saved on this device. You can continue later.' })}
         </div>
       )}

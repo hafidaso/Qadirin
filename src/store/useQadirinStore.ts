@@ -14,7 +14,6 @@ export interface QadirinLiveState {
   passports: SharedPassport[];
   reports: AccessibilityReport[];
   offers: PublishedOffer[];
-  lastSyncAt: string;
 }
 
 export const DEMO_PASSPORT: SharedPassport = {
@@ -153,7 +152,6 @@ const DEFAULT_STATE: QadirinLiveState = {
       isDemo: true,
     },
   ],
-  lastSyncAt: '2026-12-21T19:50:00Z',
 };
 
 export const DEMO_USERS: Record<AccountRole, CurrentUser> = {
@@ -184,13 +182,6 @@ export const DEMO_USERS: Record<AccountRole, CurrentUser> = {
     org: 'Pilotage inclusion & zones blanches',
     regionCode: 'ALL',
     email: 'pilotage@qadirin.ma',
-  },
-  opendata: {
-    role: 'opendata',
-    name: 'Connecteur data.gov.ma',
-    org: 'Synchronisation & republication ODbL',
-    regionCode: 'ALL',
-    email: 'opendata@qadirin.ma',
   },
 };
 
@@ -324,10 +315,6 @@ export function useQadirinStore() {
     return created;
   }, []);
 
-  const markSyncedNow = useCallback(() => {
-    setState((prev) => ({ ...prev, lastSyncAt: new Date().toISOString() }));
-  }, []);
-
   const resetDemo = useCallback(() => {
     setState(DEFAULT_STATE);
   }, []);
@@ -341,7 +328,6 @@ export function useQadirinStore() {
     submitReport,
     moderateReport,
     publishOffer,
-    markSyncedNow,
     resetDemo,
   };
 }
