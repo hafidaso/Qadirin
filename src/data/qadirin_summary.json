@@ -1,0 +1,110 @@
+{
+  "mjccTotal": 687,
+  "mjccIssuesFlagged": 93,
+  "mjccDraaTotal": 48,
+  "mjccDraaActive": 45,
+  "hospitalsTotal": 184,
+  "hospitalsDraa": 12,
+  "btsTotal": 50,
+  "btsDraa": 3,
+  "draaProvinces": [
+    {
+      "province": "Midelt",
+      "provinceAr": "ميدلت",
+      "coaph": 0,
+      "mjcc": 7,
+      "mjccActive": 7,
+      "hospitals": 2,
+      "bts": 0,
+      "isWhiteZone": true
+    },
+    {
+      "province": "Ouarzazate",
+      "provinceAr": "ورزازات",
+      "coaph": 1,
+      "mjcc": 5,
+      "mjccActive": 4,
+      "hospitals": 2,
+      "bts": 1,
+      "isWhiteZone": false
+    },
+    {
+      "province": "Errachidia",
+      "provinceAr": "الرشيدية",
+      "coaph": 1,
+      "mjcc": 12,
+      "mjccActive": 12,
+      "hospitals": 4,
+      "bts": 2,
+      "isWhiteZone": false
+    },
+    {
+      "province": "Zagora",
+      "provinceAr": "زاكورة",
+      "coaph": 1,
+      "mjcc": 17,
+      "mjccActive": 17,
+      "hospitals": 1,
+      "bts": 0,
+      "isWhiteZone": false
+    },
+    {
+      "province": "Tinghir",
+      "provinceAr": "تنغير",
+      "coaph": 1,
+      "mjcc": 7,
+      "mjccActive": 5,
+      "hospitals": 3,
+      "bts": 0,
+      "isWhiteZone": false
+    }
+  ],
+  "rgph2024": {
+    "totalPsh": "1,73 M",
+    "prevalencePct": 4.8,
+    "employedPct": 8.9,
+    "noSchoolPct": 67.7,
+    "healthCoveragePct": 63.3,
+    "draaPopulation": 1655623,
+    "draaRuralPct": 63,
+    "recruitedSince2018": 1246,
+    "openedInDataGovSince2018": 1450,
+    "fillRatePct": 85.9,
+    "concours2025Posts": 200,
+    "concours2025Candidates": 2000,
+    "concours2027Planned": 200,
+    "annualGraduatesRange": "250 à 300"
+  },
+  "newDatasets": [
+    {
+      "id": "mjcc-2024",
+      "title": "Réseau des maisons de jeunes (MJCC)",
+      "org": "MJCC",
+      "updated": "2024-10",
+      "rows": 687,
+      "note": "687 valides (3 lignes vides exclues, 93 avec statut travaux/arrêté/non ouvert). 48 en Drâa-Tafilalet.",
+      "gps": "Centroïde province",
+      "url": "https://data.gov.ma/data/fr/dataset/reseau-des-maisons-de-jeunes-rurales-et-urbaines-par-region-et-par-province"
+    },
+    {
+      "id": "hopitaux-2025",
+      "title": "Liste des hôpitaux publics 2025",
+      "org": "Ministère de la Santé",
+      "updated": "2026-10",
+      "rows": 184,
+      "note": "184 hôpitaux (12 en Drâa-Tafilalet). Utile pour l’accès aux certificats médicaux et soins.",
+      "gps": "Centroïde province",
+      "url": "https://data.gov.ma/data/fr/dataset/la-liste-des-hopitaux"
+    },
+    {
+      "id": "bts-2026",
+      "title": "Établissements publics BTS (Juillet 2026)",
+      "org": "MENPS",
+      "updated": "2026-09",
+      "rows": 50,
+      "note": "50 BTS (3 en Drâa-Tafilalet : 2 Errachidia, 1 Ouarzazate ; 0 à Midelt/Tinghir/Zagora).",
+      "gps": "Centroïde province",
+      "url": "https://data.gov.ma/data/fr/dataset/liste-des-etablissements-publics-bts-2013-2014"
+    }
+  ]
+}

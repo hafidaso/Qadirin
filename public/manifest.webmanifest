@@ -1,0 +1,11 @@
+{
+  "name": "Qadirin · قادرين",
+  "short_name": "Qadirin",
+  "description": "Emploi inclusif et Open Data Maroc (data.gov.ma), utilisable hors ligne.",
+  "start_url": "/#/jeune",
+  "display": "standalone",
+  "background_color": "#f5f7f8",
+  "theme_color": "#0e5a6d",
+  "lang": "fr",
+  "dir": "ltr"
+}

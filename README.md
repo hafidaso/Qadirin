@@ -1,1 +1,50 @@
-# Qadirin
+# Qadirin · قادرين
+
+Plateforme inclusive d'insertion professionnelle pour les personnes en situation de handicap au Maroc (**Hackathon Open Data, 3e édition, équipe 11**), construite en priorité sur **10 jeux de données officiels `data.gov.ma` (licence ODbL)**.
+
+## Les 5 comptes reliés en direct (URL dédiées)
+
+- **`#/`** : Portail d'accueil et connexion par rôle
+- **`#/jeune`** : **Jeune PSH (Hiba, accès direct sans inscription)**
+  - `#/jeune` : Accueil guidé et lecture vocale
+  - `#/jeune/carte` : **1 414 structures officielles** (liste rapide économe en données + carte Leaflet, pilote Drâa-Tafilalet `Midelt = 0 COAPH`, signalement en 5 questions + **pré-audit photo Claude Vision**)
+  - `#/jeune/offres` : **Offres partenaires (démo)** + **20 concours réservés `emploi-public.ma`** + **entraîneur IA concours**
+  - `#/jeune/droits` : **38 démarches officielles** (`idarati.gov.ma` & `service-public.ma`)
+  - `#/jeune/passeport` : **Passeport QR en 3 étapes** (sans diagnostic médical, auto-remplissage IA depuis texte/voix, partage WhatsApp)
+  - `#/jeune/assistant` : **Assistant IA RAG** ancré strictement sur `data.gov.ma` + dictée et lecture vocale
+- **`#/employeur`** : Passeports reçus (sans diagnostic médical), réponse en direct, atelier *Adapter un poste* (`Guide MATNUHPV / Loi 10-03`), **Audit & réécriture inclusive d'offre (IA)** et publication d'offres
+- **`#/association`** : Validation terrain des signalements (`déclaré` → `vérifié` en direct sur la carte) et couverture Drâa-Tafilalet
+- **`#/decideur`** : Zones blanches (`Midelt`, `Tanger-Tétouan`), RGPH 2024 (`1,73 M`, `8,9 %` emploi), audit concours (`1 450` ouverts / `1 246` recrutés = `85,9 %`), **note stratégique IA (Policy Brief)** et signaux 100 % anonymisés (`Loi 09-08`)
+- **`#/opendata`** : Synchronisation des 10 jeux `data.gov.ma`, contrôle du cache hors ligne et export **CSV / JSON ODbL**
+
+## Accessibilité, langues & mode hors ligne
+
+- **Trilingue** : **Français (`FR`) · العربية (`RTL`) · English (`EN`)**
+- **WCAG 2.2 AA** : police `Atkinson Hyperlegible` + `IBM Plex Sans Arabic`, taille de texte (`A / A+ / A++`), mode contraste élevé (`AAA`), barre mobile basse (`52px`), `prefers-reduced-motion`
+- **Hors ligne (Offline-First)** : sauvegarde automatique des données dans `localStorage` dès la première visite + `Service Worker` (`public/sw.js`) et `manifest.webmanifest`
+- **TTS naturel open source** : moteur hybride (`src/utils/ttsPlayer.ts`) prêt pour `Oussamamaat/golha-darija-tts` (Colab) ou `Tilas/neutts-air-darija-v1` (Apache-2.0 CPU) — voir [`tts/README_TTS.md`](tts/README_TTS.md)
+
+## Lancer en local
+
+```bash
+npm install
+npm run dev
+```
+
+### Activer l'API Claude (optionnel, sécurisé côté serveur)
+
+Copiez `.env.example` vers `.env.local` (jamais commité) et ajoutez votre clé :
+
+```env
+ANTHROPIC_API_KEY=sk-ant-...
+CLAUDE_MODEL=claude-sonnet-4-5
+```
+
+Sans clé, toutes les fonctions IA basculent proprement vers le mode local hors ligne. Pour la production : `node server/claudeProxy.mjs`.
+
+## Regénérer les données `data.gov.ma`
+
+```bash
+python3 scripts/extract_opendata.py
+python3 scripts/extract_qadirin_extras.py
+```

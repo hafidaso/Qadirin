@@ -1,0 +1,112 @@
+{
+  "generatedFrom": "data.gov.ma CKAN API (ODbL)",
+  "license": "Open Data Commons Open Database License (ODbL)",
+  "counts": {
+    "totalStructures": 493,
+    "coaph": 80,
+    "handicapAssoc": 47,
+    "ofppt": 157,
+    "anapec": 109,
+    "entraide": 100,
+    "pilotZoneRsk": 42,
+    "demarches": 38,
+    "reservedConcoursPosts": 1450
+  },
+  "datasets": [
+    {
+      "id": "coaph",
+      "title": "Liste des centres COAPH",
+      "org": "MSISF",
+      "updated": "2024-08",
+      "url": "https://data.gov.ma/data/fr/dataset/liste-des-centres-d-orientation-et-d-assistance-des-personnes-en-situation-de-handicap-coaph",
+      "tier": 1,
+      "note": "80 centres (1 téléphone manquant à Khénifra, GPS géocodé par province)"
+    },
+    {
+      "id": "geoportail",
+      "title": "Géoportail maps.service-public.ma (GPS WKT)",
+      "org": "MTNRA",
+      "updated": "2022-05",
+      "url": "https://data.gov.ma/data/fr/dataset/coordonnees-alphanumeriques-des-administrations-disponibles-sur-le-portail-maps-service-public-ma",
+      "tier": 1,
+      "note": "17 501 points filtrés vers 4 catégories inclusives avec GPS exact"
+    },
+    {
+      "id": "concours-etat",
+      "title": "Concours Services de l'État (emploi-public.ma)",
+      "org": "MTNRA",
+      "updated": "2025-11",
+      "url": "https://data.gov.ma/data/fr/dataset/concours-services-de-l-etat-statistiques-portail-emploi-public_30-04-2025",
+      "tier": 1,
+      "note": "4 536 lignes / 282 069 postes (2012-2025) dont 1 450 réservés PSH"
+    },
+    {
+      "id": "concours-ep",
+      "title": "Concours Établissements Publics & Collectivités",
+      "org": "MTNRA",
+      "updated": "2025-11",
+      "url": "https://data.gov.ma/data/fr/dataset/concours-etablissements-publics-statistiques-portail-emploi-public_30_04_2025",
+      "tier": 1,
+      "note": "268 406 postes analysés; 9 faux positifs SOREC (Handicapeur) exclus"
+    },
+    {
+      "id": "idarati",
+      "title": "Actes administratifs (idarati.gov.ma) & Démarches",
+      "org": "MTNRA",
+      "updated": "2025-10",
+      "url": "https://data.gov.ma/data/fr/dataset/listes-des-actes-administratifs",
+      "tier": 1,
+      "note": "2 474 actes 2025 + 801 démarches 2021 (carte de personne handicapée)"
+    },
+    {
+      "id": "cnss",
+      "title": "Prestations, Entreprises & Salariés CNSS (2021-2022)",
+      "org": "CNSS",
+      "updated": "2023-07",
+      "url": "https://data.gov.ma/data/fr/dataset/prestations-de-services-de-la-cnss-en-2022",
+      "tier": 1,
+      "note": "Unités vérifiées : bénéficiaires et millions de MAD"
+    },
+    {
+      "id": "guide-access",
+      "title": "Guide d'application des règles d'accessibilité",
+      "org": "MATNUHPV",
+      "updated": "2021-12",
+      "url": "https://data.gov.ma/data/fr/dataset/accessibilite-espace-public",
+      "tier": 1,
+      "note": "65 diapos extraites : normes Loi 10-03, Décret 2-11-246, NM ISO 21542"
+    }
+  ],
+  "contextTier2": {
+    "hcpNeet2023": {
+      "inactiveHealthOrDisabilityPct": 7.1,
+      "aged15to24Pct": 51.7,
+      "primaryOrLessPct": 71.3,
+      "caveatFr": "Le HCP regroupe maladie et handicap sans ventilation séparée.",
+      "caveatAr": "تدمج إحصائيات المندوبية السامية للتخطيط المرض والإعاقة دون فصل بينهما.",
+      "sourceUrl": "https://www.hcp.ma/file/247673/#page=31"
+    },
+    "unicefNeet": {
+      "healthIssuesPct": 5.1,
+      "sourceUrl": "https://www.unicef.org/morocco/media/4161/file/Etude%20sur%20les%20NEET_au%20Maroc.pdf#page=22"
+    },
+    "legalFramework": [
+      {
+        "code": "Loi-cadre n° 97-13",
+        "detail": "Protection et promotion des droits des personnes en situation de handicap (2016)"
+      },
+      {
+        "code": "Décret n° 2.16.145",
+        "detail": "Modalités du quota légal de 7 % dans la fonction publique"
+      },
+      {
+        "code": "Décret n° 2.22.1075",
+        "detail": "Octroi de la carte de personne en situation de handicap (validité 7 ans)"
+      },
+      {
+        "code": "Loi n° 10-03 & Décret 2-11-246",
+        "detail": "Normes techniques d'accessibilité architecturale et urbaine (Guide MATNUHPV)"
+      }
+    ]
+  }
+}

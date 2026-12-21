@@ -1,0 +1,210 @@
+{
+  "regions": [
+    {
+      "code": "TTA",
+      "nameFr": "Tanger-Tétouan-Al Hoceïma",
+      "nameAr": "طنجة-تطوان-الحسيمة",
+      "lat": 35.5889,
+      "lon": -5.3626,
+      "coaphCount": 2,
+      "cnssEnterprises2022": 30972,
+      "cnssEmployees2022": 439007,
+      "enterprisesPerCoaph": 15486,
+      "employeesPerCoaph": 219504
+    },
+    {
+      "code": "CAS",
+      "nameFr": "Casablanca-Settat",
+      "nameAr": "الدار البيضاء-سطات",
+      "lat": 33.5731,
+      "lon": -7.5898,
+      "coaphCount": 17,
+      "cnssEnterprises2022": 102595,
+      "cnssEmployees2022": 1550018,
+      "enterprisesPerCoaph": 6035,
+      "employeesPerCoaph": 91178
+    },
+    {
+      "code": "RSK",
+      "nameFr": "Rabat-Salé-Kénitra",
+      "nameAr": "الرباط-سلا-القنيطرة",
+      "lat": 34.0209,
+      "lon": -6.8416,
+      "coaphCount": 7,
+      "cnssEnterprises2022": 45621,
+      "cnssEmployees2022": 573309,
+      "enterprisesPerCoaph": 6517,
+      "employeesPerCoaph": 81901
+    },
+    {
+      "code": "SMS",
+      "nameFr": "Souss-Massa",
+      "nameAr": "سوس-ماسة",
+      "lat": 30.4278,
+      "lon": -9.5981,
+      "coaphCount": 7,
+      "cnssEnterprises2022": 25908,
+      "cnssEmployees2022": 383433,
+      "enterprisesPerCoaph": 3701,
+      "employeesPerCoaph": 54776
+    },
+    {
+      "code": "FMK",
+      "nameFr": "Fès-Meknès",
+      "nameAr": "فاس-مكناس",
+      "lat": 34.0181,
+      "lon": -5.0078,
+      "coaphCount": 7,
+      "cnssEnterprises2022": 26325,
+      "cnssEmployees2022": 252289,
+      "enterprisesPerCoaph": 3761,
+      "employeesPerCoaph": 36041
+    },
+    {
+      "code": "MSF",
+      "nameFr": "Marrakech-Safi",
+      "nameAr": "مراكش-آسفي",
+      "lat": 31.6295,
+      "lon": -7.9811,
+      "coaphCount": 8,
+      "cnssEnterprises2022": 30639,
+      "cnssEmployees2022": 259573,
+      "enterprisesPerCoaph": 3830,
+      "employeesPerCoaph": 32447
+    },
+    {
+      "code": "DOD",
+      "nameFr": "Dakhla-Oued Ed-Dahab",
+      "nameAr": "الداخلة-وادي الذهب",
+      "lat": 23.6848,
+      "lon": -15.958,
+      "coaphCount": 2,
+      "cnssEnterprises2022": 4998,
+      "cnssEmployees2022": 43983,
+      "enterprisesPerCoaph": 2499,
+      "employeesPerCoaph": 21992
+    },
+    {
+      "code": "ORI",
+      "nameFr": "Oriental",
+      "nameAr": "الشرق",
+      "lat": 34.6814,
+      "lon": -1.9086,
+      "coaphCount": 8,
+      "cnssEnterprises2022": 18011,
+      "cnssEmployees2022": 122167,
+      "enterprisesPerCoaph": 2251,
+      "employeesPerCoaph": 15271
+    },
+    {
+      "code": "DRT",
+      "nameFr": "Drâa-Tafilalet",
+      "nameAr": "درعة-تافيلالت",
+      "lat": 31.5147,
+      "lon": -5.5328,
+      "coaphCount": 4,
+      "cnssEnterprises2022": 9338,
+      "cnssEmployees2022": 56772,
+      "enterprisesPerCoaph": 2334,
+      "employeesPerCoaph": 14193
+    },
+    {
+      "code": "LSH",
+      "nameFr": "Laâyoune-Sakia El Hamra",
+      "nameAr": "العيون-الساقية الحمراء",
+      "lat": 27.1253,
+      "lon": -13.1625,
+      "coaphCount": 6,
+      "cnssEnterprises2022": 6843,
+      "cnssEmployees2022": 64146,
+      "enterprisesPerCoaph": 1140,
+      "employeesPerCoaph": 10691
+    },
+    {
+      "code": "BMK",
+      "nameFr": "Béni Mellal-Khénifra",
+      "nameAr": "بني ملال-خنيفرة",
+      "lat": 32.3373,
+      "lon": -6.3498,
+      "coaphCount": 7,
+      "cnssEnterprises2022": 12005,
+      "cnssEmployees2022": 59241,
+      "enterprisesPerCoaph": 1715,
+      "employeesPerCoaph": 8463
+    },
+    {
+      "code": "GON",
+      "nameFr": "Guelmim-Oued Noun",
+      "nameAr": "كلميم-واد نون",
+      "lat": 28.987,
+      "lon": -10.0574,
+      "coaphCount": 5,
+      "cnssEnterprises2022": 2783,
+      "cnssEmployees2022": 22401,
+      "enterprisesPerCoaph": 557,
+      "employeesPerCoaph": 4480
+    }
+  ],
+  "sectors2022": [
+    {
+      "sector": "Commerce",
+      "enterprises": 78124,
+      "employees": 582072,
+      "sharePct": 24.7
+    },
+    {
+      "sector": "Services",
+      "enterprises": 55248,
+      "employees": 848149,
+      "sharePct": 17.5
+    },
+    {
+      "sector": "Construction",
+      "enterprises": 51013,
+      "employees": 508479,
+      "sharePct": 16.1
+    },
+    {
+      "sector": "Agriculture, Sylviculture Et Pêche",
+      "enterprises": 26983,
+      "employees": 456379,
+      "sharePct": 8.5
+    },
+    {
+      "sector": "Hébergement Et Restauration",
+      "enterprises": 22655,
+      "employees": 177862,
+      "sharePct": 7.2
+    },
+    {
+      "sector": "Industrie Manufacturière",
+      "enterprises": 19238,
+      "employees": 580325,
+      "sharePct": 6.1
+    },
+    {
+      "sector": "Transports Et Entreposage",
+      "enterprises": 18981,
+      "employees": 140464,
+      "sharePct": 6.0
+    },
+    {
+      "sector": "Information Et Communication",
+      "enterprises": 5862,
+      "employees": 73499,
+      "sharePct": 1.9
+    },
+    {
+      "sector": "Activités Financières Et D'Assurance",
+      "enterprises": 4623,
+      "employees": 76731,
+      "sharePct": 1.5
+    },
+    {
+      "sector": "Autres",
+      "enterprises": 33311,
+      "employees": 382379,
+      "sharePct": 10.5
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+export type Lang = 'fr' | 'ar' | 'en';
+export type FontScale = 'normal' | 'large' | 'xlarge';
+
+export type AccountRole = 'jeune' | 'employer' | 'association' | 'decider' | 'opendata';
+
+export type StructureCategory =
+  | 'coaph'
+  | 'handicap_assoc'
+  | 'mjcc'
+  | 'ofppt'
+  | 'anapec'
+  | 'entraide'
+  | 'hospital'
+  | 'bts';
+
+export interface Structure {
+  id: string;
+  category: StructureCategory;
+  nameFr: string;
+  nameAr: string;
+  addressFr: string;
+  addressAr: string;
+  city: string;
+  province: string;
+  regionCode: string;
+  regionFr?: string;
+  phone: string;
+  website?: string;
+  email?: string;
+  lat: number;
+  lon: number;
+  coordQuality: 'gps_exact' | 'province_centroid';
+  pilotZone?: boolean;
+  milieu?: string;
+  yearOpened?: string;
+  operational?: boolean;
+  statusNote?: string;
+  source: string;
+  verificationStatus?: string;
+}
+
+export interface RegionStat {
+  code: string;
+  nameFr: string;
+  nameAr: string;
+  lat: number;
+  lon: number;
+  coaphCount: number;
+  cnssEnterprises2022: number;
+  cnssEmployees2022: number;
+  enterprisesPerCoaph: number | null;
+  employeesPerCoaph: number | null;
+}
+
+export interface RegionalStatsData {
+  regions: RegionStat[];
+  sectors2022: { sector: string; enterprises: number; employees: number; sharePct: number }[];
+}
+
+export interface CnssPrestation {
+  name: string;
+  group: string;
+  isInvalidite: boolean;
+  beneficiaries2021: number;
+  beneficiaries2022: number;
+  spendingMillionMad2021: number;
+  spendingMillionMad2022: number;
+  diffBeneficiariesPct: number | null;
+  diffSpendingPct: number | null;
+  avgMonthlyMad2021: number | null;
+  avgMonthlyMad2022: number | null;
+}
+
+export interface ConcoursData {
+  summary: {
+    etatRows: number;
+    etatPosts: number;
+    etatPosts2018_2025: number;
+    etablissementsRows: number;
+    etablissementsPosts: number;
+    etablissementsReservedPosts: number;
+    collectivitesRows: number;
+    collectivitesPosts: number;
+    collectivitesReservedPosts: number;
+    totalPublicPostsAll3: number;
+    reservedLines: number;
+    reservedPosts: number;
+    shareOfEtatAllPct: number;
+    shareOfEtat2018_2025Pct: number;
+    shareOfAll3Pct: number;
+    sorecFalsePositivesExcluded: number;
+    dateRange: string;
+  };
+  timeline: { year: number; totalPostsEtat: number; reservedPosts: number; reservedPct: number; quotaTarget7Pct: number }[];
+  grades: { grade: string; posts: number; sharePct: number }[];
+  reservedRows: {
+    year: number;
+    publishedAt: string;
+    deadlineAt: string;
+    examAt: string;
+    grade: string;
+    posts: number;
+    views: number;
+    levelLabel: string;
+  }[];
+}
+
+export interface Demarche {
+  id: string;
+  category: 'card_rights' | 'health_amo' | 'education' | 'mobility_tax' | 'social_cnss';
+  titleAr: string;
+  titleFr: string;
+  org: string;
+  fee: string;
+  deposit: string;
+  delivery: string;
+  source: string;
+  isFree: boolean;
+}
+
+export interface Metadata {
+  generatedFrom: string;
+  license: string;
+  counts: {
+    totalStructures: number;
+    coaph: number;
+    handicapAssoc: number;
+    ofppt: number;
+    anapec: number;
+    entraide: number;
+    pilotZoneRsk: number;
+    demarches: number;
+    reservedConcoursPosts: number;
+  };
+  datasets: { id: string; title: string; org: string; updated: string; url: string; tier: number; note: string }[];
+  contextTier2: {
+    hcpNeet2023: {
+      inactiveHealthOrDisabilityPct: number;
+      aged15to24Pct: number;
+      primaryOrLessPct: number;
+      caveatFr: string;
+      caveatAr: string;
+      sourceUrl: string;
+    };
+    unicefNeet: { healthIssuesPct: number; sourceUrl: string };
+    legalFramework: { code: string; detail: string }[];
+  };
+}
+
+export interface DraaProvinceRow {
+  province: string;
+  provinceAr: string;
+  coaph: number;
+  mjcc: number;
+  mjccActive: number;
+  hospitals: number;
+  bts: number;
+  isWhiteZone: boolean;
+}
+
+export interface QadirinSummary {
+  mjccTotal: number;
+  mjccIssuesFlagged: number;
+  mjccDraaTotal: number;
+  mjccDraaActive: number;
+  hospitalsTotal: number;
+  hospitalsDraa: number;
+  btsTotal: number;
+  btsDraa: number;
+  draaProvinces: DraaProvinceRow[];
+  rgph2024: {
+    totalPsh: string;
+    prevalencePct: number;
+    employedPct: number;
+    noSchoolPct: number;
+    healthCoveragePct: number;
+    draaPopulation: number;
+    draaRuralPct: number;
+    recruitedSince2018: number;
+    openedInDataGovSince2018: number;
+    fillRatePct: number;
+    concours2025Posts: number;
+    concours2025Candidates: number;
+    concours2027Planned: number;
+    annualGraduatesRange: string;
+  };
+  newDatasets: {
+    id: string;
+    title: string;
+    org: string;
+    updated: string;
+    rows: number;
+    note: string;
+    gps: string;
+    url: string;
+  }[];
+}
+
+export type AccommodationStatus = 'pending' | 'confirmed' | 'to_verify' | 'to_adapt';
+
+export interface SharedPassport {
+  id: string;
+  createdAt: string;
+  candidateDisplayName: string;
+  city: string;
+  diplomaLabel: string;
+  skills: string[];
+  needs: string[]; // functional needs ONLY — ZERO medical diagnosis
+  note: string;
+  targetEmployerId: string;
+  shareEnabled: boolean;
+  employerStatus: 'new' | 'reviewing' | 'ready_interview' | 'adapting';
+  employerReply: string;
+  needResponses: Record<string, AccommodationStatus>;
+}
+
+export interface AccessibilityReport {
+  id: string;
+  structureId: string;
+  structureName: string;
+  province: string;
+  regionCode: string;
+  createdAt: string;
+  reporterLabel: string;
+  q1StepFree: boolean;
+  q2ElevatorOrGround: boolean;
+  q3SanitaryPmr: boolean;
+  q4SignageContrast: boolean;
+  q5WrittenOrLsm: boolean;
+  comment: string;
+  status: 'declared' | 'verified' | 'rejected';
+  validatorName?: string;
+  validatorNote?: string;
+  validatedAt?: string;
+}
+
+export interface PublishedOffer {
+  id: string;
+  title: string;
+  company: string;
+  city: string;
+  regionCode: string;
+  contract: string;
+  salary: string;
+  diploma: 'none' | 'bac2' | 'bac3';
+  skills: string[];
+  accessRamp: 'confirmed' | 'to_verify';
+  accessSanitary: 'confirmed' | 'to_verify';
+  accessWritten: 'confirmed' | 'to_verify';
+  accessRemote: 'confirmed' | 'to_verify';
+  createdAt: string;
+  isDemo?: boolean;
+}
+
+export interface CurrentUser {
+  role: AccountRole;
+  name: string;
+  org: string;
+  regionCode: string;
+  email: string;
+}

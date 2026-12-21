@@ -1,0 +1,345 @@
+{
+  "summary": {
+    "etatRows": 4536,
+    "etatPosts": 282069,
+    "etatPosts2018_2025": 190611,
+    "etablissementsRows": 27388,
+    "etablissementsPosts": 259239,
+    "etablissementsReservedPosts": 0,
+    "collectivitesRows": 2867,
+    "collectivitesPosts": 9167,
+    "collectivitesReservedPosts": 0,
+    "totalPublicPostsAll3": 550475,
+    "reservedLines": 20,
+    "reservedPosts": 1450,
+    "shareOfEtatAllPct": 0.51,
+    "shareOfEtat2018_2025Pct": 0.76,
+    "shareOfAll3Pct": 0.26,
+    "sorecFalsePositivesExcluded": 9,
+    "dateRange": "2012-02-28 → 2025-09-30"
+  },
+  "timeline": [
+    {
+      "year": 2012,
+      "totalPostsEtat": 18567,
+      "reservedPosts": 0,
+      "reservedPct": 0.0,
+      "quotaTarget7Pct": 1300
+    },
+    {
+      "year": 2013,
+      "totalPostsEtat": 17758,
+      "reservedPosts": 0,
+      "reservedPct": 0.0,
+      "quotaTarget7Pct": 1243
+    },
+    {
+      "year": 2014,
+      "totalPostsEtat": 15228,
+      "reservedPosts": 0,
+      "reservedPct": 0.0,
+      "quotaTarget7Pct": 1066
+    },
+    {
+      "year": 2015,
+      "totalPostsEtat": 9226,
+      "reservedPosts": 0,
+      "reservedPct": 0.0,
+      "quotaTarget7Pct": 646
+    },
+    {
+      "year": 2016,
+      "totalPostsEtat": 21238,
+      "reservedPosts": 0,
+      "reservedPct": 0.0,
+      "quotaTarget7Pct": 1487
+    },
+    {
+      "year": 2017,
+      "totalPostsEtat": 9441,
+      "reservedPosts": 0,
+      "reservedPct": 0.0,
+      "quotaTarget7Pct": 661
+    },
+    {
+      "year": 2018,
+      "totalPostsEtat": 14962,
+      "reservedPosts": 50,
+      "reservedPct": 0.33,
+      "quotaTarget7Pct": 1047
+    },
+    {
+      "year": 2019,
+      "totalPostsEtat": 16194,
+      "reservedPosts": 200,
+      "reservedPct": 1.24,
+      "quotaTarget7Pct": 1134
+    },
+    {
+      "year": 2020,
+      "totalPostsEtat": 16570,
+      "reservedPosts": 0,
+      "reservedPct": 0.0,
+      "quotaTarget7Pct": 1160
+    },
+    {
+      "year": 2021,
+      "totalPostsEtat": 17609,
+      "reservedPosts": 400,
+      "reservedPct": 2.27,
+      "quotaTarget7Pct": 1233
+    },
+    {
+      "year": 2022,
+      "totalPostsEtat": 15950,
+      "reservedPosts": 200,
+      "reservedPct": 1.25,
+      "quotaTarget7Pct": 1116
+    },
+    {
+      "year": 2023,
+      "totalPostsEtat": 41782,
+      "reservedPosts": 0,
+      "reservedPct": 0.0,
+      "quotaTarget7Pct": 2925
+    },
+    {
+      "year": 2024,
+      "totalPostsEtat": 42405,
+      "reservedPosts": 400,
+      "reservedPct": 0.94,
+      "quotaTarget7Pct": 2968
+    },
+    {
+      "year": 2025,
+      "totalPostsEtat": 25139,
+      "reservedPosts": 200,
+      "reservedPct": 0.8,
+      "quotaTarget7Pct": 1760
+    }
+  ],
+  "grades": [
+    {
+      "grade": "Administrateur 3ème grade",
+      "posts": 1050,
+      "sharePct": 72.4
+    },
+    {
+      "grade": "Administrateur 2ème grade",
+      "posts": 190,
+      "sharePct": 13.1
+    },
+    {
+      "grade": "Technicien de 3ème grade",
+      "posts": 140,
+      "sharePct": 9.7
+    },
+    {
+      "grade": "Technicien de 4ème grade",
+      "posts": 70,
+      "sharePct": 4.8
+    }
+  ],
+  "reservedRows": [
+    {
+      "year": 2025,
+      "publishedAt": "2025-09-01",
+      "deadlineAt": "",
+      "examAt": "2025-10-26",
+      "grade": "Administrateur 3ème grade",
+      "posts": 140,
+      "views": 30901,
+      "levelLabel": "Bac+3 (Licence)"
+    },
+    {
+      "year": 2025,
+      "publishedAt": "2025-09-01",
+      "deadlineAt": "",
+      "examAt": "2025-10-26",
+      "grade": "Administrateur 2ème grade",
+      "posts": 30,
+      "views": 13370,
+      "levelLabel": "Bac+5 (Master)"
+    },
+    {
+      "year": 2025,
+      "publishedAt": "2025-09-01",
+      "deadlineAt": "",
+      "examAt": "2025-10-26",
+      "grade": "Technicien de 3ème grade",
+      "posts": 20,
+      "views": 18679,
+      "levelLabel": "Bac+2 (Technicien spécialisé)"
+    },
+    {
+      "year": 2025,
+      "publishedAt": "2025-09-01",
+      "deadlineAt": "",
+      "examAt": "2025-10-26",
+      "grade": "Technicien de 4ème grade",
+      "posts": 10,
+      "views": 10957,
+      "levelLabel": "Bac (Technicien)"
+    },
+    {
+      "year": 2024,
+      "publishedAt": "2024-01-24",
+      "deadlineAt": "2024-02-15",
+      "examAt": "2024-02-25",
+      "grade": "Administrateur 3ème grade",
+      "posts": 280,
+      "views": 50474,
+      "levelLabel": "Bac+3 (Licence)"
+    },
+    {
+      "year": 2024,
+      "publishedAt": "2024-01-24",
+      "deadlineAt": "2024-02-15",
+      "examAt": "2024-02-25",
+      "grade": "Administrateur 2ème grade",
+      "posts": 50,
+      "views": 23319,
+      "levelLabel": "Bac+5 (Master)"
+    },
+    {
+      "year": 2024,
+      "publishedAt": "2024-01-24",
+      "deadlineAt": "2024-02-15",
+      "examAt": "2024-02-25",
+      "grade": "Technicien de 3ème grade",
+      "posts": 45,
+      "views": 18030,
+      "levelLabel": "Bac+2 (Technicien spécialisé)"
+    },
+    {
+      "year": 2024,
+      "publishedAt": "2024-01-24",
+      "deadlineAt": "2024-02-15",
+      "examAt": "2024-02-25",
+      "grade": "Technicien de 4ème grade",
+      "posts": 25,
+      "views": 10762,
+      "levelLabel": "Bac (Technicien)"
+    },
+    {
+      "year": 2022,
+      "publishedAt": "2022-07-27",
+      "deadlineAt": "2022-09-12",
+      "examAt": "2022-10-17",
+      "grade": "Administrateur 3ème grade",
+      "posts": 140,
+      "views": 47036,
+      "levelLabel": "Bac+3 (Licence)"
+    },
+    {
+      "year": 2022,
+      "publishedAt": "2022-07-27",
+      "deadlineAt": "2022-09-12",
+      "examAt": "2022-10-17",
+      "grade": "Administrateur 2ème grade",
+      "posts": 30,
+      "views": 24086,
+      "levelLabel": "Bac+5 (Master)"
+    },
+    {
+      "year": 2022,
+      "publishedAt": "2022-07-27",
+      "deadlineAt": "2022-09-12",
+      "examAt": "2022-10-17",
+      "grade": "Technicien de 3ème grade",
+      "posts": 15,
+      "views": 13722,
+      "levelLabel": "Bac+2 (Technicien spécialisé)"
+    },
+    {
+      "year": 2022,
+      "publishedAt": "2022-07-27",
+      "deadlineAt": "2022-09-12",
+      "examAt": "2022-10-17",
+      "grade": "Technicien de 4ème grade",
+      "posts": 15,
+      "views": 13158,
+      "levelLabel": "Bac (Technicien)"
+    },
+    {
+      "year": 2021,
+      "publishedAt": "2021-01-20",
+      "deadlineAt": "2021-02-12",
+      "examAt": "2021-02-22",
+      "grade": "Administrateur 3ème grade",
+      "posts": 320,
+      "views": 46167,
+      "levelLabel": "Bac+3 (Licence)"
+    },
+    {
+      "year": 2021,
+      "publishedAt": "2021-01-20",
+      "deadlineAt": "2021-02-12",
+      "examAt": "2021-02-22",
+      "grade": "Administrateur 2ème grade",
+      "posts": 40,
+      "views": 16718,
+      "levelLabel": "Bac+5 (Master)"
+    },
+    {
+      "year": 2021,
+      "publishedAt": "2021-01-20",
+      "deadlineAt": "2021-02-12",
+      "examAt": "2021-02-22",
+      "grade": "Technicien de 3ème grade",
+      "posts": 20,
+      "views": 16200,
+      "levelLabel": "Bac+2 (Technicien spécialisé)"
+    },
+    {
+      "year": 2021,
+      "publishedAt": "2021-01-20",
+      "deadlineAt": "2021-02-12",
+      "examAt": "2021-02-22",
+      "grade": "Technicien de 4ème grade",
+      "posts": 20,
+      "views": 17783,
+      "levelLabel": "Bac (Technicien)"
+    },
+    {
+      "year": 2019,
+      "publishedAt": "2019-11-08",
+      "deadlineAt": "2019-11-28",
+      "examAt": "2019-12-15",
+      "grade": "Administrateur 3ème grade",
+      "posts": 120,
+      "views": 14177,
+      "levelLabel": "Bac+3 (Licence)"
+    },
+    {
+      "year": 2019,
+      "publishedAt": "2019-11-08",
+      "deadlineAt": "2019-11-28",
+      "examAt": "2019-12-15",
+      "grade": "Administrateur 2ème grade",
+      "posts": 40,
+      "views": 10440,
+      "levelLabel": "Bac+5 (Master)"
+    },
+    {
+      "year": 2019,
+      "publishedAt": "2019-11-08",
+      "deadlineAt": "2019-11-28",
+      "examAt": "2019-12-15",
+      "grade": "Technicien de 3ème grade",
+      "posts": 40,
+      "views": 11761,
+      "levelLabel": "Bac+2 (Technicien spécialisé)"
+    },
+    {
+      "year": 2018,
+      "publishedAt": "2018-11-16",
+      "deadlineAt": "2018-12-03",
+      "examAt": "2018-12-23",
+      "grade": "Administrateur 3ème grade",
+      "posts": 50,
+      "views": 17190,
+      "levelLabel": "Bac+3 (Licence)"
+    }
+  ]
+}
