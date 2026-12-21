@@ -1,0 +1,191 @@
+[
+  {
+    "id": "certificat_01_salma",
+    "durationSec": 7.2,
+    "transcript": "السلام عليكم. اليوم نشرح كيف تحصل على الشهادة الطبية التي تثبت وضعية الإعاقة.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "certificat_02_yassine",
+    "durationSec": 7.2,
+    "transcript": "هذه الشهادة مجانية، وستحتاجها في طلبات كثيرة. لذلك ابدأ بها أولًا.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "certificat_03_salma",
+    "durationSec": 4.96,
+    "transcript": "أولًا، اطلب استمارة الإعاقة من التعاون الوطني في مدينتك.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "certificat_04_yassine",
+    "durationSec": 9.2,
+    "transcript": "ثانيًا، حضّر نسخة من بطاقتك الوطنية، وملفك الطبي إذا كان لديك. وللقاصر، عقد الازدياد.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "certificat_05_salma",
+    "durationSec": 6.64,
+    "transcript": "ثالثاً، ضع الملف في المستشفى الإقليمي أو الجهوي، ومن هناك تتسلم الشهادة.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "certificat_06_yassine",
+    "durationSec": 6.16,
+    "transcript": "الأجل الرسمي هو ثلاثة أيام. احتفظ بالأصل، واصنع عدة نسخ.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "certificat_07_salma",
+    "durationSec": 5.84,
+    "transcript": "تجد لائحة الوثائق والمصدر الرسمي في صفحة هذا الحق على موقع قادرين.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "aides_01_salma",
+    "durationSec": 6.72,
+    "transcript": "السلام عليكم. هل تحتاج إلى كرسي متحرك، أو آلة سمع، أو جهاز تعويضي؟",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "aides_02_yassine",
+    "durationSec": 6.0,
+    "transcript": "يمكن للتعاون الوطني أن يوفر لك الجهاز مجانا، حسب شروط محددة.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "aides_03_salma",
+    "durationSec": 7.52,
+    "transcript": "هذا الحق للمسجلين في أمو تضامن، أو لمن لا يتجاوز دخلهم ثلاثة آلاف درهم شهريًا.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "aides_04_yassine",
+    "durationSec": 5.52,
+    "transcript": "اطلب من الطبيب شهادة تبين نوع الإعاقة والجهاز الذي تحتاجه.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "aides_05_salma",
+    "durationSec": 5.92,
+    "transcript": "ضع الطلب في مندوبية التعاون الوطني. ويمكن لجمعية أن تقدمه عنك.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "aides_06_yassine",
+    "durationSec": 5.92,
+    "transcript": "إذا كان التنقل صعبًا عليك، فاسأل عن إمكانية توصيل الجهاز إلى منزلك.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "aides_07_salma",
+    "durationSec": 5.6,
+    "transcript": "تجد الشروط والوثائق كاملة في صفحة هذا الحق على موقع قادرين.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "accompagnant_01_salma",
+    "durationSec": 6.88,
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": "",
+    "transcript": "السلام عليكم. أنت طالب في وضعية إعاقة، وتحتاج إلى من يساعدك في الامتحان؟"
+  },
+  {
+    "id": "accompagnant_02_yassine",
+    "durationSec": 5.12,
+    "transcript": "يمكنك أن تطلب من جامعتك ترخيصًا مجانيًا لاصطحاب مرافق.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "accompagnant_03_salma",
+    "durationSec": 4.72,
+    "transcript": "المرافق يمكن أن يساعدك مثلًا في الكتابة أثناء الامتحان.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "accompagnant_04_yassine",
+    "durationSec": 7.04,
+    "transcript": "اختر المرافق، واسأل كليتك عن الوثائق، لأنها تختلف من جامعة إلى أخرى.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "accompagnant_05_salma",
+    "durationSec": 6.8,
+    "transcript": "الآجال تختلف أيضًا: من يومين إلى ستين يومًا. لا تنتظر أسبوع الامتحانات.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "accompagnant_06_yassine",
+    "durationSec": 5.12,
+    "transcript": "قدّم الطلب في بداية الفصل، واحمل الترخيص معك يوم الامتحان.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  },
+  {
+    "id": "accompagnant_07_salma",
+    "durationSec": 6.16,
+    "transcript": "ابحث عن اسم جامعتك في موقع قادرين، وستجد وثائقها وأجلها الرسمي.",
+    "exact_match": true,
+    "numbers_ok": true,
+    "pronunciation_score": 10,
+    "issues": ""
+  }
+]

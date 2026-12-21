@@ -121,12 +121,12 @@ export function getAssistantAnswer(query: string): AssistantFaq {
       questionAr: 'كيف أحصل على بطاقة الشخص في وضعية إعاقة؟',
       questionEn: 'How do I obtain the disability card?',
       answerFr:
-        'La démarche est gratuite (service-public.ma / Décret 2.22.1075, validité 7 ans). Il faut un certificat médical attestant la situation de handicap (idarati.gov.ma) puis déposer le dossier en ligne sur khadamaty.social.gov.ma ou auprès du centre COAPH le plus proche.',
+        'La carte est gratuite et valable 7 ans (décret 2.22.1075). Elle n’est pas encore ouverte à tous : un essai est annoncé à Rabat (presse, 11 décembre 2026). Préparez votre certificat médical et demandez d’abord au centre COAPH le plus proche.',
       answerAr:
-        'المسطرة مجانية (المرسوم 2.22.1075، صلاحية 7 سنوات). تحتاج شهادة طبية تثبت الإعاقة ثم إيداع الطلب عبر بوابة khadamaty.social.gov.ma أو بمساعدة أقرب مركز COAPH.',
+        'البطاقة مجانية وصالحة لسبع سنوات (المرسوم 2.22.1075). لم تُفتح للجميع بعد: أُعلن عن تجربة بالرباط (صحافة، 11 دجنبر 2026). حضّر الشهادة الطبية واسأل أولًا أقرب مركز COAPH.',
       answerEn:
-        'The procedure is free (Decree 2.22.1075, valid for 7 years). Obtain a medical certificate confirming disability (idarati.gov.ma), then apply online at khadamaty.social.gov.ma or through your nearest COAPH center.',
-      source: 'data.gov.ma · idarati.gov.ma (10/2025) & khadamaty.social.gov.ma',
+        'The card is free and valid for 7 years (decree 2.22.1075). It is not open to everyone yet: a trial is announced in Rabat (press, 11 December 2026). Prepare your medical certificate and ask your nearest COAPH center first.',
+      source: 'Décret 2.22.1075 · Marayana (11/12/2026)',
     };
   }
 

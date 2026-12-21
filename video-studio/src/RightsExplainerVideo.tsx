@@ -1,13 +1,13 @@
 import React from "react";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
-import { ensureFontsLoaded } from "../fonts";
-import type { VideoData } from "../types";
-import { GeometricBackdrop } from "./GeometricBackdrop";
-import { TopBar } from "./TopBar";
-import { PresenterStudio } from "./PresenterStudio";
-import { ExplainerCard } from "./ExplainerCard";
-import { ArabicCaptions } from "./ArabicCaptions";
+import { ensureFontsLoaded } from "./fonts";
+import type { VideoData } from "./types";
+import { GeometricBackdrop } from "./components/GeometricBackdrop";
+import { TopBar } from "./components/TopBar";
+import { PresenterStudio } from "./components/PresenterStudio";
+import { ExplainerCard } from "./components/ExplainerCard";
+import { ArabicCaptions } from "./components/ArabicCaptions";
 
 export interface RightsExplainerProps {
   video: VideoData;

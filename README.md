@@ -26,7 +26,7 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
 - **Trilingue** : **Français (`FR`) · العربية (`RTL`) · English (`EN`)**
 - **WCAG 2.2 AA** : police `Atkinson Hyperlegible` + `IBM Plex Sans Arabic`, taille de texte (`A / A+ / A++`), mode contraste élevé (`AAA`), barre mobile basse (`52px`), `prefers-reduced-motion`
 - **Hors ligne (Offline-First)** : sauvegarde automatique des données dans `localStorage` dès la première visite + `Service Worker` (`public/sw.js`) et `manifest.webmanifest`
-- **TTS naturel open source** : moteur hybride (`src/utils/ttsPlayer.ts`) prêt pour `Oussamamaat/golha-darija-tts` (Colab) ou `Tilas/neutts-air-darija-v1` (Apache-2.0 CPU) — voir [`tts/README_TTS.md`](tts/README_TTS.md)
+- **Voix naturelle** : textes fixes enregistrés avec les voix neuronales Microsoft (edge-tts, `ar-MA-MounaNeural` en arabe) par `bun scripts/make_audio.ts` ; les autres textes utilisent la voix du navigateur
 
 ## Lancer en local
 

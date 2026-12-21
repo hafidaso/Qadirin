@@ -167,7 +167,7 @@ export default function MinistryMap3D({ lang }: { lang: Lang }) {
             <button type="button" onClick={() => show('')} aria-label={t(lang, { fr: 'Voir tout le Maroc', ar: 'عرض المغرب كاملًا', en: 'See all of Morocco' })}><Undo2 size={18} aria-hidden="true" /></button>
           </div>
         )}
-        {caption && <p className="model-caption" role="status">{caption}</p>}
+        {caption && <p className="model-caption" role="status">{caption.replace(/\d{4,}/g, (n) => number.format(Number(n)))}</p>}
       </div>
 
       <div className="model-panel">

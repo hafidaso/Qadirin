@@ -525,8 +525,7 @@ def fmt_vtt_time(sec: float) -> str:
 
 
 def build_vtt_cues(video_data: dict) -> str:
-    lines = ["WEBVTT", ""]
-    cue_num = 1
+    raw_cues = []
     cursor_frames = 0
     for seg in video_data["segments"]:
         seg_start_sec = cursor_frames / FPS
@@ -541,23 +540,25 @@ def build_vtt_cues(video_data: dict) -> str:
             chars = len(" ".join(x["word"] for x in buf))
             ends = buf[-1]["word"].strip().endswith((".", "؟", "!", "،", ":"))
             rem = len(words) - i - 1
-            if ((ends and len(buf) >= 4) or (chars >= 54 and len(buf) >= 5) or len(buf) >= 10) and not (rem == 1 and len(buf) < 11):
+            if ((ends and len(buf) >= 4) or (chars >= 52 and len(buf) >= 5) or len(buf) >= 10) and not (rem == 1 and len(buf) < 11):
                 c_start = audio_start_sec + buf[0]["startMs"] / 1000.0
                 c_end = audio_start_sec + buf[-1]["endMs"] / 1000.0 + 0.15
-                text = " ".join(x["word"] for x in buf)
-                lines += [f"{cue_num}", f"{fmt_vtt_time(c_start)} --> {fmt_vtt_time(c_end)}", f"{speaker_ar}: {text}", ""]
-                cue_num += 1
+                raw_cues.append([c_start, c_end, f"{speaker_ar}: " + " ".join(x["word"] for x in buf)])
                 buf = []
         if buf:
             c_start = audio_start_sec + buf[0]["startMs"] / 1000.0
             c_end = audio_start_sec + buf[-1]["endMs"] / 1000.0 + 0.25
-            text = " ".join(x["word"] for x in buf)
-            lines += [f"{cue_num}", f"{fmt_vtt_time(c_start)} --> {fmt_vtt_time(c_end)}", f"{speaker_ar}: {text}", ""]
-            cue_num += 1
+            raw_cues.append([c_start, c_end, f"{speaker_ar}: " + " ".join(x["word"] for x in buf)])
 
         seg_frames = math.ceil((seg["leadPadSec"] + seg["audioDurationSec"] + seg["tailPadSec"]) * FPS)
         cursor_frames += seg_frames
 
+    lines = ["WEBVTT", ""]
+    for i, (st, en, txt) in enumerate(raw_cues):
+        if i + 1 < len(raw_cues):
+            en = min(en, raw_cues[i + 1][0] - 0.03)
+        en = max(en, st + 0.2)
+        lines += [f"{i + 1}", f"{fmt_vtt_time(st)} --> {fmt_vtt_time(en)}", txt, ""]
     return "\n".join(lines)
 
 
