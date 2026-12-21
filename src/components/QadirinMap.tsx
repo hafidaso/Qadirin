@@ -556,7 +556,7 @@ export default function QadirinMap({
         <p className="rights-meta">{lang === 'ar' ? item.nameFr : item.nameAr}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', margin: '0.75rem 0' }}>
           {distKm !== undefined && (
-            <span className="dist-badge tabular">
+            <span className="dist-badge">
               <Navigation size={12} aria-hidden="true" />
               {formatDistance(distKm, lang, isApprox)}
             </span>
@@ -625,7 +625,7 @@ export default function QadirinMap({
           ) : activeRoute ? (
             <>
               <div className="route-summary">
-                <span className="route-metrics tabular">
+                <span className="route-metrics">
                   {formatDistance(activeRoute.distanceKm, lang, isApprox)} · {formatDuration(activeRoute.durationMin, lang)}
                 </span>
                 <span className="rights-meta">
@@ -671,7 +671,7 @@ export default function QadirinMap({
                       <li key={idx}>
                         {st.instruction}
                         {st.distanceM > 0 && (
-                          <span className="rights-meta tabular"> ({formatDistance(st.distanceM / 1000, lang)})</span>
+                          <span className="rights-meta"> ({formatDistance(st.distanceM / 1000, lang)})</span>
                         )}
                       </li>
                     ))}
@@ -785,7 +785,8 @@ export default function QadirinMap({
                   <button
                     key={r}
                     type="button"
-                    className="seg-btn tabular"
+                    className="seg-btn"
+                    style={{ fontVariantNumeric: 'tabular-nums' }}
                     aria-pressed={radiusKm === r}
                     onClick={() => {
                       setRadiusKm(r);
@@ -982,7 +983,7 @@ export default function QadirinMap({
                     </button>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', justifyContent: 'flex-end' }}>
                       {distKm !== undefined && (
-                        <span className="dist-badge tabular">
+                        <span className="dist-badge">
                           {formatDistance(distKm, lang, s.coordQuality !== 'gps_exact')}
                         </span>
                       )}
