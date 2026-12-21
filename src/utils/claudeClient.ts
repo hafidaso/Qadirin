@@ -7,6 +7,7 @@ import {
   regionalStats,
 } from '../data/qadirinData';
 import { ALL_SKILLS, NEED_OPTIONS, type NeedKey } from '../data/adaptationCatalog';
+import { UI } from '../i18n';
 import type { Lang } from '../types';
 import { terms as normalize } from './discovery';
 import { readAd, type Access, type Level, type Opportunity } from './opportunity';
@@ -96,7 +97,7 @@ function retrieveGroundContext(question: string): string {
     .map((x) => ({
       nameFr: x.s.nameFr,
       nameAr: x.s.nameAr,
-      cat: x.s.category,
+      cat: UI.categories[x.s.category].fr.replace(/ \(\d+\)$/, ''),
       city: x.s.city || x.s.province,
       phone: x.s.phone || 'non renseigné',
       status: x.s.operational === false ? x.s.statusNote : 'actif',
@@ -146,6 +147,7 @@ CRITICAL RULES:
 - NEVER invent phone numbers, addresses, centers, or legal rights not present in the context.
 - If a fact is missing (e.g. Midelt has 0 COAPH), state it honestly and suggest the closest verified alternatives.
 - Never ask for or discuss medical diagnoses.
+- Write plain text: no Markdown, no asterisks, no emoji. At most 6 short lines, simple words.
 Context JSON:\n${ctx}
 Places found for this question:\n${place?.text ?? 'none'}`,
     userContent: question,
@@ -240,7 +242,7 @@ export interface JobAuditResult {
 export async function auditAndRewriteJobAd(jobText: string, lang: Lang): Promise<JobAuditResult> {
   const res = await callClaude({
     system: `You are an inclusive HR expert in Morocco grounded in Law 10-03, Decree 2-11-246, Framework Law 97-13, and the official MATNUHPV Accessibility Guide (data.gov.ma).
-Analyze the employer's job ad, identify unnecessary exclusion barriers, rewrite it as an inclusive, welcoming job posting in ${langName(lang)}, and propose 3-5 practical low-cost adaptations with indicative MAD ranges.
+Analyze the employer's job ad, identify unnecessary exclusion barriers, rewrite it as an inclusive, welcoming job posting in ${langName(lang)}, and propose 3-5 practical low-cost adaptations with indicative MAD ranges. Never add a requirement, benefit or company fact that the ad does not state. Use short, plain sentences.
 Return STRICT JSON only:
 {"barriers": string[], "rewrittenAd": string, "adaptations": [{"action": string, "costEstimateMad": string, "reference": string}]}`,
     userContent: jobText,
