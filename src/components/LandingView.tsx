@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Search, Volume2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Search, Volume2, Wrench } from 'lucide-react';
 import { allStructures, metadata } from '../data/qadirinData';
 import { DEMO_PASSPORT } from '../store/useQadirinStore';
 import { skillLabel } from '../data/adaptationCatalog';
@@ -82,6 +82,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
             <button className="btn-primary" type="submit"><Search size={18} aria-hidden="true" />{action}</button>
           </form>
           <div className="talent-actions">
+            <a href="#/emploi?adapter=1"><Wrench size={17} aria-hidden="true" />{t(lang, { fr: 'Rendre une annonce accessible pour moi', ar: 'اجعل إعلان عمل مناسبًا لي', en: 'Make a job ad accessible for me' })}</a>
             <a href="#/jeune/cv"><FileText size={17} aria-hidden="true" />{t(lang, { fr: 'Créer mon CV gratuitement', ar: 'إنشاء سيرتي الذاتية مجانًا', en: 'Create my CV for free' })}</a>
             <button type="button" onClick={onDemo}>{hiba}<ArrowRight className="flip-rtl" size={17} aria-hidden="true" /></button>
             <button type="button" onClick={() => onSpeak(`${heading.map((line) => t(lang, line)).join(' ')} ${intro} ${SERVICE_LINKS.map((service) => t(lang, service.label)).join('. ')}.`)}><Volume2 size={17} aria-hidden="true" />{t(lang, { fr: 'Écouter cette page', ar: 'الاستماع إلى الصفحة', en: 'Listen to this page' })}</button>

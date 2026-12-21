@@ -347,3 +347,18 @@ summary:hover { color: var(--accent); }
 .dash-gap { background: var(--alert-bg); color: var(--alert-fg); font-weight: 800; }
 .dash .data-table-wrap + .btn-secondary { margin-block-start: 1rem; }
 @media (max-width: 760px) { .dash-charts .region-bars button { grid-template-columns: minmax(0, 1fr) auto; } }
+.plan { display: grid; gap: .5rem; margin-block-start: .75rem; }
+.plan h4 { margin: 1rem 0 0; font-size: 1rem; }
+.plan p { margin: 0; }
+.plan-needs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; }
+.plan-verdict { padding: 1rem; font-weight: 700; background: var(--accent-soft); border-inline-start: 5px solid var(--accent); border-radius: var(--radius-sm); }
+.plan-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.plan-list li { display: flex; gap: .75rem; align-items: flex-start; }
+.plan-list li > svg { flex-shrink: 0; margin-block-start: .2rem; color: var(--accent); }
+.plan-list p { margin-block-start: .35rem; }
+.plan-list small { display: block; }
+.plan-region { display: grid; max-inline-size: 22rem; }
+.plan summary { min-block-size: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.plan-letter { padding: 1rem; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-subtle); border-radius: var(--radius-sm); }
+.candidate-adapt { margin-block: 1.25rem; }
+.candidate-adapt h2 { margin-block-start: 0; }

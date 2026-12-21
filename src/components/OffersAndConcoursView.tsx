@@ -5,6 +5,8 @@ import WorkplaceAccessibility from './WorkplaceAccessibility';
 import { matchesSearch, offerLabel, offerLocation, offerText } from '../utils/discovery';
 import { skillLabel } from '../data/adaptationCatalog';
 import ConcoursCoachPanel from './ConcoursCoachPanel';
+import { AdReader, OpportunityPlan } from './OpportunityPlan';
+import { fromOffer } from '../utils/opportunity';
 import type { ConcoursData, Lang, PublishedOffer, SharedPassport } from '../types';
 import { UI, t } from '../i18n';
 
@@ -30,7 +32,7 @@ export default function OffersAndConcoursView({
   const params = new URLSearchParams(query);
   const [selectedOffer, setSelectedOffer] = useState(params.get('offre') ?? '');
   const [city, setCity] = useState(params.get('lieu') ?? '');
-  const [section, setSection] = useState<'partners' | 'concours'>('partners');
+  const [section, setSection] = useState<'partners' | 'adapt' | 'concours'>(params.has('adapter') ? 'adapt' : 'partners');
   const [search, setSearch] = useState(params.get('q') ?? '');
   const [onlyRamp, setOnlyRamp] = useState(false);
   const [onlyWritten, setOnlyWritten] = useState(false);
@@ -94,7 +96,7 @@ export default function OffersAndConcoursView({
 
       <div className="panel market-search" style={{ marginBottom: '1.25rem', display: 'grid', gap: '0.85rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'end' }}>
-          <div style={{ flex: '1 1 260px' }}>
+          {section !== 'adapt' && <div style={{ flex: '1 1 260px' }}>
             <label className="field-label" htmlFor="offers-search">
               {section === 'concours'
                 ? t(lang, { fr: 'Rechercher un grade ou une année', ar: 'ابحث عن درجة أو سنة', en: 'Search a grade or year' })
@@ -110,11 +112,14 @@ export default function OffersAndConcoursView({
                 ? t(lang, { fr: 'Ex. Technicien, 2024…', ar: 'مثال: Technicien، 2024…', en: 'e.g. Technicien, 2024…' })
                 : t(lang, { fr: 'Ex. Excel, assistante…', ar: 'مثال: إكسيل، مساعدة…', en: 'e.g. Excel, assistant…' })}
             />
-          </div>
-          {section !== 'concours' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}</span><input className="input-text" type="search" value={city} onChange={(event) => {setSelectedOffer(''); setCity(event.target.value);}} /></label>}
+          </div>}
+          {section === 'partners' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}</span><input className="input-text" type="search" value={city} onChange={(event) => {setSelectedOffer(''); setCity(event.target.value);}} /></label>}
           <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Offres ou archives', ar: 'العروض أو الأرشيف', en: 'Jobs or archive' })}>
             <button type="button" className="seg-btn" aria-pressed={section === 'partners'} onClick={() => { setSection('partners'); setSearch(''); }}>
               {t(lang, { fr: `Offres (${offers.length})`, ar: `العروض (${offers.length})`, en: `Jobs (${offers.length})` })}
+            </button>
+            <button type="button" className="seg-btn" aria-pressed={section === 'adapt'} onClick={() => setSection('adapt')}>
+              {t(lang, { fr: 'Adapter une annonce', ar: 'تكييف إعلان', en: 'Adapt an ad' })}
             </button>
             <button type="button" className="seg-btn" aria-pressed={section === 'concours'} onClick={() => { setSection('concours'); setSearch(''); }}>
               {t(lang, { fr: 'Archives des concours', ar: 'أرشيف المباريات', en: 'Competition archive' })}
@@ -122,7 +127,7 @@ export default function OffersAndConcoursView({
           </div>
         </div>
 
-        {section !== 'concours' && (
+        {section === 'partners' && (
           <details className="market-filters">
             <summary>{t(lang, { fr: 'Filtres', ar: 'المرشحات', en: 'Filters' })} ({[onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma].filter(Boolean).length})</summary>
           <div className="cat-filters" style={{ margin: 0, padding: '0.65rem 0 0', borderBottom: 0 }}>
@@ -147,8 +152,9 @@ export default function OffersAndConcoursView({
         )}
       </div>
 
-      {selectedOffer && <button type="button" className="btn-secondary market-reset" onClick={() => setSelectedOffer('')}>{t(lang, { fr: 'Afficher toutes les offres', ar: 'عرض كل العروض', en: 'Show all jobs' })}</button>}
-      {section !== 'concours' && (
+      {section === 'partners' && selectedOffer && <button type="button" className="btn-secondary market-reset" onClick={() => setSelectedOffer('')}>{t(lang, { fr: 'Afficher toutes les offres', ar: 'عرض كل العروض', en: 'Show all jobs' })}</button>}
+      {section === 'adapt' && <AdReader lang={lang} passport={myPassport} />}
+      {section === 'partners' && (
         <div style={{ marginBottom: '1.75rem' }}>
           <h2 className="section-title" aria-live="polite">
             {t(lang, { fr: `Offres de démonstration (${filteredOffers.length})`, ar: `عروض تجريبية (${filteredOffers.length})`, en: `Demo jobs (${filteredOffers.length})` })}
@@ -182,6 +188,10 @@ export default function OffersAndConcoursView({
                     {offer.createdAt && Number.isFinite(Date.parse(offer.createdAt)) && <> · <time dateTime={offer.createdAt}>{new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : lang, { dateStyle: 'medium' }).format(new Date(offer.createdAt))}</time></>}
                   </p>
                   <WorkplaceAccessibility lang={lang} offer={offer} />
+                  <details className="workplace-access">
+                    <summary>{t(lang, { fr: 'Mon plan pour ce poste', ar: 'خطتي لهذا المنصب', en: 'My plan for this job' })}</summary>
+                    <OpportunityPlan lang={lang} job={fromOffer(offer, offerLabel(offer, lang).title)} passport={myPassport} />
+                  </details>
 
                   <div className="divider-top" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                     <span className="rights-meta">

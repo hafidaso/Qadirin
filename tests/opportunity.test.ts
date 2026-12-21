@@ -28,6 +28,8 @@ test('Arabic ads are read too, and what is not written stays unknown', () => {
   expect(job.level).toBe('none');
   expect(job.skills).toContain('Accueil');
   expect(readAd('Vendeur').access.mobility_ramp).toBe('unknown');
+  expect(readAd('Marchés publics, back-office').access.mobility_ramp).toBe('unknown');
+  expect(readAd('Marchés publics, back-office').level).toBe('');
   expect(readAd('بيع').access.sanitary_pmr).toBe('unknown');
 });
 

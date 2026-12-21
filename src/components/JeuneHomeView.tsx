@@ -2,7 +2,8 @@ import { ArrowRight, Briefcase, FileText, MapPin, MessageSquare, Scale, UserRoun
 import type { Lang, PublishedOffer, SharedPassport } from '../types';
 import { t, UI } from '../i18n';
 import { profileOf } from '../utils/cv';
-import { offerLabel, offersLink, offerLocation, matchesSearch } from '../utils/discovery';
+import { offerLabel, offersLink } from '../utils/discovery';
+import { personOf, rankOffers } from '../utils/opportunity';
 import { NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 
 const resources = [
@@ -36,8 +37,7 @@ export default function JeuneHomeView({ lang, offers, passport, onSpeakClip }: {
   const next = complete < checks.length
     ? { href: '#/jeune/passeport', icon: UserRound, label: { fr: passport ? 'Compléter mon profil' : 'Créer mon profil', ar: passport ? 'إكمال ملفي المهني' : 'إنشاء ملفي المهني', en: passport ? 'Complete my profile' : 'Create my profile' } }
     : { href: '#/jeune/cv', icon: FileText, label: { fr: 'Vérifier mon CV', ar: 'مراجعة سيرتي الذاتية', en: 'Review my CV' } };
-  const nearby = city ? offers.filter((offer) => matchesSearch(offerLocation(offer), city)) : [];
-  const listed = (nearby.length ? nearby : offers).slice(0, 3);
+  const listed = rankOffers(offers, personOf(passport)).slice(0, 3);
   const preferences = NEED_OPTIONS.filter((option) => passport?.needs.includes(option.id));
 
   return (
@@ -54,9 +54,19 @@ export default function JeuneHomeView({ lang, offers, passport, onSpeakClip }: {
             <h2>{t(lang, next.label)}</h2>
             <a href={next.href} className="btn-primary"><next.icon size={18} aria-hidden="true" />{t(lang, { fr: 'Continuer', ar: 'متابعة', en: 'Continue' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></a>
           </section>
+          <section className="panel candidate-adapt">
+            <h2>{t(lang, { fr: 'Une annonce vous intéresse, mais quelque chose bloque ?', ar: 'يهمك إعلان عمل لكن هناك ما يعيقك؟', en: 'Interested in an ad, but something blocks you?' })}</h2>
+            <p>{t(lang, { fr: 'Collez-la : vous saurez quoi demander et qui peut vous aider.', ar: 'الصقه هنا: ستعرف ماذا تطلب ومن يمكنه مساعدتك.', en: 'Paste it: you will know what to ask for and who can help.' })}</p>
+            <a href="#/jeune/offres?adapter=1" className="btn-secondary">{t(lang, { fr: 'Adapter une annonce', ar: 'تكييف إعلان', en: 'Adapt an ad' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></a>
+          </section>
           <section className="candidate-opportunities">
             <div className="section-heading"><h2>{t(lang, { fr: 'Offres de démonstration', ar: 'عروض تجريبية', en: 'Demo opportunities' })}</h2><a className="talent-detail" href="#/jeune/offres">{t(lang, { fr: 'Toutes les offres', ar: 'كل العروض', en: 'All jobs' })}<ArrowRight size={17} className="flip-rtl" aria-hidden="true" /></a></div>
-            <ul>{listed.map((offer) => <li key={offer.id}><a href={offersLink({ offer: offer.id }, '#/jeune/offres')}><Briefcase size={22} aria-hidden="true" /><span><strong dir="auto">{offerLabel(offer, lang).title}</strong><small dir="auto">{offerLabel(offer, lang).city} · {offer.contract}</small></span><ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></a></li>)}</ul>
+            <ul>{listed.map(({ offer, plan }) => <li key={offer.id}><a href={offersLink({ offer: offer.id }, '#/jeune/offres')}><Briefcase size={22} aria-hidden="true" /><span><strong dir="auto">{offerLabel(offer, lang).title}</strong><small dir="auto">{offerLabel(offer, lang).city} · {offer.contract}</small>
+              {passport && <small>{t(lang, {
+                fr: `Compétences : ${plan.haveSkills.length} sur ${offer.skills.length}. Besoins déjà prévus : ${plan.ready.length} sur ${passport.needs.length}.`,
+                ar: `المهارات: ${plan.haveSkills.length} من ${offer.skills.length}. الحاجيات المتوفرة: ${plan.ready.length} من ${passport.needs.length}.`,
+                en: `Skills: ${plan.haveSkills.length} of ${offer.skills.length}. Needs already met: ${plan.ready.length} of ${passport.needs.length}.`,
+              })}</small>}</span><ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></a></li>)}</ul>
           </section>
         </div>
         <aside className="candidate-secondary">

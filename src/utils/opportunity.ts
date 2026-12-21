@@ -58,12 +58,12 @@ const SKILL_WORDS: Record<string, string> = {
 
 // [what blocks, what already helps]
 const SIGNALS: Record<NeedKey, [blocks: string, helps: string]> = {
-  mobility_ramp: ['etage|escalier|marches|stairs|طابق|درج', 'plain pied|rampe|rez de chaussee|ascenseur|fauteuil roulant|step free|ground floor|elevator|ولوجيات|مصعد|منحدر'],
+  mobility_ramp: ['etage|escalier|marches(?! public)|stairs|طابق|درج(?= |$)', 'plain pied|rampe|rez de chaussee|ascenseur|fauteuil roulant|step free|ground floor|elevator|ولوجيات|مصعد|منحدر'],
   sanitary_pmr: ['^$', 'sanitaires? (adapte|accessible)|toilettes? (adapte|accessible)|accessible (restroom|toilet)|مرافق صحيه مهياه'],
   hearing_written: ['telephon|appels|phone|call cent|centre d appel|هاتف|مكالمات', 'chat|e mail|email|courriel|communication ecrite|whatsapp|كتابي|دردشه|بريد الكتروني'],
   visual_screen: ['papier|formulaires? manuscrit|paper|ورقي', 'lecteur d ecran|nvda|wcag|screen reader|قاري الشاشه'],
   flexible_remote: ['presentiel|sur site|sur place|on site|حضوري', 'teletravail|hybride|a distance|horaires? (flexible|amenage)|remote|hybrid|flexible hours|عن بعد|توقيت مرن'],
-  simple_onboarding: ['diplome|bac|licence|master|degree|دبلوم|شهاده|باك|اجازه', 'debutant|formation assuree|formation interne|no experience|بدون تجربه|تكوين داخلي'],
+  simple_onboarding: ['diplome|bac(?= |$)|baccalaureat|licence|master|degree|دبلوم|شهاده|باك|اجازه', 'debutant|formation assuree|formation interne|no experience|بدون تجربه|تكوين داخلي'],
 };
 
 const NEGATION = '(?:pas (?:de |d )?|sans |aucune? |non |no |without |بدون |لا يوجد |دون )';
@@ -86,7 +86,7 @@ export function readAd(ad: string): Opportunity {
   const level: Level = noDegree ? 'none'
     : starts(text, 'bac 2|bts|dts|dut|technicien specialise|باك 2') ? 'bac2'
     : starts(text, 'bac 3|bac 4|bac 5|licence|master|ingenieur|bachelor|باك 3|باك 5|اجازه|ماستر') ? 'bac3'
-    : starts(text, 'bac|baccalaureat|باك|بكالوريا') ? 'bac'
+    : starts(text, 'bac(?= |$)|baccalaureat|باك|بكالوريا') ? 'bac'
     : '';
   return {
     title: ad.split('\n').map((line) => line.trim()).find(Boolean)?.slice(0, 80) ?? '',
