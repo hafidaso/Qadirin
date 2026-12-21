@@ -65,7 +65,7 @@ export default function EmployerAccountView({
 
   return (
     <section aria-labelledby="emp-heading">
-      <div className="view-head">
+      <div className="view-head no-print">
         <div>
           <h1 id="emp-heading">
             {t(lang, {
@@ -84,7 +84,7 @@ export default function EmployerAccountView({
         </div>
       </div>
 
-      <div className="seg-group-light role-actions" role="group" aria-label={t(lang, { fr: 'Outils employeur', ar: 'أدوات المشغّل', en: 'Hiring tools' })}>
+      <div className="seg-group-light role-actions no-print" role="group" aria-label={t(lang, { fr: 'Outils employeur', ar: 'أدوات المشغّل', en: 'Hiring tools' })}>
           <button type="button" className="seg-btn" aria-pressed={subTab === 'passports'} onClick={() => setSubTab('passports')}>
             {t(lang, { fr: `Profils reçus (${passports.length})`, ar: `الملفات الواردة (${passports.length})`, en: `Received profiles (${passports.length})` })}
           </button>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Volume2 } from 'lucide-react';
+import { Accessibility, ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Volume2 } from 'lucide-react';
 import { allStructures, metadata } from '../data/qadirinData';
 import { DEMO_PASSPORT } from '../store/useQadirinStore';
 import { DISABILITIES } from '../data/offerSheet';
@@ -78,6 +78,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
           </div>
           <div className="talent-actions">
             <button type="button" onClick={() => onSpeak(`${heading.map((line) => t(lang, line)).join(' ')} ${intro} ${SERVICE_LINKS.map((service) => t(lang, service.label)).join('. ')}.`)}><Volume2 size={17} aria-hidden="true" />{t(lang, { fr: 'Écouter cette page', ar: 'الاستماع إلى الصفحة', en: 'Listen to this page' })}</button>
+            <a href="#/amenagement"><Accessibility size={17} aria-hidden="true" />{t(lang, { fr: 'Adapter un bureau en 3D', ar: 'هيّئ مكتبًا ثلاثي الأبعاد', en: 'Adapt an office in 3D' })}</a>
           </div>
         </div>
         <figure className="talent-portrait">

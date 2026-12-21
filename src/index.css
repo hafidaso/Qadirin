@@ -1230,6 +1230,20 @@ html[dir='rtl'] .flip-rtl {
   }
 }
 
+.print-only {
+  display: none;
+}
+
+@media print {
+  .print-only {
+    display: block;
+  }
+
+  .print-only .data-table {
+    min-width: 0;
+  }
+}
+
 /* Leaflet high-contrast filter tweak */
 :root[data-contrast='high'] .leaflet-tile-pane {
   filter: invert(92%) hue-rotate(180deg) contrast(1.1);
@@ -2028,5 +2042,69 @@ a.btn-primary:hover {
     position: relative;
     top: 0;
     height: min(62vh, 520px);
+  }
+}
+
+/* Workplace: the 3D office */
+.office-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.office-label.is-barrier {
+  background: #ffffff;
+  color: #a8320f;
+}
+
+.office-label.is-done {
+  background: #075e54;
+  color: #ffffff;
+}
+
+.office-count {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.office-list {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.office-list legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.office-list strong {
+  display: inline;
+}
+
+.office-list .check-row .status-cell {
+  display: inline-flex;
+  margin-inline-start: 0.35rem;
+}
+
+.office-list .office-after {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  /* The scene stays in view while the measures are ticked. */
+  .office .model-stage {
+    position: sticky;
+    top: var(--office-top, 0);
+    z-index: 5;
+    height: 44vh;
+  }
+
+  .office .model-caption {
+    inset-inline: 0.5rem;
+    inset-block-end: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: var(--text-sm);
   }
 }
