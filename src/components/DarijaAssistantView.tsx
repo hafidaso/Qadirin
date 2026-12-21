@@ -152,6 +152,7 @@ export default function DarijaAssistantView({ lang, onSpeakClip }: DarijaAssista
             {t(lang, { fr: 'Envoyer', ar: 'إرسال', en: 'Send' })}
           </button>
         </form>
+        <p className="rights-meta">{t(lang, UI.aiNotice)}</p>
       </div>
     </section>
   );

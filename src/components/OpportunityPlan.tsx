@@ -169,6 +169,7 @@ export function AdReader({ lang, passport }: { lang: Lang; passport?: SharedPass
         <div>
           <label className="field-label" htmlFor="ad-text">{t(lang, { fr: 'Texte de l’annonce', ar: 'نص الإعلان', en: 'Text of the ad' })}</label>
           <textarea id="ad-text" className="input-text" rows={6} dir="auto" required maxLength={6000} value={ad} onChange={(e) => setAd(e.target.value)} />
+          <p className="rights-meta">{t(lang, UI.aiNotice)}</p>
         </div>
         <div className="landing-actions" style={{ marginTop: 0 }}>
           <button type="submit" className="btn-primary" disabled={busy || !ad.trim()}>{busy ? t(lang, { fr: 'Lecture…', ar: 'جارٍ القراءة…', en: 'Reading…' }) : t(lang, { fr: 'Voir mon plan', ar: 'عرض خطتي', en: 'See my plan' })}</button>

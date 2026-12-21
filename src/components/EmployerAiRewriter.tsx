@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { auditAndRewriteJobAd, type JobAuditResult } from '../utils/claudeClient';
 import type { Lang } from '../types';
-import { t } from '../i18n';
+import { UI, t } from '../i18n';
 
 export default function EmployerAiRewriter({ lang }: { lang: Lang }) {
   const [rawAd, setRawAd] = useState(
@@ -41,6 +41,7 @@ export default function EmployerAiRewriter({ lang }: { lang: Lang }) {
           })}
         </p>
         <textarea className="input-text" rows={6} value={rawAd} onChange={(e) => setRawAd(e.target.value)} />
+        <p className="rights-meta">{t(lang, UI.aiNotice)}</p>
         <button type="button" className="btn-primary" disabled={busy || !rawAd.trim()} onClick={() => void runAudit()}>
           <Sparkles size={16} aria-hidden="true" />
           {busy

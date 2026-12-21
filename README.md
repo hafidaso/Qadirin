@@ -39,10 +39,10 @@ Copiez `.env.example` vers `.env.local` (jamais commité) et ajoutez votre clé 
 
 ```env
 ANTHROPIC_API_KEY=sk-ant-...
-CLAUDE_MODEL=claude-sonnet-4-5
+CLAUDE_MODEL=claude-opus-5-5
 ```
 
-Sans clé, toutes les fonctions IA basculent proprement vers le mode local hors ligne. Pour la production : `node server/claudeProxy.mjs`.
+Sans clé, toutes les fonctions IA basculent proprement vers le mode local hors ligne. Pour le site en ligne (Vercel) : ajouter `ANTHROPIC_API_KEY` dans les variables d’environnement ; les fonctions de `api/claude/` l’utilisent côté serveur.
 
 ### Activer les comptes réels (Supabase)
 

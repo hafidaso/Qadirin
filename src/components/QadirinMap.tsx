@@ -723,7 +723,7 @@ export default function QadirinMap({
                   : t(lang, { fr: 'Pré-audit par photo (Claude Vision)', ar: 'فحص أولي بالصورة (Claude Vision)', en: 'Photo pre-audit (Claude Vision)' })}
                 <input type="file" accept="image/*" onChange={(e) => void handlePhotoUpload(e)} style={{ display: 'none' }} />
               </label>
-              <span className="rights-meta">{t(lang, { fr: 'Cochez seulement ce que vous avez vu sur place.', ar: 'ضع علامة فقط على ما رأيته في المكان.', en: 'Tick only what you have seen on site.' })}</span>
+              <span className="rights-meta">{t(lang, { fr: 'Cochez seulement ce que vous avez vu sur place. La photo est envoyée à un service d’IA (Claude) : évitez les visages.', ar: 'ضع علامة فقط على ما رأيته في المكان. تُرسل الصورة إلى خدمة ذكاء اصطناعي (Claude): تجنب تصوير الوجوه.', en: 'Tick only what you have seen on site. The photo is sent to an AI service (Claude): avoid faces.' })}</span>
               {photoNote && <span className="rights-meta" role="status">{photoNote}</span>}
               <label className="check-row" style={{ padding: '0.3rem 0' }}><input type="checkbox" checked={q1} onChange={() => setQ1((v) => !v)} /><span>{t(lang, { fr: '1. Entrée sans marches / rampe ?', ar: '1. مدخل بدون درج؟', en: '1. Step-free entrance or ramp?' })}</span></label>
               <label className="check-row" style={{ padding: '0.3rem 0' }}><input type="checkbox" checked={q2} onChange={() => setQ2((v) => !v)} /><span>{t(lang, { fr: '2. Rez-de-chaussée ou ascenseur ?', ar: '2. طابق أرضي أو مصعد؟', en: '2. Ground floor or usable elevator?' })}</span></label>

@@ -101,7 +101,7 @@ export function ProjectView({ lang, section }: { lang: Lang; section: LandingSec
           </div>
           <div>
             <dt>{t(lang, { fr: 'Votre vie privée', ar: 'خصوصيتك', en: 'Your privacy' })}</dt>
-            <dd>{t(lang, { fr: 'Jamais de diagnostic médical. Sans compte, vos réponses restent sur votre appareil. Avec un compte, vous choisissez qui les voit.', ar: 'لا نطلب أي تشخيص طبي، بدون حساب تبقى أجوبتك على جهازك، ومع الحساب تختار من يراها.', en: 'Never a medical diagnosis. Without an account, your answers stay on your device. With one, you choose who sees them.' })}</dd>
+            <dd>{t(lang, { fr: 'Jamais de diagnostic médical. Sans compte, vos réponses restent sur votre appareil. Avec un compte, vous choisissez qui les voit. Seuls les textes et photos que vous soumettez aux outils d’IA sont envoyés à Claude.', ar: 'لا نطلب أي تشخيص طبي، بدون حساب تبقى أجوبتك على جهازك، ومع الحساب تختار من يراها. لا يُرسل إلى Claude إلا ما تقدمه لأدوات الذكاء الاصطناعي من نصوص وصور.', en: 'Never a medical diagnosis. Without an account, your answers stay on your device. With one, you choose who sees them. Only the text and photos you submit to the AI tools are sent to Claude.' })}</dd>
           </div>
           <div>
             <dt>{t(lang, { fr: 'Où en est le projet ?', ar: 'أين وصل المشروع؟', en: 'Project status' })}</dt>

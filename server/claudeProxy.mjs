@@ -1,11 +1,10 @@
 /**
  * Secure server-side proxy for Anthropic Claude Messages API.
  * Never exposes ANTHROPIC_API_KEY to the browser bundle.
- * Used both as Vite dev middleware (vite.config.ts) and standalone Node server:
- *   ANTHROPIC_API_KEY=sk-ant-... node server/claudeProxy.mjs
+ * Used by the Vite dev server (vite.config.ts) and by the hosted functions in api/claude/.
  */
 
-import http from 'node:http';
+import Anthropic from '@anthropic-ai/sdk';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -29,8 +28,23 @@ export function loadLocalEnv(rootDir = process.cwd()) {
 export function getClaudeConfig() {
   loadLocalEnv();
   const apiKey = process.env.ANTHROPIC_API_KEY || '';
-  const model = process.env.CLAUDE_MODEL || 'claude-sonnet-4-5';
+  const model = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
   return { configured: Boolean(apiKey), apiKey, model };
+}
+
+const calls = new Map();
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_CALLS = 20;
+
+/** The key is paid for by the project: only this site's own pages may use it, and not without limit. */
+export function refuseCall({ origin, host, ip }, now = Date.now()) {
+  if (!origin || !URL.canParse(origin) || new URL(origin).host !== host) return { status: 403, json: { error: 'Forbidden' } };
+  // shortcut: counted in memory per server instance, use a shared store if the site gets real traffic
+  const recent = (calls.get(ip) ?? []).filter((time) => now - time < WINDOW_MS);
+  if (recent.length >= MAX_CALLS) return { status: 429, json: { error: 'Too many requests' } };
+  if (calls.size > 5000) calls.clear();
+  calls.set(ip, [...recent, now]);
+  return null;
 }
 
 export async function handleClaudeRequest(bodyObj) {
@@ -39,41 +53,32 @@ export async function handleClaudeRequest(bodyObj) {
     return { status: 503, json: { error: 'ANTHROPIC_API_KEY not configured', configured: false } };
   }
 
-  const { system, messages, maxTokens = 900, temperature = 0.2 } = bodyObj || {};
+  const { system, messages, maxTokens = 900 } = bodyObj || {};
   if (!Array.isArray(messages) || messages.length === 0) {
     return { status: 400, json: { error: 'messages array is required' } };
   }
 
   try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model,
-        max_tokens: Math.min(2000, Math.max(100, Number(maxTokens) || 900)),
-        temperature,
-        system: typeof system === 'string' ? system : undefined,
-        messages,
-      }),
+    const client = new Anthropic({ apiKey, timeout: 50_000, maxRetries: 1 });
+    const message = await client.beta.messages.create({
+      model,
+      // The model thinks before it answers and that counts too, so leave room beyond the answer itself.
+      max_tokens: Math.min(2000, Math.max(100, Number(maxTokens) || 900)) + 3000,
+      output_config: { effort: 'low' },
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      system: typeof system === 'string' ? system : undefined,
+      messages,
     });
-
-    const data = await resp.json();
-    if (!resp.ok) {
-      return { status: resp.status, json: { error: data?.error?.message || 'Anthropic API error', configured: true } };
+    if (message.stop_reason !== 'end_turn') {
+      return { status: 502, json: { error: `Incomplete answer (${message.stop_reason})`, configured: true } };
     }
-    const text = Array.isArray(data.content)
-      ? data.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n')
-      : '';
-    return { status: 200, json: { text, model: data.model || model, configured: true } };
+    const text = message.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
+    return { status: 200, json: { text, model: message.model, configured: true } };
   } catch (err) {
-    return {
-      status: 502,
-      json: { error: err instanceof Error ? err.message : 'Network error calling Claude API', configured: true },
-    };
+    console.error('Claude call failed:', err instanceof Error ? err.message : err);
+    const status = err instanceof Anthropic.APIError && err.status ? err.status : 502;
+    return { status, json: { error: 'Claude is unavailable', configured: true } };
   }
 }
 
@@ -87,6 +92,13 @@ export function createClaudeMiddleware() {
       return;
     }
     if (url.startsWith('/api/claude') && req.method === 'POST') {
+      const refused = refuseCall({ origin: req.headers.origin, host: req.headers.host, ip: req.socket.remoteAddress });
+      if (refused) {
+        res.statusCode = refused.status;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify(refused.json));
+        return;
+      }
       let raw = '';
       req.on('data', (chunk) => {
         raw += chunk;
@@ -109,29 +121,4 @@ export function createClaudeMiddleware() {
     }
     next();
   };
-}
-
-// Standalone mode: node server/claudeProxy.mjs
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const port = Number(process.env.PORT || 8787);
-  const mw = createClaudeMiddleware();
-  http
-    .createServer((req, res) => {
-      res.setHeader('Access-Control-Allow-Origin', process.env.ALLOWED_ORIGIN || 'http://127.0.0.1:5173');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      if (req.method === 'OPTIONS') {
-        res.statusCode = 204;
-        res.end();
-        return;
-      }
-      mw(req, res, () => {
-        res.statusCode = 404;
-        res.end('Not found');
-      });
-    })
-    .listen(port, '127.0.0.1', () => {
-      const cfg = getClaudeConfig();
-      console.log(`Qadirin Claude proxy listening on http://127.0.0.1:${port} (configured=${cfg.configured})`);
-    });
 }

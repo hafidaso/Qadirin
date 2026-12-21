@@ -5,7 +5,7 @@ import { AGE_RANGES, EDUCATION_LEVELS, FILLED_BY, LANGUAGES, WORK_MODES } from '
 import { regionalStats } from '../data/qadirinData';
 import { extractPassportFromText } from '../utils/claudeClient';
 import { profileOf } from '../utils/cv';
-import { t, type TrText } from '../i18n';
+import { UI, t, type TrText } from '../i18n';
 import type { CandidateProfile, Lang, SharedPassport, WorkExperience } from '../types';
 
 interface ProfileFormProps {
@@ -220,6 +220,7 @@ export default function ProfileForm({ lang, existing, inAccount, onSave }: Profi
                 {t(lang, { fr: 'Pour aller plus vite : racontez en 2 phrases ce que vous savez faire (facultatif)', ar: 'لتسريع الملء: احكِ في جملتين ما تتقنه (اختياري)', en: 'To go faster: describe in 2 sentences what you can do (optional)' })}
               </label>
               <textarea id="ai-story" className="input-text" rows={2} value={aiText} maxLength={600} onChange={(e) => setAiText(e.target.value)} />
+              <p className="rights-meta">{t(lang, UI.aiNotice)}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem' }}>
                 {SpeechRec && (
                   <button type="button" className="btn-secondary" onClick={dictate}>

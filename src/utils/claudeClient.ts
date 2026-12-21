@@ -48,7 +48,6 @@ async function callClaude(opts: RawCallOptions): Promise<{ ok: true; text: strin
       body: JSON.stringify({
         system: opts.system,
         maxTokens: opts.maxTokens ?? 900,
-        temperature: 0.2,
         messages: [{ role: 'user', content: opts.userContent }],
       }),
     });
@@ -138,6 +137,7 @@ export async function askClaudeRag(
   lang: Lang
 ): Promise<{ text: string; source: string; mode: 'claude' | 'local'; clipId?: string }> {
   const ctx = retrieveGroundContext(question);
+  const place = answerPlace(question, lang);
   const res = await callClaude({
     system: `You are Qadirin, an accessible civic-tech assistant for people with disabilities in Morocco.
 Answer strictly in ${langName(lang)}, concisely and warmly (never pitying).
@@ -146,14 +146,14 @@ CRITICAL RULES:
 - NEVER invent phone numbers, addresses, centers, or legal rights not present in the context.
 - If a fact is missing (e.g. Midelt has 0 COAPH), state it honestly and suggest the closest verified alternatives.
 - Never ask for or discuss medical diagnoses.
-Context JSON:\n${ctx}`,
+Context JSON:\n${ctx}
+Places found for this question:\n${place?.text ?? 'none'}`,
     userContent: question,
     maxTokens: 500,
   });
   if (res.ok) {
-    return { text: res.text, source: `Claude API (${res.model}) · RAG data.gov.ma`, mode: 'claude' };
+    return { text: res.text, source: 'Claude · data.gov.ma', mode: 'claude' };
   }
-  const place = answerPlace(question, lang);
   if (place) return { ...place, mode: 'local', clipId: 'place' };
   const hit = getAssistantAnswer(question);
   return {
@@ -297,6 +297,7 @@ For each access key answer "barrier" only if the ad states something that blocks
 Keys: mobility_ramp (stairs, upper floor), sanitary_pmr (adapted restroom), hearing_written (phone-only or oral work), visual_screen (paper or tools that need sight), flexible_remote (strictly on site), simple_onboarding (degree demanded).
 Allowed skills: ${JSON.stringify(ALL_SKILLS)}
 "level" is the lowest degree demanded: "none" (stated as not needed), "bac", "bac2", "bac3" (three years or more) or "" (not stated). "physical" is true if the ad states standing, heavy loads or driving.
+"title" is the job name in the language and script of the ad.
 Return STRICT JSON only: {"title": string, "skills": string[], "level": string, "physical": boolean, "access": {"mobility_ramp": string, "sanitary_pmr": string, "hearing_written": string, "visual_screen": string, "flexible_remote": string, "simple_onboarding": string}}.`,
     userContent: ad,
     maxTokens: 400,
