@@ -82,6 +82,40 @@ export async function handleClaudeRequest(bodyObj) {
   }
 }
 
+const clean = (value) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, 80) : '');
+
+/** Only the fictional candidate's applications, only to the address set on the server: visitors choose neither recipient nor text. */
+export function applicationEmail({ offerId, title, company, lang } = {}, origin) {
+  if (!/^off-\d+$/.test(offerId) || !clean(title) || !clean(company)) return null;
+  const link = `${origin}/#/employeur?candidature=${offerId}`;
+  const job = clean(title);
+  if (lang === 'ar') return { subject: `طلب عمل جديد (تجريبي): ${job}`, text: `تلقت ${clean(company)} طلب عمل من هبة لمنصب «${job}».\n\nلقراءة الملف والرد عليه:\n${link}\n\nهبة شخصية غير حقيقية. لا نذكر حاجيات المترشحين في البريد احترامًا لخصوصيتهم.` };
+  if (lang === 'en') return { subject: `New application (demo): ${job}`, text: `${clean(company)} received an application from Hiba for “${job}”.\n\nRead the profile and answer:\n${link}\n\nHiba is a fictional person. To respect privacy, candidates’ needs are never written in e-mails.` };
+  return { subject: `Nouvelle candidature (démo) : ${job}`, text: `${clean(company)} a reçu une candidature de Hiba pour le poste « ${job} ».\n\nLire le profil et répondre :\n${link}\n\nHiba est une personne fictive. Par respect de la vie privée, les besoins des candidats ne sont jamais écrits dans les e-mails.` };
+}
+
+export async function handleApplication(bodyObj, origin) {
+  loadLocalEnv();
+  const { RESEND_API_KEY: key, DEMO_COMPANY_EMAIL: to } = process.env;
+  if (!key || !to) return { status: 503, json: { error: 'E-mail not configured' } };
+  const email = applicationEmail(bodyObj ?? {}, origin);
+  if (!email) return { status: 400, json: { error: 'Invalid application' } };
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      // shortcut: this sender only writes to the Resend account's own address, use a verified domain for real companies
+      body: JSON.stringify({ from: 'Qadirin <onboarding@resend.dev>', to, ...email }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (res.ok) return { status: 200, json: { sent: true } };
+    console.error('E-mail refused:', res.status);
+  } catch (err) {
+    console.error('E-mail failed:', err instanceof Error ? err.message : err);
+  }
+  return { status: 502, json: { error: 'E-mail not sent' } };
+}
+
 export function createClaudeMiddleware() {
   return async (req, res, next) => {
     const url = req.url || '';
@@ -91,7 +125,8 @@ export function createClaudeMiddleware() {
       res.end(JSON.stringify({ configured: cfg.configured, model: cfg.model }));
       return;
     }
-    if (url.startsWith('/api/claude') && req.method === 'POST') {
+    const isApplication = url === '/api/application';
+    if ((isApplication || url.startsWith('/api/claude')) && req.method === 'POST') {
       const refused = refuseCall({ origin: req.headers.origin, host: req.headers.host, ip: req.socket.remoteAddress });
       if (refused) {
         res.statusCode = refused.status;
@@ -107,7 +142,7 @@ export function createClaudeMiddleware() {
       req.on('end', async () => {
         try {
           const parsed = raw ? JSON.parse(raw) : {};
-          const out = await handleClaudeRequest(parsed);
+          const out = isApplication ? await handleApplication(parsed, req.headers.origin) : await handleClaudeRequest(parsed);
           res.statusCode = out.status;
           res.setHeader('Content-Type', 'application/json');
           res.end(JSON.stringify(out.json));

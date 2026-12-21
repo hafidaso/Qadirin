@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CheckCircle2, Send, Volume2 } from 'lucide-react';
+import { Send, Undo2, Volume2 } from 'lucide-react';
 import { qadirinSummary } from '../data/qadirinData';
 import WorkplaceAccessibility from './WorkplaceAccessibility';
 import { matchesSearch, offerLabel, offerLocation, offerText } from '../utils/discovery';
@@ -18,7 +18,9 @@ interface OffersAndConcoursViewProps {
   concours: ConcoursData;
   myPassport?: SharedPassport;
   query?: string;
-  onApplyWithPassport?: (offer: PublishedOffer) => void;
+  onApplyWithPassport?: (offer: PublishedOffer) => void; // applies, or withdraws when already applied
+  isExample?: boolean; // Hiba's demo account
+  emailedOfferIds?: string[];
   onSpeak: (text: string) => void;
 }
 
@@ -30,6 +32,8 @@ export default function OffersAndConcoursView({
   myPassport,
   query,
   onApplyWithPassport,
+  isExample,
+  emailedOfferIds,
   onSpeak,
 }: OffersAndConcoursViewProps) {
   const params = new URLSearchParams(query);
@@ -203,13 +207,19 @@ export default function OffersAndConcoursView({
                   </details>
 
                   <div className="divider-top" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
-                    <span className="rights-meta">
+                    <span className="rights-meta" role="status">
                       {offer.online
                         ? t(lang, {
                             fr: 'Garder une offre ne prévient pas l’entreprise. Elle peut vous contacter si votre profil est visible par les entreprises.',
                             ar: 'حفظ العرض لا يُشعر الشركة. يمكنها التواصل معك إذا كان ملفك ظاهرًا للشركات.',
                             en: 'Saving a job does not notify the company. It can contact you if your profile is visible to companies.',
                           })
+                        : applied && isExample
+                        ? <>
+                            {t(lang, { fr: 'Candidature arrivée dans le compte entreprise de démonstration.', ar: 'وصل طلبك إلى حساب الشركة التجريبي.', en: 'Your application reached the demo company account.' })}
+                            {emailedOfferIds?.includes(offer.id) && ` ${t(lang, { fr: 'L’entreprise a aussi été prévenue par e-mail.', ar: 'وأُرسل أيضًا بريد إلكتروني إلى الشركة.', en: 'The company was also told by e-mail.' })}`}{' '}
+                            <a href="#/employeur">{t(lang, { fr: 'Voir ce que l’entreprise reçoit', ar: 'مشاهدة ما وصل إلى الشركة', en: 'See what the company receives' })}</a>
+                          </>
                         : applied
                         ? t(lang, {
                             fr: 'Candidature enregistrée (démonstration : aucune entreprise réelle n’est contactée).',
@@ -217,9 +227,9 @@ export default function OffersAndConcoursView({
                             en: 'Application saved (demo: no real company is contacted).',
                           })
                         : t(lang, {
-                            fr: 'Envoi sans diagnostic médical : seuls vos besoins pratiques sont transmis.',
-                            ar: 'يُرسل بدون تشخيص طبي: فقط التهيئات العملية.',
-                            en: 'Sent without medical diagnosis: only practical workplace needs are shared.',
+                            fr: 'L’entreprise verra vos compétences, votre expérience et vos besoins pratiques, jamais un diagnostic médical.',
+                            ar: 'سترى الشركة مهاراتك وتجربتك وحاجياتك العملية، ولن ترى أي تشخيص طبي.',
+                            en: 'The company will see your skills, experience and practical needs, never a medical diagnosis.',
                           })}
                     </span>
                     {(!onApplyWithPassport || (!applied && !myPassport?.shareEnabled)) ? (
@@ -230,14 +240,13 @@ export default function OffersAndConcoursView({
                       </a>
                     ) : <button
                       type="button"
-                      className="btn-primary"
-                      disabled={applied}
+                      className={applied ? 'btn-secondary' : 'btn-primary'}
                       onClick={() => onApplyWithPassport?.(offer)}
                     >
                       {applied ? (
                         <>
-                          <CheckCircle2 size={16} aria-hidden="true" />
-                          {offer.online ? t(lang, { fr: 'Offre gardée', ar: 'تم حفظ العرض', en: 'Job saved' }) : t(lang, { fr: 'Candidature enregistrée', ar: 'تم تسجيل الترشيح', en: 'Application saved' })}
+                          <Undo2 size={16} className="flip-rtl" aria-hidden="true" />
+                          {offer.online ? t(lang, { fr: 'Ne plus garder cette offre', ar: 'إزالة العرض من المحفوظات', en: 'Remove from saved jobs' }) : t(lang, { fr: 'Retirer ma candidature', ar: 'سحب طلبي', en: 'Withdraw my application' })}
                         </>
                       ) : (
                         <>

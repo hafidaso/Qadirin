@@ -137,8 +137,10 @@ export async function askClaudeRag(
   question: string,
   lang: Lang
 ): Promise<{ text: string; source: string; mode: 'claude' | 'local'; clipId?: string }> {
-  const ctx = retrieveGroundContext(question);
+  // The open data answers "where is…" exactly: no AI call, so less energy and no risk of an invented address.
   const place = answerPlace(question, lang);
+  if (place) return { ...place, mode: 'local', clipId: 'place' };
+  const ctx = retrieveGroundContext(question);
   const res = await callClaude({
     system: `You are Qadirin, an accessible civic-tech assistant for people with disabilities in Morocco.
 Answer strictly in ${langName(lang)}, concisely and warmly (never pitying).
@@ -148,15 +150,13 @@ CRITICAL RULES:
 - If a fact is missing (e.g. Midelt has 0 COAPH), state it honestly and suggest the closest verified alternatives.
 - Never ask for or discuss medical diagnoses.
 - Write plain text: no Markdown, no asterisks, no emoji. At most 6 short lines, simple words.
-Context JSON:\n${ctx}
-Places found for this question:\n${place?.text ?? 'none'}`,
+Context JSON:\n${ctx}`,
     userContent: question,
     maxTokens: 500,
   });
   if (res.ok) {
     return { text: res.text, source: 'Claude · data.gov.ma', mode: 'claude' };
   }
-  if (place) return { ...place, mode: 'local', clipId: 'place' };
   const hit = getAssistantAnswer(question);
   return {
     text: lang === 'fr' ? hit.answerFr : lang === 'ar' ? hit.answerAr : hit.answerEn,

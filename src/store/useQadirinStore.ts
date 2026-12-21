@@ -19,30 +19,32 @@ export interface QadirinLiveState {
 
 export const DEMO_PASSPORT: SharedPassport = {
   id: 'qdr-hiba-01',
-  createdAt: '2026-12-21T09:15:00Z',
+  createdAt: '2026-12-21T23:00:00Z',
   candidateDisplayName: 'Hiba',
   city: 'Ouarzazate',
-  diplomaLabel: 'Bac+1 · Faculté Polydisciplinaire de Ouarzazate',
-  skills: ['Excel', 'Gestion administrative', 'Communication écrite'],
+  diplomaLabel: 'BTS Gestion administrative (exemple)',
+  skills: ['Excel', 'Gestion administrative', 'Communication écrite', 'Organisation', 'Base numérique'],
   needs: ['mobility_ramp', 'sanitary_pmr', 'flexible_remote'],
-  note: 'Souhaite un stage ou premier emploi accessible au rez-de-chaussée ou avec ascenseur.',
+  note: 'Disponible tout de suite, sur place ou en hybride. Je préfère les échanges par e-mail.',
   targetEmployerId: 'emp-draa-tech',
   shareEnabled: true,
-  employerStatus: 'reviewing',
+  employerStatus: 'new',
   employerReply: '',
-  needResponses: {
-    mobility_ramp: 'pending',
-    sanitary_pmr: 'pending',
-    flexible_remote: 'pending',
-  },
+  needResponses: {},
   profile: {
     filledBy: 'self',
     ageRange: '18-24',
-    phone: '',
+    phone: '06 00 00 00 00',
     regionCode: 'DRT',
-    educationLevel: 'bac',
-    languages: ['ar', 'fr'],
+    educationLevel: 'bac2',
+    languages: ['ar', 'zgh', 'fr', 'en'],
     experiences: [
+      {
+        role: 'Stagiaire assistante administrative (exemple)',
+        place: 'Coopérative artisanale, Ouarzazate',
+        period: '2026 · 3 mois',
+        description: 'Suivi des commandes sur Excel, classement des factures et réponses aux clients par e-mail.',
+      },
       {
         role: 'Bénévole administrative (exemple)',
         place: 'Association locale, Ouarzazate',
@@ -50,7 +52,7 @@ export const DEMO_PASSPORT: SharedPassport = {
         description: 'Saisie des inscriptions sur Excel et réponses aux e-mails.',
       },
     ],
-    summary: 'Organisée et à l’aise à l’écrit, je cherche un premier emploi administratif.',
+    summary: 'Organisée et à l’aise à l’écrit, je cherche un premier emploi administratif où je peux gérer des dossiers et progresser.',
     targetJob: 'Assistante administrative',
     targetCity: 'Ouarzazate',
     workMode: 'hybrid',
@@ -135,13 +137,18 @@ export const DEMO_USERS: Record<AccountRole, CurrentUser> = {
 };
 
 // Earlier versions saved the visitor's own passport over the demo one: give it back its own identity.
+const FIRST_HIBA = JSON.stringify(['Hiba', 'Ouarzazate', 'Bac+1 · Faculté Polydisciplinaire de Ouarzazate',
+  ['Excel', 'Gestion administrative', 'Communication écrite'], ['mobility_ramp', 'sanitary_pmr', 'flexible_remote']]);
+
 function splitFromDemo(passports: SharedPassport[]): SharedPassport[] {
   const identity = (p: SharedPassport) =>
     JSON.stringify([p.candidateDisplayName.replace(' (Ouarzazate)', ''), p.city, p.diplomaLabel, p.skills, p.needs]);
   return passports.flatMap((p) => {
     // A demo passport with a profile was saved by this version: edits made in Hiba's demo account stay there.
-    if (p.id !== DEMO_PASSPORT.id || p.origin || p.profile) return [p];
-    if (identity(p) === identity(DEMO_PASSPORT)) return [{ ...p, candidateDisplayName: DEMO_PASSPORT.candidateDisplayName, profile: DEMO_PASSPORT.profile }];
+    if (p.id !== DEMO_PASSPORT.id || p.origin) return [p];
+    // The example itself changed: visitors who saved an older Hiba get the new one.
+    if (p.profile) return [p.createdAt === DEMO_PASSPORT.createdAt ? p : DEMO_PASSPORT];
+    if (identity(p) === FIRST_HIBA) return [DEMO_PASSPORT];
     return [{ ...p, id: `qdr-${Date.now().toString(36)}`, origin: 'mine' as const }, DEMO_PASSPORT];
   });
 }

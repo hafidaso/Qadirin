@@ -235,7 +235,7 @@ export interface SharedPassport {
   note: string;
   targetEmployerId: string;
   shareEnabled: boolean;
-  employerStatus: 'new' | 'reviewing' | 'ready_interview' | 'adapting';
+  employerStatus: 'new' | 'reviewing' | 'ready_interview' | 'adapting' | 'not_selected';
   employerReply: string;
   needResponses: Record<string, AccommodationStatus>;
   origin?: 'mine' | 'link'; // created here, received by link; absent = demo example

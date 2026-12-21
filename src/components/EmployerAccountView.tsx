@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { CheckCircle2, Volume2 } from 'lucide-react';
-import { NEED_OPTIONS } from '../data/adaptationCatalog';
+import { NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 import { DISABILITIES } from '../data/offerSheet';
 import { offerLabel, offerTerms } from '../utils/discovery';
+import { EDUCATION_LEVELS, WORK_MODES } from '../data/profileOptions';
+import { cvLanguages, profileOf } from '../utils/cv';
 import JobAdapterView from './JobAdapterView';
 import OfferForm from './OfferForm';
 import EmployerAiRewriter from './EmployerAiRewriter';
 import type { AccommodationStatus, Lang, PublishedOffer, SharedPassport } from '../types';
-import { UI, t } from '../i18n';
+import { UI, t, type TrText } from '../i18n';
 
 interface EmployerAccountViewProps {
   lang: Lang;
@@ -38,8 +40,11 @@ export default function EmployerAccountView({
   // An unreadable or withdrawn link must never fall back to someone else's passport.
   const active = passports.find((p) => p.id === selectedId) ?? (highlightPassportId ? undefined : passports[0]);
 
+  const profile = profileOf(active);
+  const jobsOf = (p: SharedPassport) => offers.filter((o) => p.appliedOfferIds?.includes(o.id)).map((o) => `${offerLabel(o, lang).title} · ${o.company}`).join(' / ');
+
   const [replyText, setReplyText] = useState(active?.employerReply ?? '');
-  const [empStatus, setEmpStatus] = useState<SharedPassport['employerStatus']>(active?.employerStatus || 'reviewing');
+  const [empStatus, setEmpStatus] = useState<SharedPassport['employerStatus']>(active?.employerStatus || 'new');
   const [needMap, setNeedMap] = useState<Record<string, AccommodationStatus>>(active?.needResponses || {});
   const [savedReply, setSavedReply] = useState(false);
 
@@ -107,8 +112,10 @@ export default function EmployerAccountView({
                     {p.candidateDisplayName}
                     {!p.origin && ` · ${t(lang, { fr: 'exemple', ar: 'مثال', en: 'example' })}`}
                   </strong>
-                  <span>{p.city} · {p.id}</span>
-                  <span>{p.skills.join(', ')}</span>
+                  <span>{p.city}</span>
+                  {jobsOf(p)
+                    ? <span className="status-cell status-ok">{t(lang, { fr: 'Candidature :', ar: 'طلب عمل:', en: 'Application:' })} <bdi>{jobsOf(p)}</bdi></span>
+                    : <span>{t(lang, { fr: 'Profil partagé, pas encore de candidature', ar: 'ملف مشارَك، دون طلب عمل حتى الآن', en: 'Shared profile, no application yet' })}</span>}
                 </div>
               </button>
             ))}
@@ -154,14 +161,26 @@ export default function EmployerAccountView({
                 })}
               </div>
 
-              <p><strong>{t(lang, { fr: 'Compétences :', ar: 'الكفاءات:', en: 'Skills:' })}</strong> {active.skills.join(' · ')}</p>
-              {Boolean(active.appliedOfferIds?.length) && (
+              {jobsOf(active) && (
                 <p>
                   <strong>{t(lang, { fr: 'Candidature pour :', ar: 'مترشح(ة) لـ:', en: 'Applied for:' })}</strong>{' '}
-                  {offers.filter((o) => active.appliedOfferIds?.includes(o.id)).map((o) => `${offerLabel(o, lang).title} (${o.company})`).join(' · ')}
+                  <bdi>{jobsOf(active)}</bdi>
                 </p>
               )}
-              {active.note && <p className="rights-meta">« {active.note} »</p>}
+              {profile.summary && <p dir="auto">{profile.summary}</p>}
+              <p><strong>{t(lang, { fr: 'Compétences :', ar: 'الكفاءات:', en: 'Skills:' })}</strong> {active.skills.map((s) => skillLabel(lang, s)).join(' · ')}</p>
+              {profile.experiences.length > 0 && (
+                <>
+                  <h3 className="field-label">{t(lang, { fr: 'Expérience', ar: 'التجربة', en: 'Experience' })}</h3>
+                  <ul>{profile.experiences.map((e, i) => <li key={i} dir="auto"><strong>{e.role}</strong> · {[e.place, e.period].filter(Boolean).join(' · ')}{e.description && <><br />{e.description}</>}</li>)}</ul>
+                </>
+              )}
+              {[
+                [{ fr: 'Études :', ar: 'المستوى الدراسي:', en: 'Education:' }, EDUCATION_LEVELS[profile.educationLevel] && t(lang, EDUCATION_LEVELS[profile.educationLevel])],
+                [{ fr: 'Langues :', ar: 'اللغات:', en: 'Languages:' }, cvLanguages(active, lang).join(' · ')],
+                [{ fr: 'Façon de travailler :', ar: 'طريقة العمل:', en: 'Way of working:' }, WORK_MODES[profile.workMode] && t(lang, WORK_MODES[profile.workMode])],
+              ].map(([label, value]) => value && <p key={(label as TrText).fr}><strong>{t(lang, label as TrText)}</strong> {value as string}</p>)}
+              {active.note && <p className="rights-meta" dir="auto">« {active.note} »</p>}
 
               <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })} style={{ margin: '1rem 0' }}>
                 <table className="data-table">
@@ -203,14 +222,17 @@ export default function EmployerAccountView({
                 <div>
                   <label className="field-label" htmlFor="emp-st">{t(lang, { fr: 'Décision globale', ar: 'الحالة العامة للطلب', en: 'Overall decision' })}</label>
                   <select id="emp-st" className="input-select" value={empStatus} onChange={(e) => setEmpStatus(e.target.value as SharedPassport['employerStatus'])}>
+                    <option value="new" disabled>{t(lang, { fr: 'Pas encore de réponse', ar: 'لا يوجد رد بعد', en: 'No answer yet' })}</option>
                     <option value="reviewing">{t(lang, { fr: 'En cours d’examen', ar: 'قيد المراجعة', en: 'Under review' })}</option>
                     <option value="adapting">{t(lang, { fr: 'Aménagement en cours', ar: 'جاري تكييف المنصب', en: 'Adapting workspace' })}</option>
                     <option value="ready_interview">{t(lang, { fr: 'Prêt pour entretien adapté', ar: 'جاهز لمقابلة مهيأة', en: 'Ready for adapted interview' })}</option>
+                    <option value="not_selected">{t(lang, { fr: 'Non retenu pour ce poste', ar: 'لم يتم اختياره لهذا المنصب', en: 'Not selected for this job' })}</option>
                   </select>
                 </div>
                 <div>
                   <label className="field-label" htmlFor="emp-reply">{t(lang, { fr: 'Message pour le candidat', ar: 'رسالة للمترشح(ة)', en: 'Message to candidate' })}</label>
-                  <textarea id="emp-reply" className="input-text" rows={2} value={replyText} placeholder={t(lang, { fr: 'Ex. Entretien possible au rez-de-chaussée ou en visio avec sous-titrage.', ar: 'مثال: المقابلة ممكنة في الطابق الأرضي أو عن بُعد مع ترجمة نصية.', en: 'e.g. Interview possible on the ground floor or by captioned video call.' })} onChange={(e) => setReplyText(e.target.value)} />
+                  {empStatus === 'not_selected' && <p id="emp-why" className="rights-meta">{t(lang, { fr: 'Expliquez votre choix avec respect : un motif lié au poste, jamais au handicap.', ar: 'اشرح قرارك باحترام: سبب يتعلق بالمنصب، وليس بالإعاقة أبدًا.', en: 'Explain your choice with respect: a reason about the job, never about disability.' })}</p>}
+                  <textarea id="emp-reply" className="input-text" rows={2} required={empStatus === 'not_selected'} aria-describedby={empStatus === 'not_selected' ? 'emp-why' : undefined} value={replyText} placeholder={t(lang, { fr: 'Ex. Entretien possible au rez-de-chaussée ou en visio avec sous-titrage.', ar: 'مثال: المقابلة ممكنة في الطابق الأرضي أو عن بُعد مع ترجمة نصية.', en: 'e.g. Interview possible on the ground floor or by captioned video call.' })} onChange={(e) => setReplyText(e.target.value)} />
                 </div>
                 <button type="submit" className="btn-primary">
                   <CheckCircle2 size={16} aria-hidden="true" />

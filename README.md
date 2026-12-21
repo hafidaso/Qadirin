@@ -4,7 +4,7 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
 
 ## Site public et espaces
 
-- **`#/`** : Présentation du projet (`#/projet`, `#/comptes`, `#/sources`, `#/a-propos`)
+- **`#/`** : Présentation du projet (`#/projet`, `#/engagements` : IA prosociale, `#/comptes`, `#/sources`, `#/a-propos`)
 - **`#/sources`** : Page publique des 10 jeux `data.gov.ma` : producteur, date, usage et limites
 - **`#/connexion`** : Connexion directe (e-mail et mot de passe), le type de compte n’est demandé qu’à l’inscription ; dessous, profil sans compte (sur l'appareil) ou compte de démonstration.
 - **`#/jeune`** : **Espace personnel** (son propre profil, ou la démo de Hiba)
@@ -43,6 +43,10 @@ CLAUDE_MODEL=claude-opus-5-5
 ```
 
 Sans clé, toutes les fonctions IA basculent proprement vers le mode local hors ligne. Pour le site en ligne (Vercel) : ajouter `ANTHROPIC_API_KEY` dans les variables d’environnement ; les fonctions de `api/claude/` l’utilisent côté serveur.
+
+### Prévenir l'entreprise de démonstration par e-mail (optionnel)
+
+Quand Hiba postule, sa candidature apparaît dans `#/employeur`. Pour envoyer aussi un e-mail : créer un compte Resend **avec l'adresse qui doit recevoir les messages**, puis ajouter `RESEND_API_KEY` et `DEMO_COMPANY_EMAIL` dans Vercel (ou `.env.local`). Écrire à d'autres adresses demande un domaine vérifié.
 
 ### Activer les comptes réels (Supabase)
 

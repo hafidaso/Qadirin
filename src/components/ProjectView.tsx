@@ -1,16 +1,53 @@
 import { Building2, HeartHandshake, Landmark, UserRound } from 'lucide-react';
 import { qadirinSummary } from '../data/qadirinData';
-import { t } from '../i18n';
+import { t, type TrText } from '../i18n';
 import type { Lang } from '../types';
 import SourcesView from './SourcesView';
 
-export type LandingSection = 'projet' | 'comptes' | 'sources' | 'a-propos';
+export type LandingSection = 'projet' | 'engagements' | 'comptes' | 'sources' | 'a-propos';
 
 export const LANDING_LINKS: { id: LandingSection; label: { fr: string; ar: string; en: string } }[] = [
   { id: 'projet', label: { fr: 'Le projet', ar: 'المشروع', en: 'The project' } },
+  { id: 'engagements', label: { fr: 'IA prosociale', ar: 'ذكاء اصطناعي لصالح الإنسان', en: 'Prosocial AI' } },
   { id: 'comptes', label: { fr: 'Pour qui ?', ar: 'لمن؟', en: 'Who is it for?' } },
   { id: 'sources', label: { fr: 'Nos sources', ar: 'مصادرنا', en: 'Our sources' } },
   { id: 'a-propos', label: { fr: 'Qui sommes-nous ?', ar: 'من نحن؟', en: 'About us' } },
+];
+
+// Every line describes something the site does today: check it here when a feature changes.
+const COMMITMENTS: { title: TrText; items: TrText[] }[] = [
+  {
+    title: { fr: 'La dignité des personnes', ar: 'كرامة الإنسان', en: 'People’s dignity' },
+    items: [
+      { fr: 'Aucun diagnostic médical n’est demandé, seulement les besoins pratiques.', ar: 'لا نطلب أي تشخيص طبي، بل الحاجيات العملية فقط.', en: 'No medical diagnosis is asked for, only practical needs.' },
+      { fr: 'L’IA ne note, ne classe et ne refuse aucun candidat. La décision reste humaine.', ar: 'لا يقيّم الذكاء الاصطناعي أي مترشح ولا يرتبه ولا يرفضه. القرار يبقى للإنسان.', en: 'AI never scores, ranks or rejects a candidate. People decide.' },
+      { fr: 'Vous choisissez ce que vous partagez, et vous pouvez retirer une candidature.', ar: 'أنت تختار ما تشاركه، ويمكنك سحب طلبك.', en: 'You choose what you share, and you can withdraw an application.' },
+      { fr: 'Dans le compte entreprise de démonstration, un refus doit être expliqué par écrit.', ar: 'في حساب الشركة التجريبي، يجب شرح سبب الرفض كتابةً.', en: 'In the demo company account, a refusal must be explained in writing.' },
+    ],
+  },
+  {
+    title: { fr: 'La planète', ar: 'البيئة', en: 'The planet' },
+    items: [
+      { fr: 'Une page d’accueil légère, environ 0,5 Mo, sans vidéo.', ar: 'صفحة رئيسية خفيفة، حوالي 0.5 ميغابايت، دون فيديو.', en: 'A light home page, about 0.5 MB, with no video.' },
+      { fr: 'L’IA travaille seulement quand vous la demandez. Les adresses viennent directement des données publiques, sans IA.', ar: 'لا يعمل الذكاء الاصطناعي إلا عندما تطلبه. أما العناوين فتأتي مباشرة من البيانات العمومية دونه.', en: 'AI runs only when you ask for it. Addresses come straight from public data, without AI.' },
+      { fr: 'Le travail à distance et les lieux proches évitent des trajets.', ar: 'العمل عن بُعد والأماكن القريبة يقللان التنقل.', en: 'Remote work and nearby places avoid some travel.' },
+    ],
+  },
+  {
+    title: { fr: 'Le potentiel humain', ar: 'الطاقات البشرية', en: 'Human potential' },
+    items: [
+      { fr: 'L’entreprise lit d’abord les compétences et l’expérience, ensuite les aménagements.', ar: 'تقرأ الشركة المهارات والتجربة أولًا، ثم التهيئات.', en: 'Companies read skills and experience first, then adjustments.' },
+      { fr: 'On adapte le poste à la personne, et non l’inverse.', ar: 'نكيّف المنصب مع الشخص، وليس العكس.', en: 'The job is adapted to the person, not the reverse.' },
+      { fr: 'Pour chaque offre, vous voyez ce que vous savez faire, ce que vous pouvez apprendre et qui peut vous aider.', ar: 'في كل عرض ترى ما تتقنه، وما يمكنك تعلمه، ومن يمكنه مساعدتك.', en: 'For each job, you see what you can do, what you can learn and who can help.' },
+    ],
+  },
+  {
+    title: { fr: 'Ce qui manque encore', ar: 'ما ينقصنا بعد', en: 'What is still missing' },
+    items: [
+      { fr: 'Faire tester le site par des personnes en situation de handicap.', ar: 'أن يجرّب الموقعَ أشخاصٌ في وضعية إعاقة.', en: 'Having people with disabilities test the site.' },
+      { fr: 'Mesurer l’énergie utilisée par le site et par l’IA.', ar: 'قياس الطاقة التي يستهلكها الموقع والذكاء الاصطناعي.', en: 'Measuring the energy used by the site and the AI.' },
+    ],
+  },
 ];
 
 export function ProjectView({ lang, section }: { lang: Lang; section: LandingSection }) {
@@ -61,6 +98,26 @@ export function ProjectView({ lang, section }: { lang: Lang; section: LandingSec
             </li>
           ))}
         </ol>
+      </section>
+      )}
+
+      {section === 'engagements' && (
+      <section id="engagements" className="landing-section">
+        <p className="landing-lead">
+          {t(lang, {
+            fr: 'Une IA prosociale sert les personnes, la planète et le potentiel humain. Voici ce que Qadirin fait vraiment, et ce qui manque encore.',
+            ar: 'الذكاء الاصطناعي لصالح الإنسان يخدم الناس والبيئة والطاقات البشرية. هذا ما تقوم به قادرين فعلًا، وما ينقصها بعد.',
+            en: 'Prosocial AI serves people, the planet and human potential. Here is what Qadirin really does, and what is still missing.',
+          })}
+        </p>
+        <dl className="landing-facts">
+          {COMMITMENTS.map(({ title, items }) => (
+            <div key={title.fr}>
+              <dt>{t(lang, title)}</dt>
+              <dd><ul>{items.map((item) => <li key={item.fr}>{t(lang, item)}</li>)}</ul></dd>
+            </div>
+          ))}
+        </dl>
       </section>
       )}
 

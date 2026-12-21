@@ -187,11 +187,16 @@ export default function QrPassportView({
                   ? t(lang, { fr: 'Prêt pour entretien adapté', ar: 'جاهز لمقابلة مهيأة', en: 'Ready for adapted interview' })
                   : existing.employerStatus === 'adapting'
                   ? t(lang, { fr: 'Aménagement en cours', ar: 'جاري تكييف المنصب', en: 'Adapting workspace' })
+                  : existing.employerStatus === 'not_selected'
+                  ? t(lang, { fr: 'Non retenu pour ce poste', ar: 'لم يتم اختيارك لهذا المنصب', en: 'Not selected for this job' })
+                  : existing.employerStatus === 'new'
+                  ? t(lang, { fr: 'Candidature envoyée, pas encore de réponse', ar: 'أُرسل الطلب، لا يوجد رد بعد', en: 'Application sent, no answer yet' })
                   : t(lang, { fr: 'En cours d’examen', ar: 'قيد المراجعة', en: 'Under review' })}
               </span>
               {existing.employerReply && (
                 <p className="caveat-note" style={{ marginTop: '0.75rem' }}>{existing.employerReply}</p>
               )}
+              {existing.employerStatus === 'not_selected' && <p>{t(lang, { fr: 'Ce refus concerne un poste, pas votre valeur. Une autre offre ou une formation peut mieux vous convenir.', ar: 'هذا الرد يخص منصبًا واحدًا، ولا يقلل من قيمتك. قد يناسبك عرض آخر أو تكوين.', en: 'This answer is about one job, not your worth. Another job or some training may suit you better.' })}</p>}
               <div className="divider-top" style={{ marginTop: '0.85rem' }}>
                 <a href="#/jeune/offres" className="btn-secondary" style={{ textDecoration: 'none' }}>
                   {t(lang, { fr: 'Voir les offres →', ar: 'تصفح فرص الشغل ←', en: 'Browse jobs →' })}

@@ -29,6 +29,7 @@ import type { AccessibilityReport, AccountRole, CurrentUser, FontScale, Lang, Pu
 import { UI, t } from './i18n';
 import { playNaturalTts, stopAllSpeech, type TtsEngineStatus } from './utils/ttsPlayer';
 import { decodePassport } from './utils/passportLink';
+import { notifyDemoCompany, toggleApplication } from './utils/application';
 import LandingView, { SERVICE_LINKS } from './components/LandingView';
 import { LANDING_LINKS, ProjectView, type LandingSection } from './components/ProjectView';
 import LoginView from './components/LoginView';
@@ -129,6 +130,7 @@ function parseHash(hash: string): ParsedRoute {
       role: 'employer',
       jeuneTab: 'home',
       passportId: parts[1] === 'passport' ? parts[2] : undefined,
+      query,
     };
   }
   if (head === 'association' || head === 'coaph') {
@@ -344,13 +346,28 @@ export default function App() {
       ? [linkedPassport, ...sharedPassports]
       : sharedPassports;
 
+  const [emailedOfferIds, setEmailedOfferIds] = useState<string[]>([]);
   const applyWithPassport = (offer: PublishedOffer) => {
-    if (!myPassport?.shareEnabled) return;
-    void saveMyPassport({
-      ...myPassport,
-      appliedOfferIds: [...(myPassport.appliedOfferIds ?? []), offer.id],
-    }).then((ok) => setSaveFailed(!ok));
+    if (!myPassport) return;
+    const applied = myPassport.appliedOfferIds ?? [];
+    const withdraw = applied.includes(offer.id);
+    if (!withdraw && !myPassport.shareEnabled) return;
+    void saveMyPassport({ ...myPassport, ...toggleApplication(myPassport, offer.id) }).then((ok) => setSaveFailed(!ok));
+    setEmailedOfferIds((ids) => ids.filter((id) => id !== offer.id));
+    // Only the fictional candidate triggers an e-mail: a real person's application never leaves this way.
+    if (!withdraw && isYouthDemo && offer.isDemo) {
+      void notifyDemoCompany(offer, lang).then((sent) => sent && setEmailedOfferIds((ids) => [...ids, offer.id]));
+    }
   };
+
+  // The link in the company's e-mail also works on another device: Hiba is an example, so her application can be shown there.
+  const mailedOfferId = user?.role === 'employer' ? routeQuery.get('candidature') : null;
+  useEffect(() => {
+    const hiba = state.passports.find((p) => p.id === DEMO_PASSPORT.id);
+    if (!hiba || !mailedOfferId || hiba.appliedOfferIds?.includes(mailedOfferId) || !state.offers.some((o) => o.id === mailedOfferId)) return;
+    addOrUpdatePassport({ ...hiba, ...toggleApplication(hiba, mailedOfferId) });
+    // Once is enough: the application may be withdrawn later on this device.
+  }, [mailedOfferId]);
 
   const isDemo = !inOrganisation && (user?.role !== 'jeune' || isYouthDemo);
   const accountName = inOrganisation
@@ -578,6 +595,8 @@ export default function App() {
                 query={publicRoute.query}
                 key={publicRoute.query}
                 onApplyWithPassport={applyWithPassport}
+                isExample={isYouthDemo}
+                emailedOfferIds={emailedOfferIds}
                 onSpeak={(txt) => speakClip('offers_intro', txt)}
               />
             )}
