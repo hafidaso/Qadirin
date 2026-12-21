@@ -17,3 +17,9 @@ test('every official document has French and English wording, except bare form n
   const missing = Object.values(details.items).flatMap((i) => i.docs).filter((d) => docs[d]?.length !== 2 && !/^استمارة رقم ?[A-Z]/.test(d));
   expect(missing).toEqual([]);
 });
+
+test('every video has its file, cover and captions', async () => {
+  for (const { video } of Object.values(RIGHTS_GUIDES)) {
+    if (video) for (const end of ['mp4', 'jpg', 'ar.vtt']) expect([video, end, await Bun.file(`public/media/droits/${video}.${end}`).exists()]).toEqual([video, end, true]);
+  }
+});

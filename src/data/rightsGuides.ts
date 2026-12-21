@@ -17,7 +17,7 @@ export interface RightsGuide {
   /** Documents, when idarati.ma has no page for this procedure. */
   docs?: Text[];
   sources?: { label: Text; url: string }[];
-  /** File in /public/media/droits, with captions of the same name in .ar.vtt */
+  /** Name of the .mp4 in /public/media/droits; the cover (.jpg) and captions (.ar.vtt) share it. */
   video?: string;
 }
 
@@ -29,6 +29,7 @@ const CARD_DECREE = 'https://social.gov.ma/wp-content/uploads/2025/02/' + encode
 export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
   certificat: {
     ids: ['idarati-2033'],
+    video: 'certificat',
     gives: {
       fr: 'Un document médical qui prouve votre situation de handicap. Il sert de base à d’autres demandes.',
       ar: 'وثيقة طبية تثبت وضعية الإعاقة، وتحتاجها في طلبات أخرى.',
@@ -82,6 +83,7 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
   },
   aides: {
     ids: ['sp-625'],
+    video: 'aides',
     free: true,
     deposit: { fr: 'Coordination régionale ou délégation provinciale de l’Entraide nationale', ar: 'المنسقية الجهوية أو المندوبية الإقليمية للتعاون الوطني', en: 'Regional or provincial office of Entraide Nationale' },
     gives: {
@@ -138,6 +140,7 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
   },
   accompagnant: {
     ids: ['idarati-353', 'idarati-405', 'idarati-469', 'idarati-526', 'idarati-583', 'idarati-628', 'idarati-736', 'idarati-772', 'idarati-2387'],
+    video: 'accompagnant',
     gives: { fr: 'L’autorisation de venir avec une personne qui vous aide, par exemple pour écrire pendant les examens.', ar: 'ترخيص باصطحاب شخص يساعدك، مثلًا في الكتابة أثناء الامتحانات.', en: 'Permission to bring someone who helps you, for example with writing during exams.' },
     who: { fr: 'Les étudiants en situation de handicap de cette université.', ar: 'الطلبة في وضعية إعاقة بهذه الجامعة.', en: 'Students with disabilities at this university.' },
     steps: [

@@ -53,8 +53,9 @@ function RightDetails({ item, lang }: { item: Demarche; lang: Lang }) {
       {guide.notice && <p className="rights-notice"><strong>{t(lang, { fr: 'À savoir :', ar: 'انتبه:', en: 'Please note:' })}</strong> {t(lang, guide.notice)}</p>}
       {guide.video && (
         <figure>
-          <video controls preload="none" src={`/media/droits/${guide.video}.mp4`}>
-            <track kind="captions" srcLang="ar" label="العربية" src={`/media/droits/${guide.video}.ar.vtt`} default />
+          <video controls playsInline preload="none" poster={`/media/droits/${guide.video}.jpg`} src={`/media/droits/${guide.video}.mp4`} aria-label={t(lang, { fr: 'Vidéo explicative en arabe, sous-titrée', ar: 'فيديو يشرح هذا الحق، مع ترجمة مكتوبة', en: 'Explainer video in Arabic, with captions' })}>
+            {/* Not on by default: the captions are already drawn in the picture. */}
+            <track kind="captions" srcLang="ar" label="العربية" src={`/media/droits/${guide.video}.ar.vtt`} />
           </video>
           <figcaption className="rights-meta">
             {t(lang, { fr: 'Les deux présentateurs sont des personnages créés par IA, pas de vrais juristes.', ar: 'المقدّمان شخصيتان من إنشاء الذكاء الاصطناعي، وليسا محاميين حقيقيين.', en: 'The two presenters are AI-made characters, not real lawyers.' })}

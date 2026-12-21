@@ -22,6 +22,9 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
 
+  // Videos are read in parts, which the cache cannot store: the browser loads them itself.
+  if (request.headers.has('range')) return;
+
   const url = new URL(request.url);
   // Let external map tiles fail fast gracefully when offline (don't bloat cache)
   if (url.origin !== self.location.origin) {
