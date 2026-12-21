@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Search, Volume2, Wrench } from 'lucide-react';
 import { allStructures, metadata } from '../data/qadirinData';
 import { DEMO_PASSPORT } from '../store/useQadirinStore';
+import { DISABILITIES } from '../data/offerSheet';
 import { skillLabel } from '../data/adaptationCatalog';
 import { t } from '../i18n';
 import type { Lang, PublishedOffer } from '../types';
 import WorkplaceAccessibility from './WorkplaceAccessibility';
-import { offerLabel, offersLink } from '../utils/discovery';
+import { offerLabel, offersLink, offerTerms } from '../utils/discovery';
 import { searchPlaces } from '../utils/placeSearch';
 
 export const SERVICE_LINKS = [
@@ -114,8 +115,9 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
           <article key={offer.id}>
             <small className="job-source">{demoLabel}</small>
             <h3 dir="auto">{offerLabel(offer, lang).title}</h3>
-            <p dir="auto">{offer.company} · {offerLabel(offer, lang).city}</p>
-            <p dir="auto">{offer.contract}{offer.salary && !offer.contract.includes(offer.salary) ? ` · ${offer.salary}` : ''}</p>
+            <p><bdi>{offer.company}</bdi> · {offerLabel(offer, lang).city}</p>
+            <p>{offerTerms(offer, lang)}</p>
+            <p><strong>{t(lang, { fr: 'Préparé pour :', ar: 'مهيأ لـ:', en: 'Prepared for:' })}</strong> {offer.disabilities.map((key) => t(lang, DISABILITIES[key])).join(' · ')}</p>
             <p className="job-skills">{offer.skills.map((skill) => skillLabel(lang, skill)).join(' · ')}</p>
             <WorkplaceAccessibility lang={lang} offer={offer} />
             <a className="talent-detail" href={offersLink({ offer: offer.id })}>{t(lang, { fr: 'Voir l’offre', ar: 'عرض التفاصيل', en: 'View job' })}<ArrowRight className="flip-rtl" size={18} aria-hidden="true" /></a>

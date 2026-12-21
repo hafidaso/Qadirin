@@ -263,20 +263,29 @@ export interface AccessibilityReport {
   validatedAt?: string;
 }
 
+type OfferAccess = 'confirmed' | 'to_verify' | 'unavailable';
+
+// The unified job sheet: labels of the coded answers are in data/offerSheet.ts.
 export interface PublishedOffer {
   id: string;
   title: string;
   company: string;
-  city: string;
+  city: string; // nameFr of PROVINCES
   regionCode: string;
-  contract: string;
-  salary: string;
-  diploma: 'none' | 'bac2' | 'bac3';
+  tasks: string;
+  disabilities: ('motor' | 'visual' | 'hearing' | 'speech' | 'intellectual' | 'psychosocial')[];
+  contract: 'cdi' | 'cdd' | 'anapec' | 'internship';
+  workMode: 'onsite' | 'hybrid' | 'remote';
+  salary: number; // MAD per month
+  posts: number;
+  diploma: 'none' | 'bac' | 'bac2' | 'bac3';
   skills: string[];
-  accessRamp: 'confirmed' | 'to_verify';
-  accessSanitary: 'confirmed' | 'to_verify';
-  accessWritten: 'confirmed' | 'to_verify';
-  accessRemote: 'confirmed' | 'to_verify';
+  accessRamp: OfferAccess;
+  accessSanitary: OfferAccess;
+  accessScreen: OfferAccess;
+  accessWritten: OfferAccess;
+  accessRemote: OfferAccess;
+  accessOnboarding: OfferAccess;
   createdAt: string;
   isDemo?: boolean;
 }

@@ -1,4 +1,8 @@
 import { skillLabel } from '../data/adaptationCatalog';
+import { CONTRACTS, DISABILITIES } from '../data/offerSheet';
+import { WORK_MODES } from '../data/profileOptions';
+import { PROVINCES } from '../data/provinces';
+import { t } from '../i18n';
 import { regionalStats } from '../data/qadirinData';
 import type { Lang, PublishedOffer } from '../types';
 import { terms } from './terms';
@@ -20,37 +24,53 @@ export function matchesSearch(text: string | string[], query: string) {
   return (useful.length ? useful : all).every((q) => words.some((word) => word.startsWith(q) || word.startsWith(bare(q))));
 }
 
-const demoLabels: Record<string, {
-  ar: { title: string; city: string };
-  en: { title: string; city: string };
-}> = {
+const demoLabels: Record<string, Record<'ar' | 'en', { title: string; tasks: string }>> = {
   'off-1': {
-    ar: { title: 'متدربة في المساعدة الإدارية', city: 'ورزازات' },
-    en: { title: 'Administrative assistant intern', city: 'Ouarzazate' },
+    ar: { title: 'مساعد(ة) إداري(ة)', tasks: 'إدخال الملفات في الحاسوب، وترتيب الوثائق، والرد على الرسائل الإلكترونية.' },
+    en: { title: 'Administrative assistant', tasks: 'Enter files on a computer, sort documents and answer emails.' },
   },
   'off-2': {
-    ar: { title: 'موظف خدمة العملاء (المحادثة والبريد الإلكتروني)', city: 'الرشيدية / عمل هجين' },
-    en: { title: 'Customer service agent (chat and email)', city: 'Errachidia / Hybrid' },
+    ar: { title: 'موظف(ة) خدمة العملاء (المحادثة والبريد الإلكتروني)', tasks: 'الرد على العملاء كتابةً، ومتابعة الشكايات، وتسجيل الأجوبة. بدون أي مكالمة هاتفية.' },
+    en: { title: 'Customer service agent (chat and email)', tasks: 'Answer customers in writing, follow up complaints and log the replies. No phone calls.' },
   },
   'off-3': {
-    ar: { title: 'موظف الأعمال المكتبية والأرشفة (بدون دبلوم)', city: 'ميدلت / عمل جزئي عن بُعد' },
-    en: { title: 'Back-office and archive assistant (no degree required)', city: 'Midelt / Partly remote' },
+    ar: { title: 'موظف(ة) الأرشيف', tasks: 'فرز الوثائق ووضع الملصقات عليها وترتيبها، مع تعليمات بالصور ومرافق في العمل.' },
+    en: { title: 'Archive assistant', tasks: 'Sort, label and store documents, with picture instructions and a tutor.' },
+  },
+  'off-4': {
+    ar: { title: 'مستشار(ة) عبر الهاتف', tasks: 'الرد على المكالمات، وإرشاد العملاء، وملء بطاقاتهم باستعمال قارئ الشاشة.' },
+    en: { title: 'Phone adviser', tasks: 'Take calls, help customers and fill in their record using a screen reader.' },
+  },
+  'off-5': {
+    ar: { title: 'خياط(ة) في ورشة', tasks: 'تجميع الملابس وإتمامها، جلوسًا في مكان ثابت، باتباع نماذج جاهزة.' },
+    en: { title: 'Workshop tailor', tasks: 'Assemble and finish clothes, seated at a fixed station, following models.' },
   },
 };
 
+/** What an offer shows in one language. A company's own words are kept as written. */
 export function offerLabel(offer: PublishedOffer, lang: Lang) {
-  return lang === 'fr' ? offer : demoLabels[offer.id]?.[lang] ?? offer;
+  const { title, tasks } = lang === 'fr' ? offer : demoLabels[offer.id]?.[lang] ?? offer;
+  const province = PROVINCES.find((p) => p.nameFr === offer.city);
+  return { title, tasks, city: (lang === 'ar' && province?.nameAr) || offer.city };
+}
+
+/** One line for cards and lists: contract, work mode, pay. */
+export function offerTerms(offer: PublishedOffer, lang: Lang) {
+  const pay = offer.salary ? `${new Intl.NumberFormat(lang === 'ar' ? 'ar-MA' : lang).format(offer.salary)} ${t(lang, { fr: 'DH', ar: 'درهم', en: 'MAD' })}` : '';
+  return [t(lang, CONTRACTS[offer.contract]), t(lang, WORK_MODES[offer.workMode]), pay].filter(Boolean).join(' · ');
 }
 
 export function offerText(offer: PublishedOffer) {
-  const labels = demoLabels[offer.id];
-  return [offer.title, labels?.ar.title, labels?.en.title, offer.company, offer.contract, offerLocation(offer),
-    ...offer.skills.flatMap((skill) => [skill, skillLabel('ar', skill), skillLabel('en', skill)])].filter(Boolean).join(' ');
+  const texts = (['fr', 'ar', 'en'] as const).flatMap((lang) => {
+    const { title, tasks } = offerLabel(offer, lang);
+    return [title, tasks, offerTerms(offer, lang), ...offer.skills.map((skill) => skillLabel(lang, skill)), ...offer.disabilities.map((key) => DISABILITIES[key][lang])];
+  });
+  return [offer.company, offerLocation(offer), ...texts].join(' ');
 }
 
 export function offerLocation(offer: PublishedOffer) {
   const region = regionalStats.regions.find((entry) => entry.code === offer.regionCode);
-  return terms([offer.city, demoLabels[offer.id]?.ar.city, demoLabels[offer.id]?.en.city, region?.nameFr, region?.nameAr].filter(Boolean).join(' '));
+  return terms([offer.city, offerLabel(offer, 'ar').city, region?.nameFr, region?.nameAr].filter(Boolean).join(' '));
 }
 
 export function offersLink(filters: { keyword?: string; city?: string; offer?: string } = {}, base = '#/emploi') {

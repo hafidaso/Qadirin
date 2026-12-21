@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { CheckCircle2, Plus, Volume2 } from 'lucide-react';
+import { CheckCircle2, Volume2 } from 'lucide-react';
 import { NEED_OPTIONS } from '../data/adaptationCatalog';
+import { DISABILITIES } from '../data/offerSheet';
+import { offerLabel, offerTerms } from '../utils/discovery';
 import JobAdapterView from './JobAdapterView';
+import OfferForm from './OfferForm';
 import EmployerAiRewriter from './EmployerAiRewriter';
 import type { AccommodationStatus, Lang, PublishedOffer, SharedPassport } from '../types';
 import { UI, t } from '../i18n';
@@ -40,16 +43,6 @@ export default function EmployerAccountView({
   const [needMap, setNeedMap] = useState<Record<string, AccommodationStatus>>(active?.needResponses || {});
   const [savedReply, setSavedReply] = useState(false);
 
-  // New offer form state
-  const [title, setTitle] = useState('');
-  const [city, setCity] = useState('Ouarzazate');
-  const [salary, setSalary] = useState('4 500 MAD');
-  const [ramp, setRamp] = useState<'confirmed' | 'to_verify'>('confirmed');
-  const [sanitary, setSanitary] = useState<'confirmed' | 'to_verify'>('to_verify');
-  const [written, setWritten] = useState<'confirmed' | 'to_verify'>('confirmed');
-  const [remote, setRemote] = useState<'confirmed' | 'to_verify'>('confirmed');
-  const [publishedNote, setPublishedNote] = useState(false);
-
   const selectPassport = (p: SharedPassport) => {
     setSelectedId(p.id);
     setReplyText(p.employerReply);
@@ -63,27 +56,6 @@ export default function EmployerAccountView({
     if (!active) return;
     onRespond(active.id, empStatus, replyText.trim(), needMap);
     setSavedReply(true);
-  };
-
-  const handlePublish = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title.trim()) return;
-    onPublishOffer({
-      title: title.trim(),
-      company: 'Atlas Solidaire Services',
-      city: city.trim() || 'Ouarzazate',
-      regionCode: 'DRT',
-      contract: `CDI · ${salary}`,
-      salary,
-      diploma: 'bac2',
-      skills: ['Excel', 'Communication écrite'],
-      accessRamp: ramp,
-      accessSanitary: sanitary,
-      accessWritten: written,
-      accessRemote: remote,
-    });
-    setTitle('');
-    setPublishedNote(true);
   };
 
   return (
@@ -186,7 +158,7 @@ export default function EmployerAccountView({
               {Boolean(active.appliedOfferIds?.length) && (
                 <p>
                   <strong>{t(lang, { fr: 'Candidature pour :', ar: 'مترشح(ة) لـ:', en: 'Applied for:' })}</strong>{' '}
-                  {offers.filter((o) => active.appliedOfferIds?.includes(o.id)).map((o) => `${o.title} (${o.company})`).join(' · ')}
+                  {offers.filter((o) => active.appliedOfferIds?.includes(o.id)).map((o) => `${offerLabel(o, lang).title} (${o.company})`).join(' · ')}
                 </p>
               )}
               {active.note && <p className="rights-meta">« {active.note} »</p>}
@@ -261,73 +233,15 @@ export default function EmployerAccountView({
 
       {subTab === 'publish' && (
         <div className="split-grid">
-          <form className="panel" onSubmit={handlePublish} style={{ display: 'grid', gap: '0.75rem' }}>
-            <h2 className="section-title" style={{ margin: 0 }}>
-              {t(lang, { fr: 'Nouvelle offre avec fiche d’accessibilité', ar: 'عرض شغل جديد مع بطاقة ولوجيات', en: 'New job offer with accessibility checklist' })}
-            </h2>
-            <div>
-              <label className="field-label" htmlFor="off-title">{t(lang, { fr: 'Intitulé du poste', ar: 'عنوان المنصب', en: 'Job title' })}</label>
-              <input id="off-title" className="input-text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t(lang, { fr: 'Ex. Assistant comptable junior', ar: 'مثال: مساعد محاسب مبتدئ', en: 'e.g. Junior accounting assistant' })} required />
-            </div>
-            <div>
-              <label className="field-label" htmlFor="off-city">{t(lang, { fr: 'Ville', ar: 'المدينة', en: 'City' })}</label>
-              <input id="off-city" className="input-text" value={city} onChange={(e) => setCity(e.target.value)} />
-            </div>
-            <div>
-              <label className="field-label" htmlFor="off-sal">{t(lang, { fr: 'Rémunération', ar: 'الأجر المقترح', en: 'Compensation' })}</label>
-              <input id="off-sal" className="input-text" value={salary} onChange={(e) => setSalary(e.target.value)} />
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
-              <div>
-                <label className="field-label" htmlFor="a-ramp">{t(lang, { fr: 'Accès plain-pied', ar: 'دخول بدون درج', en: 'Step-free access' })}</label>
-                <select id="a-ramp" className="input-select" value={ramp} onChange={(e) => setRamp(e.target.value as 'confirmed' | 'to_verify')}>
-                  <option value="confirmed">Confirmé</option>
-                  <option value="to_verify">À vérifier</option>
-                </select>
-              </div>
-              <div>
-                <label className="field-label" htmlFor="a-san">{t(lang, { fr: 'WC PMR', ar: 'مرحاض مهيأ', en: 'Accessible restroom' })}</label>
-                <select id="a-san" className="input-select" value={sanitary} onChange={(e) => setSanitary(e.target.value as 'confirmed' | 'to_verify')}>
-                  <option value="confirmed">Confirmé</option>
-                  <option value="to_verify">À vérifier</option>
-                </select>
-              </div>
-              <div>
-                <label className="field-label" htmlFor="a-wr">{t(lang, { fr: 'Canal écrit / chat', ar: 'تواصل كتابي', en: 'Written / chat channel' })}</label>
-                <select id="a-wr" className="input-select" value={written} onChange={(e) => setWritten(e.target.value as 'confirmed' | 'to_verify')}>
-                  <option value="confirmed">Confirmé</option>
-                  <option value="to_verify">À vérifier</option>
-                </select>
-              </div>
-              <div>
-                <label className="field-label" htmlFor="a-rem">{t(lang, { fr: 'Télétravail / hybride', ar: 'عمل عن بعد', en: 'Remote / hybrid' })}</label>
-                <select id="a-rem" className="input-select" value={remote} onChange={(e) => setRemote(e.target.value as 'confirmed' | 'to_verify')}>
-                  <option value="confirmed">Confirmé</option>
-                  <option value="to_verify">À vérifier</option>
-                </select>
-              </div>
-            </div>
-            <button type="submit" className="btn-primary">
-              <Plus size={16} aria-hidden="true" />
-              {t(lang, { fr: 'Publier pour les candidats', ar: 'نشر العرض للمترشحين', en: 'Publish for candidates' })}
-            </button>
-            {publishedNote && (
-              <div className="feedback-banner" role="status">
-                {t(lang, {
-                  fr: 'Offre publiée ! Elle apparaît dans la rubrique « Offres » des candidats, sur cet appareil.',
-                  ar: 'تم نشر العرض! يظهر الآن في قسم «الفرص» لدى المترشحين على هذا الجهاز.',
-                  en: 'Offer published! It now appears in the candidates’ Jobs section on this device.',
-                })}
-              </div>
-            )}
-          </form>
+          <OfferForm lang={lang} company="Atlas Solidaire Services (démo)" onPublish={onPublishOffer} />
 
           <div className="panel">
             <h2 className="section-title">{t(lang, { fr: `Offres actives (${offers.length})`, ar: `العروض النشطة (${offers.length})`, en: `Active offers (${offers.length})` })}</h2>
             {offers.map((o) => (
               <div key={o.id} style={{ padding: '0.7rem 0', borderBottom: '1px solid var(--border)' }}>
-                <strong>{o.title}</strong>
-                <div className="rights-meta">{o.company} · {o.city} · {o.contract}</div>
+                <strong dir="auto">{offerLabel(o, lang).title}</strong>
+                <div className="rights-meta"><bdi>{o.company}</bdi> · {offerLabel(o, lang).city} · {offerTerms(o, lang)}</div>
+                <div className="rights-meta">{o.disabilities.map((key) => t(lang, DISABILITIES[key])).join(' · ')}</div>
               </div>
             ))}
           </div>

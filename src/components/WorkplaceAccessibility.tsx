@@ -1,11 +1,10 @@
-import { CircleCheck, CircleHelp, CircleMinus, CircleX } from 'lucide-react';
+import { CircleCheck, CircleHelp, CircleX } from 'lucide-react';
 import { t } from '../i18n';
 import type { Lang, PublishedOffer } from '../types';
 
 const statuses = {
   confirmed: { icon: CircleCheck, style: 'ok', label: { fr: 'Confirmé', ar: 'مؤكد', en: 'Confirmed' } },
   to_verify: { icon: CircleHelp, style: 'warn', label: { fr: 'À vérifier', ar: 'يتطلب التحقق', en: 'To verify' } },
-  missing: { icon: CircleMinus, style: 'miss', label: { fr: 'Non renseigné', ar: 'غير مذكور', en: 'Not specified' } },
   unavailable: { icon: CircleX, style: 'alert', label: { fr: 'Indisponible', ar: 'غير متاح', en: 'Unavailable' } },
 };
 
@@ -20,8 +19,11 @@ export default function WorkplaceAccessibility({ lang, offer }: { lang: Lang; of
     ] },
     { label: { fr: 'Organisation du travail', ar: 'تنظيم العمل', en: 'Work arrangements' }, items: [
       { label: { fr: 'Télétravail ou hybride', ar: 'عمل عن بُعد أو هجين', en: 'Remote or hybrid' }, value: offer.accessRemote },
+      { label: { fr: 'Consignes simples et tuteur', ar: 'تعليمات مبسطة ومرافق', en: 'Simple instructions and a tutor' }, value: offer.accessOnboarding },
     ] },
-    { label: { fr: 'Environnement numérique', ar: 'البيئة الرقمية', en: 'Digital environment' }, items: [] },
+    { label: { fr: 'Environnement numérique', ar: 'البيئة الرقمية', en: 'Digital environment' }, items: [
+      { label: { fr: 'Lecteur d’écran et zoom', ar: 'قارئ الشاشة والتكبير', en: 'Screen reader and zoom' }, value: offer.accessScreen },
+    ] },
   ];
 
   return <details className="workplace-access">
@@ -32,11 +34,11 @@ export default function WorkplaceAccessibility({ lang, offer }: { lang: Lang; of
       en: 'Information comes from the demo listing. “Confirmed” reflects what the employer declared in the scenario.',
     })}</p>
     <dl>{groups.map(({ label, items }) => <div key={label.fr}><dt>{t(lang, label)}</dt>
-      {items.length ? items.map((item) => {
-        const status = statuses[item.value] ?? statuses.missing;
+      {items.map((item) => {
+        const status = statuses[item.value];
         const Icon = status.icon;
         return <dd key={item.label.fr}><span>{t(lang, item.label)}</span><span className={`status-cell status-${status.style}`}><Icon size={15} aria-hidden="true" />{t(lang, status.label)}</span></dd>;
-      }) : <dd><span className="status-cell status-miss"><CircleMinus size={15} aria-hidden="true" />{t(lang, statuses.missing.label)}</span></dd>}
+      })}
     </div>)}</dl>
   </details>;
 }

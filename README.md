@@ -15,7 +15,7 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
   - `#/jeune/passeport` : **Formulaire unifié en 6 étapes** (sans diagnostic médical, enregistré sur l'appareil, bouton **Partager mon profil** : lien, code QR et WhatsApp avec accord)
   - `#/jeune/cv` : **CV** créé depuis le formulaire (AR/FR/EN, PDF via impression, aide IA à la formulation)
   - `#/jeune/assistant` : **Assistant IA RAG** ancré strictement sur `data.gov.ma` + dictée et lecture vocale
-- **`#/employeur`** : Profils reçus (sans diagnostic médical), réponse en direct, atelier *Adapter un poste* (`Guide MATNUHPV / Loi 10-03`), **Audit & réécriture inclusive d'offre (IA)** et publication d'offres
+- **`#/employeur`** : Profils reçus (sans diagnostic médical), réponse en direct, atelier *Adapter un poste* (`Guide MATNUHPV / Loi 10-03`), **Audit & réécriture inclusive d'offre (IA)** et **fiche d’offre unifiée** (mêmes questions et mêmes listes pour toutes les entreprises, types de handicap compris : `src/data/offerSheet.ts`)
 - **`#/association`** : Validation terrain des signalements (`déclaré` → `vérifié` en direct sur la carte) et couverture Drâa-Tafilalet
 - **`#/decideur`** : Décision proposée en tête, puis trois questions : où sont les manques (10 provinces sans COAPH, trouvées en croisant les fichiers COAPH et maisons de jeunes de data.gov.ma, `src/utils/coverage.ts`), combien de personnes (RGPH 2024, estimation par région = population × taux de handicap du HCP), quel premier projet Un second onglet, « Explorer les données », croise les 1 414 lieux par région, province, type et recherche, avec tableau triable et export Excel (`src/components/MinistryDashboard.tsx`).
 

@@ -98,7 +98,7 @@ export function readAd(ad: string): Opportunity {
 }
 
 export function fromOffer(offer: PublishedOffer, title: string): Opportunity {
-  const declared = (value?: string): Access => (value === 'confirmed' ? 'ok' : 'unknown');
+  const declared = (value: PublishedOffer['accessRamp']): Access => (value === 'confirmed' ? 'ok' : value === 'unavailable' ? 'barrier' : 'unknown');
   return {
     title,
     skills: offer.skills,
@@ -108,8 +108,8 @@ export function fromOffer(offer: PublishedOffer, title: string): Opportunity {
       sanitary_pmr: declared(offer.accessSanitary),
       hearing_written: declared(offer.accessWritten),
       flexible_remote: declared(offer.accessRemote),
-      visual_screen: 'unknown',
-      simple_onboarding: offer.diploma === 'none' ? 'ok' : 'unknown',
+      visual_screen: declared(offer.accessScreen),
+      simple_onboarding: declared(offer.accessOnboarding),
     },
     physical: false,
   };

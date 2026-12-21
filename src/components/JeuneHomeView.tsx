@@ -2,8 +2,9 @@ import { ArrowRight, Briefcase, FileText, MapPin, MessageSquare, Scale, UserRoun
 import type { Lang, PublishedOffer, SharedPassport } from '../types';
 import { t, UI } from '../i18n';
 import { profileOf } from '../utils/cv';
-import { offerLabel, offersLink } from '../utils/discovery';
+import { offerLabel, offersLink, offerTerms } from '../utils/discovery';
 import { personOf, rankOffers } from '../utils/opportunity';
+import { DISABILITIES } from '../data/offerSheet';
 import { NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 
 const resources = [
@@ -61,7 +62,8 @@ export default function JeuneHomeView({ lang, offers, passport, onSpeakClip }: {
           </section>
           <section className="candidate-opportunities">
             <div className="section-heading"><h2>{t(lang, { fr: 'Offres de démonstration', ar: 'عروض تجريبية', en: 'Demo opportunities' })}</h2><a className="talent-detail" href="#/jeune/offres">{t(lang, { fr: 'Toutes les offres', ar: 'كل العروض', en: 'All jobs' })}<ArrowRight size={17} className="flip-rtl" aria-hidden="true" /></a></div>
-            <ul>{listed.map(({ offer, plan }) => <li key={offer.id}><a href={offersLink({ offer: offer.id }, '#/jeune/offres')}><Briefcase size={22} aria-hidden="true" /><span><strong dir="auto">{offerLabel(offer, lang).title}</strong><small dir="auto">{offerLabel(offer, lang).city} · {offer.contract}</small>
+            <ul>{listed.map(({ offer, plan }) => <li key={offer.id}><a href={offersLink({ offer: offer.id }, '#/jeune/offres')}><Briefcase size={22} aria-hidden="true" /><span><strong dir="auto">{offerLabel(offer, lang).title}</strong><small dir="auto">{offerLabel(offer, lang).city} · {offerTerms(offer, lang)}</small>
+              <small>{t(lang, { fr: 'Préparé pour :', ar: 'مهيأ لـ:', en: 'Prepared for:' })} {offer.disabilities.map((key) => t(lang, DISABILITIES[key])).join(' · ')}</small>
               {passport && <small>{t(lang, {
                 fr: `Compétences : ${plan.haveSkills.length} sur ${offer.skills.length}. Besoins déjà prévus : ${plan.ready.length} sur ${passport.needs.length}.`,
                 ar: `المهارات: ${plan.haveSkills.length} من ${offer.skills.length}. الحاجيات المتوفرة: ${plan.ready.length} من ${passport.needs.length}.`,

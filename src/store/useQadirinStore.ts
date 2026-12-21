@@ -1,3 +1,4 @@
+import { DEMO_OFFERS, currentOffers } from '../data/offerSheet';
 import { useCallback, useEffect, useState } from 'react';
 import type {
   AccessibilityReport,
@@ -99,59 +100,7 @@ const DEFAULT_STATE: QadirinLiveState = {
       validatedAt: '2026-12-20T10:00:00Z',
     },
   ],
-  offers: [
-    {
-      id: 'off-1',
-      title: 'Stagiaire assistante administrative',
-      company: 'Atlas Solidaire Services (démo)',
-      city: 'Ouarzazate',
-      regionCode: 'DRT',
-      contract: 'Stage pré-embauche · 2 500 MAD',
-      salary: '2 500 MAD',
-      diploma: 'bac2',
-      skills: ['Excel', 'Gestion administrative', 'Communication écrite'],
-      accessRamp: 'confirmed',
-      accessSanitary: 'to_verify',
-      accessWritten: 'confirmed',
-      accessRemote: 'confirmed',
-      createdAt: '2026-12-18T10:00:00Z',
-      isDemo: true,
-    },
-    {
-      id: 'off-2',
-      title: 'Agent service client (chat & e-mail)',
-      company: 'Sud Connect Digital (démo)',
-      city: 'Errachidia / Hybride',
-      regionCode: 'DRT',
-      contract: 'CDI · 4 500 MAD',
-      salary: '4 500 MAD',
-      diploma: 'bac2',
-      skills: ['Communication écrite', 'Gestion réclamations', 'Excel'],
-      accessRamp: 'confirmed',
-      accessSanitary: 'confirmed',
-      accessWritten: 'confirmed',
-      accessRemote: 'confirmed',
-      createdAt: '2026-12-17T10:00:00Z',
-      isDemo: true,
-    },
-    {
-      id: 'off-3',
-      title: 'Agent back-office & archivage (sans diplôme)',
-      company: 'Oasis Logistique (démo)',
-      city: 'Midelt / Télétravail partiel',
-      regionCode: 'DRT',
-      contract: 'ANAPEC / CDD · 3 500 MAD',
-      salary: '3 500 MAD',
-      diploma: 'none',
-      skills: ['Organisation', 'Rigueur', 'Base numérique'],
-      accessRamp: 'to_verify',
-      accessSanitary: 'to_verify',
-      accessWritten: 'confirmed',
-      accessRemote: 'confirmed',
-      createdAt: '2026-12-16T10:00:00Z',
-      isDemo: true,
-    },
-  ],
+  offers: DEMO_OFFERS,
 };
 
 export const DEMO_USERS: Record<AccountRole, CurrentUser> = {
@@ -203,7 +152,7 @@ function loadInitial(): QadirinLiveState {
     if (raw) {
       const parsed = JSON.parse(raw) as QadirinLiveState;
       if (parsed.passports && parsed.reports && parsed.offers) {
-        return { ...parsed, passports: splitFromDemo(parsed.passports) };
+        return { ...parsed, passports: splitFromDemo(parsed.passports), offers: currentOffers(parsed.offers) };
       }
     }
   } catch {
