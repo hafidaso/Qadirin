@@ -503,12 +503,14 @@ a:hover {
   display: inline-block;
   direction: ltr;
   unicode-bidi: isolate;
-  font-size: 1.55rem;
+  font-size: clamp(1.15rem, 1.9vw, 1.48rem);
   font-weight: 800;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  line-height: 1.15;
-  white-space: nowrap;
+  line-height: 1.2;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .metric-value.accent {
@@ -860,6 +862,7 @@ a:hover {
 .chart-box {
   width: 100%;
   height: 310px;
+  direction: ltr;
 }
 
 /* Notice callout (caveat / honesty bar) */
@@ -1010,15 +1013,26 @@ a:hover {
   }
 
   .metric-cell {
+    padding: 0.8rem 0.75rem;
     border-inline-end: 0;
     border-bottom: 1px solid var(--border);
+  }
+
+  .metric-value {
+    font-size: 1.12rem;
   }
 
   .metric-cell:nth-child(odd) {
     border-inline-end: 1px solid var(--border);
   }
 
-  .metric-cell:nth-last-child(-n + 2) {
+  .metric-cell:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-inline-end: 0;
+  }
+
+  .metric-cell:last-child,
+  .metric-cell:nth-last-child(2):nth-child(odd) {
     border-bottom: 0;
   }
 

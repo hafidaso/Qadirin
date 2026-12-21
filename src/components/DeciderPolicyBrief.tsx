@@ -14,6 +14,43 @@ interface DeciderPolicyBriefProps {
   passportsCount: number;
 }
 
+function renderInlineBold(line: string) {
+  const parts = line.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={i}>{part.slice(2, -2)}</strong>
+    ) : (
+      <span key={i}>{part}</span>
+    )
+  );
+}
+
+function FormattedBrief({ text }: { text: string }) {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '');
+  return (
+    <div style={{ display: 'grid', gap: '0.45rem', lineHeight: 1.6 }}>
+      {lines.map((raw, i) => {
+        const line = raw.trim();
+        if (line.startsWith('## ')) {
+          return <h3 key={i} style={{ margin: '0.35rem 0 0.1rem', fontSize: 'var(--text-h2)' }}>{line.slice(3)}</h3>;
+        }
+        if (line.startsWith('### ')) {
+          return <h4 key={i} style={{ margin: '0.55rem 0 0.1rem', fontSize: 'var(--text-body)', fontWeight: 700 }}>{line.slice(4)}</h4>;
+        }
+        if (line.startsWith('- ') || /^\d+\.\s/.test(line)) {
+          return (
+            <div key={i} style={{ paddingInlineStart: '1rem', display: 'flex', gap: '0.45rem' }}>
+              <span aria-hidden="true">•</span>
+              <span>{renderInlineBold(line.replace(/^(-\s|\d+\.\s)/, ''))}</span>
+            </div>
+          );
+        }
+        return <p key={i} style={{ margin: 0 }}>{renderInlineBold(line)}</p>;
+      })}
+    </div>
+  );
+}
+
 export default function DeciderPolicyBrief(props: DeciderPolicyBriefProps) {
   const { lang } = props;
   const [busy, setBusy] = useState(false);
@@ -88,7 +125,7 @@ export default function DeciderPolicyBrief(props: DeciderPolicyBriefProps) {
           <span className={`status-cell ${mode === 'claude' ? 'status-ok' : 'status-warn'}`} style={{ marginBottom: '0.65rem' }}>
             {mode === 'claude' ? 'Claude API live' : t(lang, { fr: 'Synthèse locale (ajoutez ANTHROPIC_API_KEY)', ar: 'ملخص محلي (أضف ANTHROPIC_API_KEY)', en: 'Local brief (add ANTHROPIC_API_KEY)' })}
           </span>
-          <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'inherit', margin: 0, lineHeight: 1.6 }}>{brief}</pre>
+          <FormattedBrief text={brief} />
         </div>
       )}
     </div>
