@@ -142,7 +142,7 @@ VIDEOS = [
         "id": "aides",
         "titleAr": "الأجهزة والمعينات التقنية",
         "shortLabelAr": "المعينات التقنية",
-        "categoryAr": "البطاقة والشهادة",
+        "categoryAr": "المعينات والتجهيزات",
         "isFreeBadge": True,
         "segments": [
             {

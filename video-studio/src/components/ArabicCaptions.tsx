@@ -149,9 +149,10 @@ export const ArabicCaptions: React.FC<ArabicCaptionsProps> = ({
           }}
         >
           {activeChunk.words.map((w, idx) => {
+            const nextStart = activeChunk.words[idx + 1]?.startMs ?? w.endMs + 260;
             const isCurrent =
-              localAudioMs >= w.startMs - 50 && localAudioMs <= w.endMs + 140;
-            const isSpoken = localAudioMs > w.endMs + 140;
+              localAudioMs >= w.startMs - 10 && localAudioMs < nextStart - 10;
+            const isSpoken = localAudioMs >= nextStart - 10;
 
             return (
               <span

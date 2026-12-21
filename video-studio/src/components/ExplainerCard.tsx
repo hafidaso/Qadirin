@@ -190,8 +190,9 @@ export const ExplainerCard: React.FC<ExplainerCardProps> = ({
               margin: 0,
               fontSize: 64,
               fontWeight: 800,
-              lineHeight: 1.24,
+              lineHeight: 1.28,
               color: "#152724",
+              textWrap: "balance",
             }}
           >
             {visual.headline}
@@ -200,10 +201,11 @@ export const ExplainerCard: React.FC<ExplainerCardProps> = ({
           <p
             style={{
               margin: 0,
-              fontSize: 33,
+              fontSize: 32,
               fontWeight: 500,
-              lineHeight: 1.5,
+              lineHeight: 1.55,
               color: "#475953",
+              textWrap: "balance",
             }}
           >
             {visual.subtitle}
@@ -280,11 +282,11 @@ export const ExplainerCard: React.FC<ExplainerCardProps> = ({
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 36,
+                gap: 34,
                 background: isAmber ? "#fffbeb" : "#f1f8f4",
                 border: `2px solid ${accentBorder}`,
                 borderRadius: 28,
-                padding: "40px 44px",
+                padding: "36px 42px",
                 scale: String(statScale),
               }}
             >
@@ -302,28 +304,46 @@ export const ExplainerCard: React.FC<ExplainerCardProps> = ({
               >
                 {renderIcon(visual.icon, 58, accentFg)}
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <span
                   style={{
-                    fontSize: 82,
+                    fontSize: 74,
                     fontWeight: 800,
                     color: accentFg,
-                    lineHeight: 1.05,
+                    lineHeight: 1.32,
                   }}
                 >
                   {visual.statValue}
                 </span>
-                <span style={{ fontSize: 29, fontWeight: 700, color: "#152724" }}>
+                <span style={{ fontSize: 29, fontWeight: 700, color: "#152724", lineHeight: 1.35 }}>
                   {visual.statLabel}
                 </span>
               </div>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <h2 style={{ margin: 0, fontSize: 42, fontWeight: 800, color: "#152724", lineHeight: 1.3 }}>
+              <h2
+                style={{
+                  margin: 0,
+                  fontSize: 42,
+                  fontWeight: 800,
+                  color: "#152724",
+                  lineHeight: 1.34,
+                  textWrap: "balance",
+                }}
+              >
                 {visual.headline}
               </h2>
-              <p style={{ margin: 0, fontSize: 29, fontWeight: 500, color: "#475953", lineHeight: 1.45 }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: 28,
+                  fontWeight: 500,
+                  color: "#475953",
+                  lineHeight: 1.5,
+                  textWrap: "balance",
+                }}
+              >
                 {visual.note}
               </p>
             </div>
@@ -451,10 +471,14 @@ export const ExplainerCard: React.FC<ExplainerCardProps> = ({
                   background: "#ffffff",
                   border: "1.5px solid #d8e3dd",
                   color: "#152724",
-                  padding: "10px 20px",
+                  padding: "12px 22px",
                   borderRadius: 14,
-                  fontSize: 22,
+                  fontSize: 21,
                   fontWeight: 600,
+                  lineHeight: 1.45,
+                  maxWidth: 340,
+                  textAlign: "center",
+                  textWrap: "balance",
                 }}
               >
                 {visual.note}
@@ -985,7 +1009,7 @@ export const ExplainerCard: React.FC<ExplainerCardProps> = ({
                 {visual.eyebrow}
               </span>
               <span style={{ fontSize: 38, fontWeight: 800, color: "#152724" }}>
-                موقع قادرين · Qadirin
+                موقع قادرين · <bdi dir="ltr" style={{ fontFamily: LATIN_FONT, fontWeight: 700 }}>Qadirin</bdi>
               </span>
             </div>
           </div>
@@ -996,9 +1020,10 @@ export const ExplainerCard: React.FC<ExplainerCardProps> = ({
                 margin: 0,
                 fontSize: 52,
                 fontWeight: 800,
-                lineHeight: 1.25,
+                lineHeight: 1.28,
                 color: "#152724",
                 marginBottom: 18,
+                textWrap: "balance",
               }}
             >
               {visual.headline}
@@ -1006,10 +1031,11 @@ export const ExplainerCard: React.FC<ExplainerCardProps> = ({
             <p
               style={{
                 margin: 0,
-                fontSize: 31,
+                fontSize: 29,
                 fontWeight: 500,
-                lineHeight: 1.5,
+                lineHeight: 1.55,
                 color: "#475953",
+                textWrap: "balance",
               }}
             >
               {visual.subtitle}
