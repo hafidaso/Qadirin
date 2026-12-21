@@ -46,7 +46,7 @@ Sans clé, toutes les fonctions IA basculent proprement vers le mode local hors 
 
 ### Activer les comptes réels (Supabase)
 
-Ajoutez `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` dans `.env.local` et chez l'hébergeur. Sans ces valeurs, l'application fonctionne sur l'appareil seulement.
+Le site en ligne lit les deux valeurs publiques `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` dans `.env.production`. En local, ajoutez-les dans `.env.local`. Sans ces valeurs, l'application fonctionne sur l'appareil seulement.
 
 - **Base** : `supabase/migrations/`. Règles d'accès testées par `supabase/tests/*.sql`.
 - **Approuver une organisation** : Supabase > Table Editor > `accounts`, vérifier l'organisation (et sa région), puis mettre `approved` à `true`.
