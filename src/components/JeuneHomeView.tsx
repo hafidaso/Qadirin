@@ -61,7 +61,7 @@ export default function JeuneHomeView({ lang, offers, passport, onSpeakClip }: {
             <a href="#/jeune/offres?adapter=1" className="btn-secondary">{t(lang, { fr: 'Adapter une annonce', ar: 'تكييف إعلان', en: 'Adapt an ad' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></a>
           </section>
           <section className="candidate-opportunities">
-            <div className="section-heading"><h2>{t(lang, { fr: 'Offres de démonstration', ar: 'عروض تجريبية', en: 'Demo opportunities' })}</h2><a className="talent-detail" href="#/jeune/offres">{t(lang, { fr: 'Toutes les offres', ar: 'كل العروض', en: 'All jobs' })}<ArrowRight size={17} className="flip-rtl" aria-hidden="true" /></a></div>
+            <div className="section-heading"><h2>{t(lang, { fr: 'Offres pour vous', ar: 'عروض عمل لك', en: 'Jobs for you' })}</h2><a className="talent-detail" href="#/jeune/offres">{t(lang, { fr: 'Toutes les offres', ar: 'كل العروض', en: 'All jobs' })}<ArrowRight size={17} className="flip-rtl" aria-hidden="true" /></a></div>
             <ul>{listed.map(({ offer, plan }) => <li key={offer.id}><a href={offersLink({ offer: offer.id }, '#/jeune/offres')}><Briefcase size={22} aria-hidden="true" /><span><strong dir="auto">{offerLabel(offer, lang).title}</strong><small dir="auto">{offerLabel(offer, lang).city} · {offerTerms(offer, lang)}</small>
               <small>{t(lang, { fr: 'Préparé pour :', ar: 'مهيأ لـ:', en: 'Prepared for:' })} {offer.disabilities.map((key) => t(lang, DISABILITIES[key])).join(' · ')}</small>
               {passport && <small>{t(lang, {

@@ -50,6 +50,7 @@ Ajoutez `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` dans `.env.local`
 
 - **Base** : `supabase/migrations/`. Règles d'accès testées par `supabase/tests/*.sql`.
 - **Approuver une organisation** : Supabase > Table Editor > `accounts`, vérifier l'organisation (et sa région), puis mettre `approved` à `true`.
+- **Banque d'offres** : une entreprise approuvée publie dans la table `offers` (fiche unifiée, réponses codées). Export : Table Editor > `offers` > Export to CSV. Une offre retirée du site reste dans la table (`withdrawn_at`).
 - **Adresse du site** : Supabase > Authentication > URL Configuration, sinon les liens envoyés par e-mail n'ouvrent pas l'application.
 - **E-mails** : configurer un serveur SMTP, le service par défaut n'écrit qu'aux membres de l'équipe Supabase.
 - **Avant toute donnée réelle** : vérifier les obligations CNDP (loi 09-08).

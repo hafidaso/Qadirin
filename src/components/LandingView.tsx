@@ -113,7 +113,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
         <div className="section-heading"><h2 id="featured-title">{t(lang, { fr: 'Des opportunités adaptées à vos compétences.', ar: 'فرص تناسب مهاراتك.', en: 'Opportunities that fit your skills.' })}</h2><a className="btn-secondary" href="#/emploi">{t(lang, { fr: 'Toutes les offres', ar: 'كل العروض', en: 'All jobs' })}<ArrowRight className="flip-rtl" size={18} aria-hidden="true" /></a></div>
         <div className="talent-jobs">{featured.map((offer) => (
           <article key={offer.id}>
-            <small className="job-source">{demoLabel}</small>
+            <small className="job-source">{offer.online ? t(lang, { fr: 'Offre d’entreprise', ar: 'عرض من شركة', en: 'Company job' }) : demoLabel}</small>
             <h3 dir="auto">{offerLabel(offer, lang).title}</h3>
             <p><bdi>{offer.company}</bdi> · {offerLabel(offer, lang).city}</p>
             <p>{offerTerms(offer, lang)}</p>

@@ -22,6 +22,7 @@ import {
   regionalStats,
 } from './data/qadirinData';
 import { useAccount } from './store/useAccount';
+import { useOnlineOffers } from './store/useOnlineOffers';
 import { DEMO_PASSPORT, DEMO_USERS, useQadirinStore } from './store/useQadirinStore';
 import { profileOf } from './utils/cv';
 import type { AccessibilityReport, AccountRole, CurrentUser, FontScale, Lang, PublishedOffer, SharedPassport } from './types';
@@ -163,6 +164,8 @@ export default function App() {
     moderateReport,
     publishOffer,
   } = useQadirinStore();
+  const online = useOnlineOffers();
+  const offers = useMemo(() => [...online.offers, ...state.offers], [online.offers, state.offers]);
   const session = useAccount();
 
   const [initialRoute] = useState(() => parseHash(window.location.hash));
@@ -469,7 +472,7 @@ export default function App() {
               </a>
               <a href={JEUNE_TAB_PATHS.offers} className={`sub-tab ${jeuneTab === 'offers' ? 'is-active' : ''}`} aria-current={jeuneTab === 'offers' ? 'page' : undefined}>
                 <Briefcase size={15} aria-hidden="true" />
-                <span>{t(lang, { fr: `Offres (${state.offers.length})`, ar: `الفرص (${state.offers.length})`, en: `Jobs (${state.offers.length})` })}</span>
+                <span>{t(lang, { fr: `Offres (${offers.length})`, ar: `الفرص (${offers.length})`, en: `Jobs (${offers.length})` })}</span>
               </a>
               <a href={JEUNE_TAB_PATHS.rights} className={`sub-tab ${jeuneTab === 'rights' ? 'is-active' : ''}`} aria-current={jeuneTab === 'rights' ? 'page' : undefined}>
                 <FileText size={15} aria-hidden="true" />
@@ -497,7 +500,7 @@ export default function App() {
         {!user ? (
           inOrganisation ? (
             <main id="main-content" tabIndex={-1} className="workspace">
-              <OrganisationView lang={lang} account={account} onSpeak={speak} />
+              <OrganisationView lang={lang} account={account} onOffersChanged={() => void online.refresh()} onSpeak={speak} />
               <DeleteAccount lang={lang} onDelete={eraseAccount} />
             </main>
           ) : (publicRoute.account || publicRoute.organisation) && session.loadState !== 'ready' ? (
@@ -515,14 +518,14 @@ export default function App() {
             />
           ) : publicRoute.discovery ? (
             <main id="main-content" tabIndex={-1} className="workspace discovery-workspace">
-              {publicRoute.discovery === 'offers' && <OffersAndConcoursView key={publicRoute.query} lang={lang} offers={state.offers} concours={concours} query={publicRoute.query} onSpeak={speak} />}
+              {publicRoute.discovery === 'offers' && <OffersAndConcoursView key={publicRoute.query} lang={lang} offers={offers} offersFailed={online.failed} concours={concours} query={publicRoute.query} onSpeak={speak} />}
               {publicRoute.discovery === 'rights' && <RightsGuideView lang={lang} demarches={demarches} onSpeak={(txt) => speakClip('rights_intro', txt)} />}
               {publicRoute.discovery === 'map' && <QadirinMap key={publicRoute.query} lang={lang} structures={allStructures} regions={regionalStats.regions} reports={PUBLIC_REPORTS} initialQuery={routeQuery.get('q') ?? ''} initialView={routeQuery.get('vue') === 'carte' ? 'map' : 'list'} onSpeakClip={speakClip} />}
             </main>
           ) : publicRoute.section ? (
             <ProjectView lang={lang} section={publicRoute.section} />
           ) : (
-            <LandingView lang={lang} offers={state.offers} onDemo={() => enterRole('jeune', true)} onSpeak={speak} />
+            <LandingView lang={lang} offers={offers} onDemo={() => enterRole('jeune', true)} onSpeak={speak} />
           )
         ) : (
           <main id="main-content" tabIndex={-1} className={`workspace ${user.role === 'jeune' ? 'has-mobile-bar' : ''}`}>
@@ -549,7 +552,7 @@ export default function App() {
             {user.role === 'jeune' && jeuneTab === 'home' && (
               <JeuneHomeView
                 lang={lang}
-                offers={state.offers}
+                offers={offers}
                 passport={myPassport}
                 onSpeakClip={speakClip}
               />
@@ -568,7 +571,8 @@ export default function App() {
             {user.role === 'jeune' && jeuneTab === 'offers' && (
               <OffersAndConcoursView
                 lang={lang}
-                offers={state.offers}
+                offers={offers}
+                offersFailed={online.failed}
                 concours={concours}
                 myPassport={myPassport}
                 query={publicRoute.query}

@@ -4,10 +4,10 @@ import { ALL_SKILLS, skillLabel } from '../data/adaptationCatalog';
 import { CONTRACTS, DIPLOMAS, DISABILITIES } from '../data/offerSheet';
 import { EDUCATION_LEVELS, WORK_MODES } from '../data/profileOptions';
 import { PROVINCES } from '../data/provinces';
+import type { NewOffer } from '../store/useOnlineOffers';
 import type { Lang, PublishedOffer } from '../types';
 import { t, type TrText } from '../i18n';
 
-type NewOffer = Omit<PublishedOffer, 'id' | 'createdAt'>;
 type AccessField = 'accessRamp' | 'accessSanitary' | 'accessScreen' | 'accessWritten' | 'accessOnboarding';
 
 const ACCESS: [AccessField, TrText][] = [
@@ -30,20 +30,26 @@ const EMPTY = {
 type Draft = Pick<NewOffer, 'title' | 'tasks' | 'city' | 'contract' | 'workMode' | 'diploma' | 'disabilities' | 'skills' | AccessField> & { salary: string; posts: string };
 
 /** The unified job sheet: every company answers the same questions, from the same lists. */
-export default function OfferForm({ lang, company, onPublish }: { lang: Lang; company: string; onPublish: (offer: NewOffer) => void }) {
+export default function OfferForm({ lang, company, online, onPublish }: {
+  lang: Lang;
+  company: string;
+  online?: boolean;
+  onPublish: (offer: NewOffer) => boolean | Promise<boolean>;
+}) {
   const [draft, setDraft] = useState<Draft>(EMPTY as Draft);
-  const [status, setStatus] = useState<'' | 'incomplete' | 'published'>('');
+  const [status, setStatus] = useState<'' | 'incomplete' | 'busy' | 'failed' | 'published'>('');
   const patch = (change: Partial<Draft>) => { setDraft((prev) => ({ ...prev, ...change })); setStatus(''); };
   const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
 
-  const submit = (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     const province = PROVINCES.find((p) => p.nameFr === draft.city);
     if (!province || !draft.title.trim() || !draft.tasks.trim() || !draft.disabilities.length || !draft.skills.length) {
       setStatus('incomplete');
       return;
     }
-    onPublish({
+    setStatus('busy');
+    const ok = await onPublish({
       ...draft,
       title: draft.title.trim(),
       tasks: draft.tasks.trim(),
@@ -53,8 +59,8 @@ export default function OfferForm({ lang, company, onPublish }: { lang: Lang; co
       posts: Number(draft.posts),
       accessRemote: draft.workMode === 'onsite' ? 'unavailable' : 'confirmed',
     });
-    setDraft(EMPTY as Draft);
-    setStatus('published');
+    if (ok) setDraft(EMPTY as Draft);
+    setStatus(ok ? 'published' : 'failed');
   };
 
   const select = (id: string, label: TrText, value: string, options: [string, string][], onChange: (value: string) => void) => (
@@ -74,7 +80,7 @@ export default function OfferForm({ lang, company, onPublish }: { lang: Lang; co
     .sort((a, b) => a[1].localeCompare(b[1], lang));
 
   return (
-    <form className="panel" onSubmit={submit} style={{ display: 'grid', gap: '1rem' }}>
+    <form className="panel" onSubmit={(event) => void submit(event)} style={{ display: 'grid', gap: '1rem' }}>
       <div>
         <h2 className="section-title" style={{ margin: 0 }}>{t(lang, { fr: 'Fiche d’offre unifiée', ar: 'بطاقة عرض العمل الموحدة', en: 'Unified job sheet' })}</h2>
         <p className="rights-meta">{t(lang, {
@@ -110,11 +116,11 @@ export default function OfferForm({ lang, company, onPublish }: { lang: Lang; co
         {select('off-level', { fr: 'Niveau demandé', ar: 'المستوى المطلوب', en: 'Level required' }, draft.diploma, DIPLOMAS.map((key) => [key, t(lang, EDUCATION_LEVELS[key])]), (v) => patch({ diploma: v as Draft['diploma'] }))}
         <div>
           <label className="field-label" htmlFor="off-sal">{t(lang, { fr: 'Salaire par mois (DH)', ar: 'الأجر الشهري (درهم)', en: 'Monthly pay (MAD)' })}</label>
-          <input id="off-sal" type="number" min={1} step={1} required className="input-text" value={draft.salary} onChange={(e) => patch({ salary: e.target.value })} />
+          <input id="off-sal" type="number" min={1} max={1000000} step={1} required className="input-text" value={draft.salary} onChange={(e) => patch({ salary: e.target.value })} />
         </div>
         <div>
           <label className="field-label" htmlFor="off-posts">{t(lang, { fr: 'Nombre de postes', ar: 'عدد المناصب', en: 'Openings' })}</label>
-          <input id="off-posts" type="number" min={1} step={1} required className="input-text" value={draft.posts} onChange={(e) => patch({ posts: e.target.value })} />
+          <input id="off-posts" type="number" min={1} max={10000} step={1} required className="input-text" value={draft.posts} onChange={(e) => patch({ posts: e.target.value })} />
         </div>
       </div>
       <fieldset className="plain-fieldset">
@@ -129,7 +135,7 @@ export default function OfferForm({ lang, company, onPublish }: { lang: Lang; co
           {ACCESS.map(([field, label]) => select(field, label, draft[field], labels(ANSWERS), (v) => patch({ [field]: v })))}
         </div>
       </fieldset>
-      <button type="submit" className="btn-primary">
+      <button type="submit" className="btn-primary" disabled={status === 'busy'}>
         <Plus size={16} aria-hidden="true" />
         {t(lang, { fr: 'Publier pour les candidats', ar: 'نشر العرض للمترشحين', en: 'Publish for candidates' })}
       </button>
@@ -138,7 +144,16 @@ export default function OfferForm({ lang, company, onPublish }: { lang: Lang; co
         ar: 'تنقص إجابة: اكتب العنوان والمهام، ثم اختر نوع إعاقة واحدًا ومهارة واحدة على الأقل.',
         en: 'An answer is missing: write the title and tasks, then tick at least one type of disability and one skill.',
       })}</p>}
-      {status === 'published' && <div className="feedback-banner" role="status">{t(lang, {
+      {status === 'failed' && <p role="alert" className="caveat-note warn" style={{ margin: 0 }}>{t(lang, {
+        fr: 'L’offre n’a pas été publiée. Vos réponses sont toujours là : vérifiez votre connexion et réessayez.',
+        ar: 'لم يُنشر العرض. أجوبتكم ما زالت هنا: تحققوا من الاتصال وأعيدوا المحاولة.',
+        en: 'The job was not published. Your answers are still here: check your connection and try again.',
+      })}</p>}
+      {status === 'published' && <div className="feedback-banner" role="status">{t(lang, online ? {
+        fr: 'Offre publiée ! Tout le monde peut la voir dans « Trouver un emploi ».',
+        ar: 'تم نشر العرض! يمكن للجميع رؤيته في صفحة «إيجاد عمل».',
+        en: 'Job published! Everyone can see it under “Find a job”.',
+      } : {
         fr: 'Offre publiée ! Elle apparaît dans la rubrique « Offres » des candidats, sur cet appareil.',
         ar: 'تم نشر العرض! يظهر الآن في قسم «الفرص» لدى المترشحين على هذا الجهاز.',
         en: 'Offer published! It now appears in the candidates’ Jobs section on this device.',

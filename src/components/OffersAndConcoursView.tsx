@@ -14,6 +14,7 @@ import { UI, t } from '../i18n';
 interface OffersAndConcoursViewProps {
   lang: Lang;
   offers: PublishedOffer[];
+  offersFailed?: boolean;
   concours: ConcoursData;
   myPassport?: SharedPassport;
   query?: string;
@@ -24,6 +25,7 @@ interface OffersAndConcoursViewProps {
 export default function OffersAndConcoursView({
   lang,
   offers,
+  offersFailed,
   concours,
   myPassport,
   query,
@@ -79,9 +81,9 @@ export default function OffersAndConcoursView({
   });
 
   const subtitle = t(lang, {
-    fr: 'Explorez les offres de démonstration. Les anciens concours publics sont dans les archives.',
-    ar: 'تصفّح العروض التجريبية. تجد المباريات العمومية السابقة في الأرشيف.',
-    en: 'Explore demo jobs. Past public competitions are in the archive.',
+    fr: 'Offres des entreprises et exemples de démonstration. Les anciens concours publics sont dans les archives.',
+    ar: 'عروض الشركات مع أمثلة تجريبية. تجد المباريات العمومية السابقة في الأرشيف.',
+    en: 'Jobs from companies, plus demo examples. Past public competitions are in the archive.',
   });
 
   return (
@@ -166,8 +168,9 @@ export default function OffersAndConcoursView({
       {section === 'partners' && (
         <div style={{ marginBottom: '1.75rem' }}>
           <h2 className="section-title" aria-live="polite">
-            {t(lang, { fr: `Offres de démonstration (${filteredOffers.length})`, ar: `عروض تجريبية (${filteredOffers.length})`, en: `Demo jobs (${filteredOffers.length})` })}
+            {t(lang, { fr: `Offres (${filteredOffers.length})`, ar: `العروض (${filteredOffers.length})`, en: `Jobs (${filteredOffers.length})` })}
           </h2>
+          {offersFailed && <p className="caveat-note warn" role="status">{t(lang, { fr: 'Les offres des entreprises n’ont pas pu être chargées. Seuls les exemples sont affichés.', ar: 'تعذّر تحميل عروض الشركات. تظهر الأمثلة التجريبية فقط.', en: 'Company jobs could not be loaded. Only examples are shown.' })}</p>}
           <div style={{ display: 'grid', gap: '1rem' }}>
             {filteredOffers.map(({ offer, matchPct }) => {
               const applied = appliedOfferIds.includes(offer.id);
@@ -189,7 +192,7 @@ export default function OffersAndConcoursView({
                   </div>
 
                   <p className="rights-meta">
-                    {t(lang, { fr: 'Source : espace employeur (démonstration)', ar: 'المصدر: فضاء المشغّل (تجريبي)', en: 'Source: employer workspace (demo)' })}
+                    {offer.online ? t(lang, { fr: 'Publiée par l’entreprise', ar: 'نشرته الشركة', en: 'Posted by the company' }) : t(lang, { fr: 'Source : espace employeur (démonstration)', ar: 'المصدر: فضاء المشغّل (تجريبي)', en: 'Source: employer workspace (demo)' })}
                     {offer.createdAt && Number.isFinite(Date.parse(offer.createdAt)) && <> · <time dateTime={offer.createdAt}>{new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : lang, { dateStyle: 'medium' }).format(new Date(offer.createdAt))}</time></>}
                   </p>
                   <OfferSheet lang={lang} offer={offer} />
@@ -201,7 +204,13 @@ export default function OffersAndConcoursView({
 
                   <div className="divider-top" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                     <span className="rights-meta">
-                      {applied
+                      {offer.online
+                        ? t(lang, {
+                            fr: 'Garder une offre ne prévient pas l’entreprise. Elle peut vous contacter si votre profil est visible par les entreprises.',
+                            ar: 'حفظ العرض لا يُشعر الشركة. يمكنها التواصل معك إذا كان ملفك ظاهرًا للشركات.',
+                            en: 'Saving a job does not notify the company. It can contact you if your profile is visible to companies.',
+                          })
+                        : applied
                         ? t(lang, {
                             fr: 'Candidature enregistrée (démonstration : aucune entreprise réelle n’est contactée).',
                             ar: 'تم تسجيل ترشيحك (نسخة تجريبية: لا يتم الاتصال بأي شركة حقيقية).',
@@ -228,12 +237,12 @@ export default function OffersAndConcoursView({
                       {applied ? (
                         <>
                           <CheckCircle2 size={16} aria-hidden="true" />
-                          {t(lang, { fr: 'Candidature enregistrée', ar: 'تم تسجيل الترشيح', en: 'Application saved' })}
+                          {offer.online ? t(lang, { fr: 'Offre gardée', ar: 'تم حفظ العرض', en: 'Job saved' }) : t(lang, { fr: 'Candidature enregistrée', ar: 'تم تسجيل الترشيح', en: 'Application saved' })}
                         </>
                       ) : (
                         <>
                           <Send size={15} aria-hidden="true" />
-                          {t(lang, { fr: 'Postuler avec mon profil', ar: 'ترشّح بملفي', en: 'Apply with my profile' })}
+                          {offer.online ? t(lang, { fr: 'Garder cette offre', ar: 'احفظ هذا العرض', en: 'Save this job' }) : t(lang, { fr: 'Postuler avec mon profil', ar: 'ترشّح بملفي', en: 'Apply with my profile' })}
                         </>
                       )}
                     </button>}

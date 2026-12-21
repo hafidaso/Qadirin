@@ -2,6 +2,7 @@ import { lazy, useEffect, useState } from 'react';
 import { ALL_SKILLS, NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 import { EDUCATION_LEVELS, LANGUAGES, WORK_MODES } from '../data/profileOptions';
 import { regionalStats } from '../data/qadirinData';
+import CompanyOffers from './CompanyOffers';
 import ContactCandidate from './ContactCandidate';
 import { supabase } from '../utils/supabase';
 import { t, type TrText } from '../i18n';
@@ -42,10 +43,11 @@ type Row = Record<string, unknown>;
 const text = (v: unknown) => (typeof v === 'string' ? v : '');
 const has = (v: unknown, id: string) => Array.isArray(v) && v.includes(id);
 
-export default function OrganisationView({ lang, account, onSpeak }: { lang: Lang; account: Account; onSpeak: (text: string) => void }) {
+export default function OrganisationView({ lang, account, onOffersChanged, onSpeak }: { lang: Lang; account: Account; onOffersChanged: () => void; onSpeak: (text: string) => void }) {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [tab, setTab] = useState<'people' | 'offers'>('people');
   const { role, approved } = account;
 
   useEffect(() => {
@@ -164,14 +166,20 @@ export default function OrganisationView({ lang, account, onSpeak }: { lang: Lan
 
   return (
     <section aria-labelledby="org-h">
+      {role === 'employer' && (
+        <div className="seg-group-light role-actions" role="group" aria-label={t(lang, { fr: 'Outils employeur', ar: 'أدوات المشغّل', en: 'Hiring tools' })}>
+          <button type="button" className="seg-btn" aria-pressed={tab === 'people'} onClick={() => setTab('people')}>{t(lang, TITLES.employer.title)}</button>
+          <button type="button" className="seg-btn" aria-pressed={tab === 'offers'} onClick={() => setTab('offers')}>{t(lang, { fr: 'Mes offres', ar: 'عروض العمل', en: 'My jobs' })}</button>
+        </div>
+      )}
       <div className="view-head">
         <div>
-          <h1 id="org-h">{t(lang, title)}</h1>
-          <p>{t(lang, intro)}</p>
+          <h1 id="org-h">{tab === 'offers' ? t(lang, { fr: 'Mes offres d’emploi', ar: 'عروض العمل الخاصة بنا', en: 'My job offers' }) : t(lang, title)}</h1>
+          {tab === 'people' && <p>{t(lang, intro)}</p>}
         </div>
       </div>
 
-      {content}
+      {tab === 'offers' ? <CompanyOffers lang={lang} company={account.org_name} onChanged={onOffersChanged} /> : content}
     </section>
   );
 }

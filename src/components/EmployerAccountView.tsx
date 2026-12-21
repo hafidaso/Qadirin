@@ -233,7 +233,7 @@ export default function EmployerAccountView({
 
       {subTab === 'publish' && (
         <div className="split-grid">
-          <OfferForm lang={lang} company="Atlas Solidaire Services (démo)" onPublish={onPublishOffer} />
+          <OfferForm lang={lang} company="Atlas Solidaire Services (démo)" onPublish={(offer) => { onPublishOffer(offer); return true; }} />
 
           <div className="panel">
             <h2 className="section-title">{t(lang, { fr: `Offres actives (${offers.length})`, ar: `العروض النشطة (${offers.length})`, en: `Active offers (${offers.length})` })}</h2>

@@ -28,7 +28,11 @@ export default function WorkplaceAccessibility({ lang, offer }: { lang: Lang; of
 
   return <details className="workplace-access">
     <summary>{t(lang, { fr: 'Accessibilité du poste', ar: 'ولوجية مكان العمل', en: 'Workplace accessibility' })}</summary>
-    <p>{t(lang, {
+    <p>{t(lang, offer.online ? {
+      fr: 'Informations déclarées par l’entreprise. Qadirin ne les a pas vérifiées sur place.',
+      ar: 'هذه المعلومات صرّحت بها الشركة، ولم تتحقق منها قادرين في المكان.',
+      en: 'Information declared by the company. Qadirin has not checked it on site.',
+    } : {
       fr: 'Informations déclarées dans l’offre de démonstration. Les mentions « Confirmé » reflètent la déclaration de l’employeur dans le scénario.',
       ar: 'المعلومات مأخوذة من العرض التجريبي. وتعكس حالة «مؤكد» تصريح المشغّل في السيناريو.',
       en: 'Information comes from the demo listing. “Confirmed” reflects what the employer declared in the scenario.',

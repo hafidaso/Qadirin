@@ -288,6 +288,7 @@ export interface PublishedOffer {
   accessOnboarding: OfferAccess;
   createdAt: string;
   isDemo?: boolean;
+  online?: boolean; // from the shared database, published by a checked company
 }
 
 // A real account, as stored in the database (supabase/migrations).
