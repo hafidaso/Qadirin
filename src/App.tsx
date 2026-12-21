@@ -505,7 +505,7 @@ export default function App() {
           ) : publicRoute.login || publicRoute.account || publicRoute.organisation ? (
             <LoginView
               key={publicRoute.query}
-              initialGroup={routeQuery.has('espace') ? 'organisation' : null}
+              forEmployer={routeQuery.has('espace')}
               lang={lang}
               hasProfile={Boolean(ownPassport)}
               accountEmail={session.email}

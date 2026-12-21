@@ -19,3 +19,8 @@ test('only open youth centres are proposed, and the first region has the most ga
   expect(first.code).toBe('TTA');
   expect(others.every((r) => r.uncovered.length < first.uncovered.length)).toBe(true);
 });
+
+test('regional estimates add up to the national census figure', () => {
+  const total = regionGaps().reduce((sum, r) => sum + r.people, 0);
+  expect(Math.abs(total / 1_734_000 - 1)).toBeLessThan(0.02);
+});

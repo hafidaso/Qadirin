@@ -3,7 +3,7 @@ import { Volume2 } from 'lucide-react';
 import { allStructures, qadirinSummary } from '../data/qadirinData';
 import type { Lang } from '../types';
 import { UI, t } from '../i18n';
-import { regionGaps } from '../utils/coverage';
+import { CENSUS_REPORT, regionGaps } from '../utils/coverage';
 
 interface MinisterialProject {
   id: string;
@@ -27,9 +27,9 @@ const MINISTERIAL_PROJECTS: MinisterialProject[] = [
     },
     lead: { fr: 'MSISF · MJCC · Région TTA', ar: 'التضامن · الشباب · جهة طنجة-تطوان', en: 'MSISF · MJCC · Region TTA' },
     trigger: {
-      fr: '6 provinces sur 8 sans COAPH ; 2 COAPH pour 439\u00A0007 salariés CNSS (219\u00A0504/centre) + 25/92 MJCC signalées arrêtées/non ouvertes (27 %).',
-      ar: '6 أقاليم من 8 بلا مركز COAPH؛ مركزان فقط لـ \u2066439\u00A0007\u2069 أجير (\u2066219\u00A0504\u2069/مركز) + \u206625/92\u2069 دار شباب متوقفة أو غير مفتوحة (\u206627%\u2069).',
-      en: '6 of 8 provinces have no COAPH; only 2 COAPH for 439,007 CNSS employees (219,504/center) + 25/92 MJCC flagged inactive (27%).',
+      fr: '6 provinces sur 8 sans COAPH ; 2 COAPH pour environ 197\u00A0000 personnes en situation de handicap + 25/92 MJCC signalées arrêtées/non ouvertes (27 %).',
+      ar: '6 أقاليم من 8 بلا مركز COAPH؛ مركزان فقط لحوالي \u2066197\u00A0000\u2069 شخص في وضعية إعاقة + \u206625/92\u2069 دار شباب متوقفة أو غير مفتوحة (\u206627%\u2069).',
+      en: '6 of 8 provinces have no COAPH; only 2 COAPH for about 197,000 people with disabilities + 25/92 MJCC flagged inactive (27%).',
     },
     action: {
       fr: 'Première étape : ouvrir 3 nouveaux points COAPH (Tanger, Al Hoceïma, Chefchaouen) et intégrer la norme Loi 10-03 aux 25 MJCC en travaux.',
@@ -172,8 +172,9 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
   const name = (place: { nameAr: string; nameFr: string }) => (lang === 'ar' ? place.nameAr : place.nameFr);
   const region = REGIONS.find((r) => r.code === regionCode) ?? REGIONS[0];
   const desks = region.uncovered.length;
-  const perCentre = region.employeesPerCoaph ?? 0;
-  const perCentreAfter = Math.round(region.cnssEmployees2022 / (region.coaphCount + desks));
+  // Estimates, so rounded: hundreds per centre, thousands per region.
+  const perCentre = (r: typeof region, centres = r.coaphCount) => number.format(Math.round(r.people / centres / 100) * 100);
+  const people = (r: typeof region) => number.format(Math.round(r.people / 1000) * 1000);
   const worst = REGIONS[0];
 
   const heading = t(lang, { fr: 'Décider en 3 questions', ar: 'القرار في 3 أسئلة', en: 'Decide in 3 questions' });
@@ -231,16 +232,16 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
       <section className="panel decision" aria-labelledby="q-where">
         <h2 id="q-where">{t(lang, { fr: '1. Où sont les manques ?', ar: '1. أين النقص؟', en: '1. Where are the gaps?' })}</h2>
         <p>{t(lang, {
-          fr: 'Nombre de salariés par centre COAPH. Plus la barre est longue, plus le manque est grand. Choisissez une région pour voir ses provinces.',
-          ar: 'عدد الأجراء لكل مركز COAPH. كلما طال الشريط، زاد النقص. اختر جهة لترى أقاليمها.',
-          en: 'Employees per COAPH centre. The longer the bar, the bigger the gap. Choose a region to see its provinces.',
+          fr: 'Personnes en situation de handicap pour un centre COAPH (estimation). Plus la barre est longue, plus le manque est grand. Choisissez une région pour voir ses provinces.',
+          ar: 'عدد الأشخاص في وضعية إعاقة لكل مركز COAPH (تقدير). كلما طال الشريط، زاد النقص. اختر جهة لترى أقاليمها.',
+          en: 'People with disabilities per COAPH centre (estimate). The longer the bar, the bigger the gap. Choose a region to see its provinces.',
         })}</p>
         <div className="region-bars" role="group" aria-label={t(lang, { fr: 'Régions', ar: 'الجهات', en: 'Regions' })}>
           {REGIONS.map((r) => (
             <button key={r.code} type="button" aria-pressed={r.code === region.code} onClick={() => setRegionCode(r.code)}>
               <span className="region-name">{name(r)}</span>
-              <span className="region-track" aria-hidden="true"><span style={{ inlineSize: `${((r.employeesPerCoaph ?? 0) / (worst.employeesPerCoaph ?? 1)) * 100}%` }} /></span>
-              <span className="region-value tabular">{number.format(r.employeesPerCoaph ?? 0)}</span>
+              <span className="region-track" aria-hidden="true"><span style={{ inlineSize: `${(r.peoplePerCentre / worst.peoplePerCentre) * 100}%` }} /></span>
+              <span className="region-value tabular">{perCentre(r)}</span>
               <span className="region-gap">{r.uncovered.length > 0 && t(lang, {
                 fr: `Sans centre : ${r.uncovered.length}`,
                 ar: `أقاليم بلا مركز: ${r.uncovered.length}`,
@@ -255,9 +256,9 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
           {desks > 0 ? (
             <>
               <p>{t(lang, {
-                fr: `Centres COAPH : ${region.coaphCount} aujourd’hui, ${region.coaphCount + desks} avec un point dans chaque province. Salariés par centre : ${number.format(perCentre)} aujourd’hui, ${number.format(perCentreAfter)} après.`,
-                ar: `عدد المراكز: ${region.coaphCount} اليوم، و${region.coaphCount + desks} بعد فتح شباك في كل إقليم. الأجراء لكل مركز: ${number.format(perCentre)} اليوم، و${number.format(perCentreAfter)} بعد ذلك.`,
-                en: `COAPH centres: ${region.coaphCount} today, ${region.coaphCount + desks} with a desk in every province. Employees per centre: ${number.format(perCentre)} today, ${number.format(perCentreAfter)} after.`,
+                fr: `Environ ${people(region)} personnes en situation de handicap. Centres COAPH : ${region.coaphCount} aujourd’hui, ${region.coaphCount + desks} avec un point dans chaque province. Personnes par centre : ${perCentre(region)} aujourd’hui, ${perCentre(region, region.coaphCount + desks)} après.`,
+                ar: `حوالي ${people(region)} شخص في وضعية إعاقة. عدد المراكز: ${region.coaphCount} اليوم، و${region.coaphCount + desks} بعد فتح شباك في كل إقليم. عدد الأشخاص لكل مركز: ${perCentre(region)} اليوم، و${perCentre(region, region.coaphCount + desks)} بعد ذلك.`,
+                en: `About ${people(region)} people with disabilities. COAPH centres: ${region.coaphCount} today, ${region.coaphCount + desks} with a desk in every province. People per centre: ${perCentre(region)} today, ${perCentre(region, region.coaphCount + desks)} after.`,
               })}</p>
               <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Provinces sans centre', ar: 'أقاليم بلا مركز', en: 'Provinces without a centre' })}>
                 <table className="data-table">
@@ -289,16 +290,16 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
             </>
           ) : (
             <p>{t(lang, {
-              fr: `Aucune province sans centre dans les fichiers. Avec ${region.coaphCount} centres et ${number.format(perCentre)} salariés par centre, la question est de renforcer les centres existants.`,
-              ar: `لا يظهر في الملفات أي إقليم بلا مركز. عدد المراكز ${region.coaphCount}، ولكل مركز ${number.format(perCentre)} أجير. السؤال هنا هو تقوية المراكز الموجودة.`,
-              en: `The files show no province without a centre. With ${region.coaphCount} centres and ${number.format(perCentre)} employees per centre, the question is how to strengthen existing centres.`,
+              fr: `Aucune province sans centre dans les fichiers. Avec ${region.coaphCount} centres et environ ${perCentre(region)} personnes par centre, la question est de renforcer les centres existants.`,
+              ar: `لا يظهر في الملفات أي إقليم بلا مركز. عدد المراكز ${region.coaphCount}، ولكل مركز حوالي ${perCentre(region)} شخص. السؤال هنا هو تقوية المراكز الموجودة.`,
+              en: `The files show no province without a centre. With ${region.coaphCount} centres and about ${perCentre(region)} people per centre, the question is how to strengthen existing centres.`,
             })}</p>
           )}
         </div>
         <p className="rights-meta">{t(lang, {
-          fr: 'Sources data.gov.ma : COAPH (2024), maisons de jeunes (2024), CNSS (2022). Le nombre de salariés sert à comparer les régions ; il ne compte pas les personnes en situation de handicap.',
-          ar: 'المصادر على data.gov.ma: مراكز COAPH (2024) ودور الشباب (2024) والضمان الاجتماعي (2022). عدد الأجراء للمقارنة بين الجهات، ولا يمثل عدد الأشخاص في وضعية إعاقة.',
-          en: 'Sources on data.gov.ma: COAPH (2024), youth centres (2024), CNSS (2022). Employee numbers help compare regions; they do not count people with disabilities.',
+          fr: 'Sources : COAPH et maisons de jeunes (data.gov.ma, 2024), recensement 2024 (HCP). Estimation : population de la région × taux de handicap de la région.',
+          ar: 'المصادر: مراكز COAPH ودور الشباب (data.gov.ma، 2024) وإحصاء 2024 (المندوبية السامية للتخطيط). طريقة التقدير: سكان الجهة × نسبة الإعاقة في الجهة.',
+          en: 'Sources: COAPH and youth centres (data.gov.ma, 2024), 2024 census (HCP). Estimate: population of the region × disability rate of the region.',
         })}</p>
       </section>
 
@@ -309,11 +310,32 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
           <li>{t(lang, { fr: `${number.format(rgph2024.employedPct)} % ont un emploi.`, ar: `${number.format(rgph2024.employedPct)}% لديهم عمل.`, en: `${number.format(rgph2024.employedPct)}% have a job.` })}</li>
           <li>{t(lang, { fr: `${number.format(rgph2024.noSchoolPct)} % n’ont aucun niveau scolaire.`, ar: `${number.format(rgph2024.noSchoolPct)}% بدون أي مستوى دراسي.`, en: `${number.format(rgph2024.noSchoolPct)}% have no schooling.` })}</li>
         </ul>
+        <details>
+          <summary>{t(lang, { fr: 'Voir les 12 régions', ar: 'عرض الجهات الـ12', en: 'See the 12 regions' })}</summary>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>{t(lang, { fr: 'Région', ar: 'الجهة', en: 'Region' })}</th>
+                <th>{t(lang, { fr: 'Personnes (estimation)', ar: 'عدد الأشخاص (تقدير)', en: 'People (estimate)' })}</th>
+                <th>{t(lang, { fr: 'Part des habitants', ar: 'النسبة من السكان', en: 'Share of residents' })}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...REGIONS].sort((x, y) => y.people - x.people).map((r) => (
+                <tr key={r.code}>
+                  <th scope="row">{name(r)}</th>
+                  <td className="tabular">{people(r)}</td>
+                  <td className="tabular">{number.format(r.prevalence)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
         <p className="rights-meta">{t(lang, {
-          fr: 'Source : recensement 2024 (RGPH), chiffres nationaux. Ce nombre par région n’est pas dans les fichiers utilisés ici.',
-          ar: 'المصدر: إحصاء 2024، أرقام وطنية. العدد حسب الجهات غير موجود في الملفات المستعملة هنا.',
-          en: 'Source: 2024 census (RGPH), national figures. The files used here do not give this number by region.',
-        })}</p>
+          fr: 'Source : recensement 2024. Les taux par région sont officiels ; le nombre de personnes par région est notre calcul.',
+          ar: 'المصدر: إحصاء 2024. النسب حسب الجهة رسمية، أما عدد الأشخاص حسب الجهة فهو من حسابنا.',
+          en: 'Source: 2024 census. Rates by region are official; the number of people by region is our calculation.',
+        })} <a href={CENSUS_REPORT} target="_blank" rel="noreferrer">{t(lang, { fr: 'Rapport du HCP', ar: 'تقرير المندوبية السامية للتخطيط', en: 'HCP report' })}<span className="sr-only"> {t(lang, { fr: '(nouvel onglet)', ar: '(نافذة جديدة)', en: '(new tab)' })}</span></a></p>
         {children}
       </section>
 

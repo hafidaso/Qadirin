@@ -2,6 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import { allStructures, metadata, qadirinSummary } from '../data/qadirinData';
 import { t, type TrText } from '../i18n';
 import type { Lang } from '../types';
+import { CENSUS_REPORT } from '../utils/coverage';
 
 const PUBLISHERS: Record<string, TrText> = {
   MSISF: { fr: 'Ministère de la Solidarité', ar: 'وزارة التضامن', en: 'Ministry of Solidarity' },
@@ -43,9 +44,9 @@ const USES: Record<string, TrText> = {
     en: `${counts.demarches} procedures explained in “My rights”.`,
   },
   cnss: {
-    fr: 'Le nombre de salariés par région, pour comparer les besoins dans l’espace du ministère.',
-    ar: 'عدد الأجراء في كل جهة، لمقارنة الحاجيات في فضاء الوزارة.',
-    en: 'The number of employees in each region, to compare needs in the ministry workspace.',
+    fr: 'Le nombre de salariés par région et par secteur, pour choisir les métiers à viser.',
+    ar: 'عدد الأجراء حسب الجهة والقطاع، لاختيار المهن المستهدفة.',
+    en: 'The number of employees by region and sector, to choose which jobs to target.',
   },
   'guide-access': {
     fr: 'Les règles d’accessibilité qui aident les entreprises à adapter un poste.',
@@ -109,7 +110,7 @@ export default function SourcesView({ lang }: { lang: Lang }) {
           fr: 'Les chiffres sur le handicap et l’emploi viennent du recensement 2024 (RGPH), et non de ces fichiers.',
           ar: 'أرقام الإعاقة والشغل مصدرها إحصاء 2024 وليس هذه الملفات.',
           en: 'Disability and employment figures come from the 2024 census (RGPH), not from these files.',
-        })}</li>
+        })} <a href={CENSUS_REPORT} target="_blank" rel="noreferrer">{t(lang, { fr: 'Rapport du HCP', ar: 'تقرير المندوبية السامية للتخطيط', en: 'HCP report' })}<span className="sr-only"> {t(lang, { fr: '(nouvel onglet)', ar: '(نافذة جديدة)', en: '(new tab)' })}</span></a></li>
         <li>{t(lang, {
           fr: 'Ces fichiers sont copiés dans l’application. Ils ne se mettent pas à jour automatiquement.',
           ar: 'هذه الملفات منسوخة داخل التطبيق، ولا تتحدث تلقائيًا.',

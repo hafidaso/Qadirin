@@ -18,6 +18,15 @@ const FRENCH_NAMES: Record<string, string> = {
   'الحاجب': 'El Hajeb', 'صفرو': 'Sefrou', 'ميدلت': 'Midelt',
 };
 
+// HCP, 2024 census: legal population by region (hcp.ma/file/242227, table 2) and
+// disability prevalence in % (hcp.ma/file/247343, March 2026, table 7).
+const CENSUS: Record<string, [population: number, prevalence: number]> = {
+  TTA: [4030222, 4.9], ORI: [2294665, 5.9], FMK: [4467911, 5.8], RSK: [5132639, 4.4],
+  BMK: [2525801, 5.2], CAS: [7688967, 4.1], MSF: [4892393, 4.8], DRT: [1655623, 4.8],
+  SMS: [3020431, 4.5], GON: [448685, 4.6], LSH: [451028, 3.0], DOD: [219965, 2.2],
+};
+export const CENSUS_REPORT = 'https://www.hcp.ma/file/247343';
+
 export interface UncoveredProvince {
   nameAr: string;
   nameFr: string;
@@ -29,6 +38,11 @@ export interface UncoveredProvince {
 
 export interface RegionGap extends RegionStat {
   uncovered: UncoveredProvince[];
+  /** % of residents with a disability. */
+  prevalence: number;
+  /** Our estimate: population × prevalence. The census report gives no count by region. */
+  people: number;
+  peoplePerCentre: number;
 }
 
 /** Crosses two data.gov.ma files: provinces that have youth centres but no COAPH centre. */
@@ -50,10 +64,14 @@ export function uncoveredProvinces(structures: Structure[] = allStructures): Unc
     .sort((a, b) => b.hosts.length - a.hosts.length);
 }
 
-/** Every region with its uncovered provinces, most employees per centre first. */
+/** Every region with its uncovered provinces, most people with disabilities per centre first. */
 export function regionGaps(): RegionGap[] {
   const uncovered = uncoveredProvinces();
   return regionalStats.regions
-    .map((r) => ({ ...r, uncovered: uncovered.filter((p) => p.regionCode === r.code) }))
-    .sort((a, b) => (b.employeesPerCoaph ?? 0) - (a.employeesPerCoaph ?? 0));
+    .map((r) => {
+      const [population, prevalence] = CENSUS[r.code];
+      const people = Math.round((population * prevalence) / 100);
+      return { ...r, uncovered: uncovered.filter((p) => p.regionCode === r.code), prevalence, people, peoplePerCentre: people / r.coaphCount };
+    })
+    .sort((a, b) => b.peoplePerCentre - a.peoplePerCentre);
 }

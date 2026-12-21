@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LogIn } from 'lucide-react';
 import { regionalStats } from '../data/qadirinData';
 import { supabase } from '../utils/supabase';
@@ -9,7 +9,7 @@ type Mode = 'signin' | 'signup' | 'forgot' | 'newPassword';
 
 interface AuthFormProps {
   lang: Lang;
-  kind: 'person' | 'organisation';
+  forEmployer?: boolean;
   recovering?: boolean;
   onDone: () => void;
 }
@@ -38,18 +38,27 @@ function errorText(code: string | undefined): TrText {
   }
 }
 
-export default function AuthForm({ lang, kind, recovering = false, onDone }: AuthFormProps) {
+export default function AuthForm({ lang, forEmployer = false, recovering = false, onDone }: AuthFormProps) {
   const [mode, setMode] = useState<Mode>(recovering ? 'newPassword' : 'signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState('employer');
+  const [role, setRole] = useState(forEmployer ? 'employer' : 'person');
   const [orgName, setOrgName] = useState('');
   const [region, setRegion] = useState('');
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TrText | null>(null);
   const [notice, setNotice] = useState<TrText | null>(null);
+
+  const title = useRef<HTMLHeadingElement>(null);
+  const firstMode = useRef(mode);
+
+  // The page changes under the button that was pressed: start again from its title.
+  useEffect(() => {
+    if (mode !== firstMode.current) title.current?.focus();
+    firstMode.current = mode;
+  }, [mode]);
 
   const switchTo = (next: Mode) => {
     setMode(next);
@@ -76,7 +85,7 @@ export default function AuthForm({ lang, kind, recovering = false, onDone }: Aut
       failure = (await supabase.auth.resetPasswordForEmail(email, { redirectTo: emailRedirectTo })).error;
       if (!failure) setNotice({ fr: 'Si un compte existe avec cet e-mail, un lien vient d’être envoyé. Ouvrez-le sur cet appareil.', ar: 'إذا كان هناك حساب بهذا البريد، فقد أرسلنا إليه رابطًا. افتحه على هذا الجهاز.', en: 'If an account exists with this email, a link has been sent. Open it on this device.' });
     } else {
-      const data = kind === 'person' ? { role: 'person' } : { role, org_name: orgName.trim(), region_code: region };
+      const data = role === 'person' ? { role } : { role, org_name: orgName.trim(), region_code: region };
       const res = await supabase.auth.signUp({ email, password, options: { data, emailRedirectTo } });
       failure = res.error;
       done = Boolean(res.data.session);
@@ -92,36 +101,39 @@ export default function AuthForm({ lang, kind, recovering = false, onDone }: Aut
   const isNew = mode === 'signup' || mode === 'newPassword';
   const submitLabel: Record<Mode, TrText> = {
     signin: { fr: 'Se connecter', ar: 'دخول', en: 'Sign in' },
-    signup: kind === 'person' ? { fr: 'Créer mon compte', ar: 'إنشاء حسابي', en: 'Create my account' } : { fr: 'Demander un compte', ar: 'طلب حساب', en: 'Request an account' },
+    signup: role === 'person' ? { fr: 'Créer mon compte', ar: 'إنشاء حسابي', en: 'Create my account' } : { fr: 'Demander un compte', ar: 'طلب حساب', en: 'Request an account' },
     forgot: { fr: 'Recevoir un lien', ar: 'أرسل لي الرابط', en: 'Send me a link' },
     newPassword: { fr: 'Enregistrer le mot de passe', ar: 'حفظ كلمة المرور', en: 'Save password' },
   };
 
-  return (
-    <form className="panel form-stack" onSubmit={(e) => void submit(e)}>
-      {(mode === 'signin' || mode === 'signup') && (
-        <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Compte', ar: 'الحساب', en: 'Account' })}>
-          <button type="button" className="seg-btn" aria-pressed={mode === 'signin'} onClick={() => switchTo('signin')}>{t(lang, { fr: 'J’ai un compte', ar: 'لدي حساب', en: 'I have an account' })}</button>
-          <button type="button" className="seg-btn" aria-pressed={mode === 'signup'} onClick={() => switchTo('signup')}>{t(lang, { fr: 'Nouveau compte', ar: 'حساب جديد', en: 'New account' })}</button>
-        </div>
-      )}
-      {mode === 'forgot' && <h2 className="section-title" style={{ margin: 0 }}>{t(lang, { fr: 'Mot de passe oublié', ar: 'نسيت كلمة المرور', en: 'Forgotten password' })}</h2>}
-      {mode === 'newPassword' && <h2 className="section-title" style={{ margin: 0 }}>{t(lang, { fr: 'Choisir un nouveau mot de passe', ar: 'اختر كلمة مرور جديدة', en: 'Choose a new password' })}</h2>}
+  const titles: Record<Mode, TrText> = {
+    signin: { fr: 'Connexion', ar: 'تسجيل الدخول', en: 'Sign in' },
+    signup: { fr: 'Créer un compte', ar: 'إنشاء حساب', en: 'Create an account' },
+    forgot: { fr: 'Mot de passe oublié', ar: 'نسيت كلمة المرور', en: 'Forgotten password' },
+    newPassword: { fr: 'Choisir un nouveau mot de passe', ar: 'اختر كلمة مرور جديدة', en: 'Choose a new password' },
+  };
 
-      {mode === 'signup' && kind === 'organisation' && (
+  return (
+    <form className="panel form-stack login-form" onSubmit={(e) => void submit(e)}>
+      <h1 ref={title} tabIndex={-1}>{t(lang, titles[mode])}</h1>
+
+      {mode === 'signup' && (
         <>
           <div>
-            <label className="field-label" htmlFor="au-role">{t(lang, { fr: 'Type d’organisation', ar: 'نوع المؤسسة', en: 'Type of organisation' })}</label>
+            <label className="field-label" htmlFor="au-role">{t(lang, { fr: 'Ce compte est pour', ar: 'هذا الحساب لـ', en: 'This account is for' })}</label>
             <select id="au-role" className="input-select" value={role} onChange={(e) => setRole(e.target.value)}>
-              <option value="employer">{t(lang, { fr: 'Entreprise', ar: 'شركة', en: 'Company' })}</option>
-              <option value="association">{t(lang, { fr: 'Association ou centre COAPH', ar: 'جمعية أو مركز COAPH', en: 'Association or COAPH center' })}</option>
-              <option value="decider">{t(lang, { fr: 'Ministère ou administration', ar: 'وزارة أو إدارة', en: 'Ministry or public body' })}</option>
+              <option value="person">{t(lang, { fr: 'Une personne qui cherche un emploi', ar: 'شخص يبحث عن عمل', en: 'A person looking for work' })}</option>
+              <option value="employer">{t(lang, { fr: 'Une entreprise', ar: 'شركة', en: 'A company' })}</option>
+              <option value="association">{t(lang, { fr: 'Une association ou un centre COAPH', ar: 'جمعية أو مركز COAPH', en: 'An association or COAPH center' })}</option>
+              <option value="decider">{t(lang, { fr: 'Un ministère ou une administration', ar: 'وزارة أو إدارة', en: 'A ministry or public body' })}</option>
             </select>
           </div>
+          {role !== 'person' && (
           <div>
             <label className="field-label" htmlFor="au-org">{t(lang, { fr: 'Nom de l’organisation', ar: 'اسم المؤسسة', en: 'Organisation name' })}</label>
             <input id="au-org" className="input-text" autoComplete="organization" required pattern=".*\S.*" maxLength={120} value={orgName} onChange={(e) => setOrgName(e.target.value)} />
           </div>
+          )}
           {role === 'association' && (
             <div>
               <label className="field-label" htmlFor="au-region">{t(lang, { fr: 'Région', ar: 'الجهة', en: 'Region' })}</label>
@@ -155,7 +167,7 @@ export default function AuthForm({ lang, kind, recovering = false, onDone }: Aut
         </div>
       )}
 
-      {mode === 'signup' && kind === 'person' && (
+      {mode === 'signup' && role === 'person' && (
         <label className="check-row">
           <input type="checkbox" required checked={agreed} onChange={() => setAgreed((v) => !v)} />
           <div>
@@ -164,21 +176,28 @@ export default function AuthForm({ lang, kind, recovering = false, onDone }: Aut
           </div>
         </label>
       )}
-      {mode === 'signup' && kind === 'organisation' && (
+      {mode === 'signup' && role !== 'person' && (
         <p className="rights-meta">{t(lang, { fr: 'Nous vérifions chaque organisation avant d’ouvrir l’accès aux profils.', ar: 'نتحقق من كل مؤسسة قبل فتح الوصول إلى الملفات.', en: 'We check every organisation before giving access to profiles.' })}</p>
       )}
 
       {error && <p role="alert" style={{ margin: 0, color: 'var(--alert-fg)' }}>{t(lang, error)}</p>}
       {notice && <div className="feedback-banner" role="status">{t(lang, notice)}</div>}
 
-      <div className="landing-actions" style={{ marginTop: 0 }}>
-        <button type="submit" className="btn-primary" disabled={busy}>
-          <LogIn size={17} className="flip-rtl" aria-hidden="true" />
-          {busy ? t(lang, { fr: 'Un instant…', ar: 'لحظة…', en: 'One moment…' }) : t(lang, submitLabel[mode])}
-        </button>
-        {mode === 'signin' && <button type="button" className="btn-secondary" onClick={() => switchTo('forgot')}>{t(lang, { fr: 'Mot de passe oublié ?', ar: 'نسيت كلمة المرور؟', en: 'Forgot your password?' })}</button>}
-        {mode === 'forgot' && <button type="button" className="btn-secondary" onClick={() => switchTo('signin')}>{t(lang, { fr: 'Retour', ar: 'رجوع', en: 'Back' })}</button>}
-      </div>
+      <button type="submit" className="btn-primary" disabled={busy}>
+        <LogIn size={17} className="flip-rtl" aria-hidden="true" />
+        {busy ? t(lang, { fr: 'Un instant…', ar: 'لحظة…', en: 'One moment…' }) : t(lang, submitLabel[mode])}
+      </button>
+      {mode === 'signin' && (
+        <div className="login-links">
+          <button type="button" onClick={() => switchTo('signup')}>{t(lang, { fr: 'Créer un compte', ar: 'إنشاء حساب جديد', en: 'Create an account' })}</button>
+          <button type="button" onClick={() => switchTo('forgot')}>{t(lang, { fr: 'Mot de passe oublié ?', ar: 'نسيت كلمة المرور؟', en: 'Forgot your password?' })}</button>
+        </div>
+      )}
+      {(mode === 'signup' || mode === 'forgot') && (
+        <div className="login-links">
+          <button type="button" onClick={() => switchTo('signin')}>{t(lang, { fr: 'J’ai déjà un compte', ar: 'لدي حساب', en: 'I already have an account' })}</button>
+        </div>
+      )}
     </form>
   );
 }

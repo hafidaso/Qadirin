@@ -17,7 +17,7 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
   - `#/jeune/assistant` : **Assistant IA RAG** ancré strictement sur `data.gov.ma` + dictée et lecture vocale
 - **`#/employeur`** : Profils reçus (sans diagnostic médical), réponse en direct, atelier *Adapter un poste* (`Guide MATNUHPV / Loi 10-03`), **Audit & réécriture inclusive d'offre (IA)** et publication d'offres
 - **`#/association`** : Validation terrain des signalements (`déclaré` → `vérifié` en direct sur la carte) et couverture Drâa-Tafilalet
-- **`#/decideur`** : Décision proposée en tête, puis trois questions : où sont les manques (10 provinces sans COAPH, trouvées en croisant les fichiers COAPH et maisons de jeunes de data.gov.ma, `src/utils/coverage.ts`), combien de personnes (RGPH 2024), quel premier projet
+- **`#/decideur`** : Décision proposée en tête, puis trois questions : où sont les manques (10 provinces sans COAPH, trouvées en croisant les fichiers COAPH et maisons de jeunes de data.gov.ma, `src/utils/coverage.ts`), combien de personnes (RGPH 2024, estimation par région = population × taux de handicap du HCP), quel premier projet
 
 ## Accessibilité, langues & mode hors ligne
 

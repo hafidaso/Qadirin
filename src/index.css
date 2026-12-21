@@ -1454,42 +1454,6 @@ a.btn-primary:hover {
   font-size: var(--text-h1);
 }
 
-.login-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0 1.5rem;
-}
-
-.login-group {
-  display: grid;
-  gap: 0.75rem;
-  justify-items: start;
-  align-content: start;
-  padding: 1.35rem;
-  text-align: start;
-  font-size: var(--text-h2);
-  font-weight: 700;
-  line-height: 1.4;
-  background: var(--surface);
-  border: 2px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-}
-
-.login-group svg {
-  color: var(--accent);
-}
-
-.login-group:hover,
-.login-group[aria-pressed='true'] {
-  border-color: var(--accent);
-}
-
-.login-group[aria-pressed='true'] {
-  background: var(--accent-soft);
-}
-
 .login-list {
   margin: 0;
   padding: 0;
@@ -1498,10 +1462,6 @@ a.btn-primary:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
-}
-
-.login-list li + li {
-  border-top: 1px solid var(--border);
 }
 
 .login-entry {
@@ -1543,10 +1503,6 @@ a.btn-primary:hover {
 .login-entry-text span {
   font-size: var(--text-sm);
   color: var(--ink-muted);
-}
-
-.login-or {
-  margin: 1.75rem 0 0.75rem;
 }
 
 .show-password {

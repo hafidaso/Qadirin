@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"qadirin","runtimeExecutable":"env","runtimeArgs":["VITE_SUPABASE_URL=http://127.0.0.1:5299","VITE_SUPABASE_PUBLISHABLE_KEY=mock","npm","run","dev","--","--port","5199"],"port":5199},{"name":"mock","runtimeExecutable":"bun","runtimeArgs":["/private/tmp/claude-501/s/359872889814/scratchpad/mock/server.ts"],"port":5299}]}
