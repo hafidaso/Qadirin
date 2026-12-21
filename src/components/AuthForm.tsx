@@ -85,7 +85,7 @@ export default function AuthForm({ lang, forEmployer = false, recovering = false
       failure = (await supabase.auth.resetPasswordForEmail(email, { redirectTo: emailRedirectTo })).error;
       if (!failure) setNotice({ fr: 'Si un compte existe avec cet e-mail, un lien vient d’être envoyé. Ouvrez-le sur cet appareil.', ar: 'إذا كان هناك حساب بهذا البريد، فقد أرسلنا إليه رابطًا. افتحه على هذا الجهاز.', en: 'If an account exists with this email, a link has been sent. Open it on this device.' });
     } else {
-      const data = role === 'person' ? { role } : { role, org_name: orgName.trim(), region_code: region };
+      const data = role === 'person' ? { role } : { role, org_name: orgName.trim(), region_code: role === 'association' ? region : '' };
       const res = await supabase.auth.signUp({ email, password, options: { data, emailRedirectTo } });
       failure = res.error;
       done = Boolean(res.data.session);
