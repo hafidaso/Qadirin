@@ -33,7 +33,7 @@ export interface AdaptationRule {
   adaptedFr: string;
   adaptedAr: string;
   adaptedEn: string;
-  costTier: 'low' | 'medium' | 'structural';
+  costTier: keyof typeof EFFORT;
   legalRef: string;
 }
 
@@ -50,6 +50,13 @@ export interface JobTemplate {
   initialBarriers: NeedKey[];
   isSimulation: true;
 }
+
+/** We have no sourced prices, so a measure shows an effort level, never an amount. */
+export const EFFORT = {
+  low: { style: 'ok', label: { fr: 'Effort faible', ar: 'جهد بسيط', en: 'Low effort' } },
+  medium: { style: 'warn', label: { fr: 'Effort moyen', ar: 'جهد متوسط', en: 'Medium effort' } },
+  structural: { style: 'miss', label: { fr: 'Travaux', ar: 'أشغال', en: 'Building works' } },
+};
 
 export const NEED_OPTIONS: NeedOption[] = [
   {

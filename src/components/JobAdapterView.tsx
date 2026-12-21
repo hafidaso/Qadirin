@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Printer, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import {
   ADAPTATION_RULES,
+  EFFORT,
   JOB_TEMPLATES,
   NEED_OPTIONS,
   type AdaptationRule,
@@ -10,12 +11,6 @@ import {
 import type { Lang } from '../types';
 import { UI, t } from '../i18n';
 import Office3D from './Office3D';
-
-const EFFORT = {
-  low: { style: 'ok', label: { fr: 'Effort faible', ar: 'جهد بسيط', en: 'Low effort' } },
-  medium: { style: 'warn', label: { fr: 'Effort moyen', ar: 'جهد متوسط', en: 'Medium effort' } },
-  structural: { style: 'miss', label: { fr: 'Travaux', ar: 'أشغال', en: 'Building works' } },
-};
 
 interface JobAdapterViewProps {
   lang: Lang;
@@ -143,7 +138,10 @@ export default function JobAdapterView({ lang, onSpeak }: JobAdapterViewProps) {
 
           <div className="model-actions">
             {removed.length < proposedRules.length || !proposedRules.length ? (
-              <button type="button" className="btn-primary" disabled={!proposedRules.length} onClick={() => void adaptAll()}>
+              <button type="button" className="btn-primary" disabled={!proposedRules.length} onClick={(e) => {
+                e.currentTarget.closest('.office')?.firstElementChild?.scrollIntoView({ block: 'nearest' });
+                void adaptAll();
+              }}>
                 <Sparkles size={16} aria-hidden="true" />
                 {t(lang, { fr: 'Adapter cet environnement', ar: 'هيّئ بيئة العمل', en: 'Adapt this workplace' })}
               </button>
@@ -196,7 +194,7 @@ export default function JobAdapterView({ lang, onSpeak }: JobAdapterViewProps) {
       </div>
 
       <div className="print-only">
-        <h2>{t(lang, { fr: 'Plan d’action', ar: 'خطة العمل', en: 'Action plan' })} · {t(lang, job.title)} ({job.city})</h2>
+        <h2>{t(lang, { fr: 'Plan d’action', ar: 'خطة العمل', en: 'Action plan' })} · {t(lang, job.title)} · <bdi>{job.city}</bdi></h2>
         <table className="data-table">
           <thead>
             <tr>

@@ -1,17 +1,11 @@
 import { useState } from 'react';
 import { CircleCheck, CircleHelp, Copy, Wrench } from 'lucide-react';
-import { NEED_OPTIONS, skillLabel, type AdaptationRule, type NeedKey } from '../data/adaptationCatalog';
+import { EFFORT, NEED_OPTIONS, skillLabel, type AdaptationRule, type NeedKey } from '../data/adaptationCatalog';
 import { regionalStats } from '../data/qadirinData';
 import { UI, t } from '../i18n';
 import type { Lang, SharedPassport, StructureCategory } from '../types';
 import { readJobAd } from '../utils/claudeClient';
 import { buildPlan, helpNear, personOf, type Opportunity } from '../utils/opportunity';
-
-const EFFORT = {
-  low: { style: 'ok', label: { fr: 'Effort faible', ar: 'جهد بسيط', en: 'Low effort' } },
-  medium: { style: 'warn', label: { fr: 'Effort moyen', ar: 'جهد متوسط', en: 'Medium effort' } },
-  structural: { style: 'miss', label: { fr: 'Travaux', ar: 'أشغال', en: 'Building works' } },
-};
 
 /** What to change, what to ask and who can help, so that this person can take this job. */
 export function OpportunityPlan({ lang, job, passport }: { lang: Lang; job: Opportunity; passport?: SharedPassport }) {

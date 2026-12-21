@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { auditAndRewriteJobAd, type JobAuditResult } from '../utils/claudeClient';
 import type { Lang } from '../types';
+import { EFFORT } from '../data/adaptationCatalog';
 import { UI, t } from '../i18n';
 
 export default function EmployerAiRewriter({ lang }: { lang: Lang }) {
@@ -35,9 +36,9 @@ export default function EmployerAiRewriter({ lang }: { lang: Lang }) {
         </h2>
         <p className="rights-meta" style={{ margin: 0 }}>
           {t(lang, {
-            fr: 'Collez une offre classique : Claude identifie les barrières non essentielles, propose une version inclusive et estime les aménagements (Loi 10-03).',
-            ar: 'الصق أي إعلان عمل عادي: يكتشف Claude العوائق غير الضرورية، ويعيد كتابته بصيغة دامجة مع تقدير التهيئات (القانون 10-03).',
-            en: 'Paste any standard job ad: Claude flags unnecessary barriers, rewrites it inclusively, and suggests Law 10-03 adjustments.',
+            fr: 'Collez une offre classique : Claude identifie les barrières non essentielles, propose une version inclusive et indique l’effort de chaque aménagement (Loi 10-03).',
+            ar: 'الصق أي إعلان عمل عادي: يكتشف Claude العوائق غير الضرورية، ويعيد كتابته بصيغة دامجة مع بيان الجهد اللازم لكل تهيئة (القانون 10-03).',
+            en: 'Paste any standard job ad: Claude flags unnecessary barriers, rewrites it inclusively, and shows the effort of each adjustment (Law 10-03).',
           })}
         </p>
         <textarea className="input-text" rows={6} value={rawAd} onChange={(e) => setRawAd(e.target.value)} />
@@ -54,9 +55,9 @@ export default function EmployerAiRewriter({ lang }: { lang: Lang }) {
         {!result ? (
           <p className="rights-meta" style={{ margin: 0 }}>
             {t(lang, {
-              fr: 'Lancez l’analyse à gauche pour voir les obstacles détectés, la nouvelle annonce inclusive et le budget indicatif.',
-              ar: 'اضغط على زر الفحص لعرض العوائق المكتشفة، النسخة الدامجة والتكلفة التقديرية.',
-              en: 'Run the audit on the left to view detected barriers, the inclusive rewrite, and indicative adaptation ranges.',
+              fr: 'Lancez l’analyse à gauche pour voir les obstacles détectés, la nouvelle annonce inclusive et l’effort demandé.',
+              ar: 'اضغط على زر الفحص لعرض العوائق المكتشفة، والنسخة الدامجة، والجهد المطلوب.',
+              en: 'Run the audit on the left to view detected barriers, the inclusive rewrite, and the effort needed.',
             })}
           </p>
         ) : (
@@ -80,13 +81,13 @@ export default function EmployerAiRewriter({ lang }: { lang: Lang }) {
             </div>
             {result.adaptations.length > 0 && (
               <div className="divider-top">
-                <h3 style={{ margin: '0 0 0.35rem' }}>{t(lang, { fr: 'Aménagements indicatifs', ar: 'تهيئات وتقدير أولي', en: 'Indicative adjustments' })}</h3>
+                <h3 style={{ margin: '0 0 0.35rem' }}>{t(lang, { fr: 'Aménagements proposés', ar: 'التهيئات المقترحة', en: 'Proposed adjustments' })}</h3>
                 <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
                   <table className="data-table">
                     <thead>
                       <tr>
                         <th>{t(lang, { fr: 'Action', ar: 'الإجراء', en: 'Action' })}</th>
-                        <th>{t(lang, { fr: 'Budget indicatif', ar: 'تكلفة تقديرية', en: 'Est. cost' })}</th>
+                        <th>{t(lang, { fr: 'Effort', ar: 'الجهد', en: 'Effort' })}</th>
                         <th>{t(lang, { fr: 'Référence', ar: 'المرجع', en: 'Reference' })}</th>
                       </tr>
                     </thead>
@@ -94,7 +95,7 @@ export default function EmployerAiRewriter({ lang }: { lang: Lang }) {
                       {result.adaptations.map((a, i) => (
                         <tr key={i}>
                           <td>{a.action}</td>
-                          <td className="tabular">{a.costEstimateMad}</td>
+                          <td>{a.effort && <span className={`status-cell status-${EFFORT[a.effort].style}`}>{t(lang, EFFORT[a.effort].label)}</span>}</td>
                           <td>{a.reference}</td>
                         </tr>
                       ))}

@@ -2096,9 +2096,20 @@ a.btn-primary:hover {
   /* The scene stays in view while the measures are ticked. */
   .office .model-stage {
     position: sticky;
-    top: var(--office-top, 0);
+    top: 0;
     z-index: 5;
     height: 44vh;
+  }
+
+  /* A focused box must not hide behind the scene. */
+  .office .model-panel :is(input, select, button) {
+    scroll-margin-top: calc(44vh + 1rem);
+  }
+
+  .office .model-tools {
+    grid-auto-flow: column;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
   }
 
   .office .model-caption {

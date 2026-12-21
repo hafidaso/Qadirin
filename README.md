@@ -7,6 +7,7 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
 - **`#/`** : Présentation du projet (`#/projet`, `#/engagements` : engagements et IA prosociale, `#/comptes`, `#/sources`, `#/a-propos`)
 - **`#/sources`** : Page publique des 10 jeux `data.gov.ma` : producteur, date, usage et limites
 - **`#/emploi`**, **`#/lieux`**, **`#/droits`**, **`#/amenagement`** : Offres, carte, démarches et aménagement des postes, ouverts à tous sans compte. Le menu public est dans `src/data/navigation.ts` (seulement les pages déjà prêtes).
+  - `#/amenagement` : **Bureau 3D** (`src/components/Office3D.tsx`, `src/utils/officeModel.ts`). Chaque mesure cochée change la scène, le trajet de Hiba va jusqu’où les mesures le permettent, et le plan d’action s’imprime. Bureau fictif ; références du Guide MATNUHPV.
 - **`#/inscription`** : Choix du profil (candidat, employeur, association, administration), puis création du compte
 - **`#/connexion`** : Connexion unique (e-mail et mot de passe), puis ouverture automatique du bon espace ; compte de démonstration ou profil sans compte (sur l'appareil) aussi possibles
 - **`#/jeune`** : **Espace personnel** (son propre profil, ou la démo de Hiba)

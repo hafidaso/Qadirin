@@ -6,7 +6,7 @@ import {
   qadirinSummary,
   regionalStats,
 } from '../data/qadirinData';
-import { ALL_SKILLS, NEED_OPTIONS, type NeedKey } from '../data/adaptationCatalog';
+import { ALL_SKILLS, EFFORT, NEED_OPTIONS, type NeedKey } from '../data/adaptationCatalog';
 import { UI } from '../i18n';
 import type { Lang } from '../types';
 import { terms as normalize } from './discovery';
@@ -235,16 +235,16 @@ Return only the rewritten passage, with no quotes or commentary.`,
 export interface JobAuditResult {
   barriers: string[];
   rewrittenAd: string;
-  adaptations: { action: string; costEstimateMad: string; reference: string }[];
+  adaptations: { action: string; effort?: keyof typeof EFFORT; reference: string }[];
   mode: 'claude' | 'local';
 }
 
 export async function auditAndRewriteJobAd(jobText: string, lang: Lang): Promise<JobAuditResult> {
   const res = await callClaude({
     system: `You are an inclusive HR expert in Morocco grounded in Law 10-03, Decree 2-11-246, Framework Law 97-13, and the official MATNUHPV Accessibility Guide (data.gov.ma).
-Analyze the employer's job ad, identify unnecessary exclusion barriers, rewrite it as an inclusive, welcoming job posting in ${langName(lang)}, and propose 3-5 practical low-cost adaptations with indicative MAD ranges. Never add a requirement, benefit or company fact that the ad does not state. Use short, plain sentences.
+Analyze the employer's job ad, identify unnecessary exclusion barriers, rewrite it as an inclusive, welcoming job posting in ${langName(lang)}, and propose 3-5 practical low-cost adaptations. "effort" is "low" (organisation or small equipment), "medium" (larger equipment) or "structural" (building works). Never give a price or an amount of money for an adaptation. Never add a requirement, benefit or company fact that the ad does not state. Use short, plain sentences.
 Return STRICT JSON only:
-{"barriers": string[], "rewrittenAd": string, "adaptations": [{"action": string, "costEstimateMad": string, "reference": string}]}`,
+{"barriers": string[], "rewrittenAd": string, "adaptations": [{"action": string, "effort": "low" | "medium" | "structural", "reference": string}]}`,
     userContent: jobText,
     maxTokens: 900,
   });
@@ -254,7 +254,7 @@ Return STRICT JSON only:
       return {
         barriers: parsed.barriers || [],
         rewrittenAd: parsed.rewrittenAd,
-        adaptations: parsed.adaptations || [],
+        adaptations: (parsed.adaptations || []).map((a) => ({ ...a, effort: Object.keys(EFFORT).includes(a.effort ?? '') ? a.effort : undefined })),
         mode: 'claude',
       };
     }
@@ -264,18 +264,18 @@ Return STRICT JSON only:
   const adaptations: JobAuditResult['adaptations'] = [];
   if (/téléphone|phone|call|هاتف/.test(low)) {
     barriers.push(lang === 'ar' ? 'اشتراط الهاتف فقط قد يقصي المترشحين ذوي الإعاقة السمعية.' : lang === 'en' ? 'Phone-only requirement may exclude deaf or hard-of-hearing applicants.' : 'Exigence 100 % téléphone (frein potentiel pour les candidats sourds ou malentendants).');
-    adaptations.push({ action: lang === 'en' ? 'Add chat / email support channel + written interview option' : lang === 'ar' ? 'إضافة الدعم عبر الدردشة والبريد الإلكتروني مع مقابلة مكتوبة' : 'Ouvrir un canal chat/e-mail + entretien écrit possible', costEstimateMad: '0 - 1 500 MAD', reference: 'Loi-cadre 97-13' });
+    adaptations.push({ action: lang === 'en' ? 'Add chat / email support channel + written interview option' : lang === 'ar' ? 'إضافة الدعم عبر الدردشة والبريد الإلكتروني مع مقابلة مكتوبة' : 'Ouvrir un canal chat/e-mail + entretien écrit possible', effort: 'low', reference: 'Loi-cadre 97-13' });
   }
   if (/présentiel|on-site|5j|حضور/.test(low)) {
     barriers.push(lang === 'ar' ? 'الحضور الإجباري 5/5 دون مرونة يزيد صعوبة التنقل.' : lang === 'en' ? 'Strict 5-day on-site schedule creates avoidable commute barriers.' : 'Présentiel strict 5 j/5 sans flexibilité de déplacement.');
-    adaptations.push({ action: lang === 'en' ? 'Offer 2 days/week remote or flexible hours' : lang === 'ar' ? 'إتاحة يومين عن بُعد أو توقيت مرن' : 'Proposer 2 j/semaine en télétravail ou horaires décalés', costEstimateMad: '0 - 2 000 MAD', reference: 'Organisation inclusive' });
+    adaptations.push({ action: lang === 'en' ? 'Offer 2 days/week remote or flexible hours' : lang === 'ar' ? 'إتاحة يومين عن بُعد أو توقيت مرن' : 'Proposer 2 j/semaine en télétravail ou horaires décalés', effort: 'low', reference: 'Organisation inclusive' });
   }
   if (/bac\+5|bac\+3|master|licence|إجازة|ماستر/.test(low)) {
     barriers.push(lang === 'ar' ? 'اشتراط شهادة عليا قد يقصي الكفاءات العملية (67.7% دون مستوى دراسي).' : lang === 'en' ? 'Strict degree filter may exclude skilled candidates (67.7% no formal schooling).' : 'Exigence de diplôme élevé parfois non essentielle aux missions.');
   }
   if (/étage|stair|درج/.test(low) || !barriers.length) {
     barriers.push(lang === 'ar' ? 'غياب معلومات واضحة حول ولوجية المدخل والمرافق الصحية.' : lang === 'en' ? 'No mention of step-free entrance, elevator, or accessible restroom.' : 'Aucune information sur l’accessibilité du local (rampe, ascenseur, sanitaires).');
-    adaptations.push({ action: lang === 'en' ? 'Confirm ground-floor workstation or ramp ≤ 5%, door ≥ 0.90 m' : lang === 'ar' ? 'تأكيد مكتب بالطابق الأرضي أو منحدر ≤ 5% وباب ≥ 0.90 م' : 'Confirmer poste au RDC ou rampe ≤ 5 %, porte ≥ 0,90 m', costEstimateMad: '1 500 - 8 000 MAD (indicatif)', reference: 'Guide MATNUHPV · Loi 10-03' });
+    adaptations.push({ action: lang === 'en' ? 'Confirm ground-floor workstation or ramp ≤ 5%, door ≥ 0.90 m' : lang === 'ar' ? 'تأكيد مكتب بالطابق الأرضي أو منحدر ≤ 5% وباب ≥ 0.90 م' : 'Confirmer poste au RDC ou rampe ≤ 5 %, porte ≥ 0,90 m', effort: 'structural', reference: 'Guide MATNUHPV · Loi 10-03' });
   }
   return {
     barriers,
