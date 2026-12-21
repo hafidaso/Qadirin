@@ -104,6 +104,7 @@ export function createMoroccoModel(
     pin.add(head);
     pin.castShadow = head.castShadow = true;
     pin.position.set(centre.x, 0, centre.y);
+    pin.scale.y = 0.001;
     pin.visible = false;
     scene.add(mesh, pin);
     blocks.set(nameFr, { mesh, pin, cap, side, region: regionCode, centre, height: 0, goal: { height: BASE, cap: LOW.clone(), side: LOW.clone(), pin: 0 } });
