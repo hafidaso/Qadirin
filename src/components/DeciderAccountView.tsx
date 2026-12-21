@@ -374,9 +374,9 @@ export default function DeciderAccountView({
   }));
 
   const heading = t(lang, {
-    fr: 'Centre de décision ministériel : prioriser et financer',
-    ar: 'مركز القرار الوزاري: تحديد الأولويات وتمويل المشاريع',
-    en: 'Ministerial Decision Center: prioritize & fund projects',
+    fr: 'Pilotage de l’emploi inclusif',
+    ar: 'تدبير التشغيل الدامج',
+    en: 'Inclusive employment planning',
   });
 
   const subtitle = t(lang, {
@@ -485,7 +485,7 @@ export default function DeciderAccountView({
           </div>
         </div>
 
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
           <table className="data-table">
             <thead>
               <tr>
@@ -627,7 +627,7 @@ export default function DeciderAccountView({
             en: 'Urgency score /100 = 50% employees/COAPH load + 30% inactive youth centers share + 20% OFPPT/association data blind spots. Click any row to filter.',
           })}
         </p>
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
           <table className="data-table">
             <thead>
               <tr>
@@ -694,7 +694,7 @@ export default function DeciderAccountView({
           <h2 className="section-title">
             {t(lang, { fr: 'Zoom pilote : 5 provinces de Drâa-Tafilalet', ar: 'تركيز: أقاليم درعة-تافيلالت الـ5', en: 'Pilot focus: 5 provinces of Draa-Tafilalet' })}
           </h2>
-          <div className="data-table-wrap">
+          <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
             <table className="data-table">
               <thead>
                 <tr>
@@ -724,7 +724,7 @@ export default function DeciderAccountView({
           <h2 className="section-title">
             {t(lang, { fr: 'Signaux citoyens anonymisés (Loi 09-08)', ar: 'إشارات ميدانية مجهولة (قانون 09-08)', en: 'Anonymized live citizen signals (Law 09-08)' })}
           </h2>
-          <div className="data-table-wrap">
+          <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
             <table className="data-table">
               <thead>
                 <tr>

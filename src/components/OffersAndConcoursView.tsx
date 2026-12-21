@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, ExternalLink, Send, Volume2 } from 'lucide-react';
 import { qadirinSummary } from '../data/qadirinData';
+import WorkplaceAccessibility from './WorkplaceAccessibility';
+import { offerLabel, offerLocation, terms } from '../utils/discovery';
+import { skillLabel } from '../data/adaptationCatalog';
 import ConcoursCoachPanel from './ConcoursCoachPanel';
 import type { ConcoursData, Lang, PublishedOffer, SharedPassport } from '../types';
 import { UI, t } from '../i18n';
@@ -10,7 +13,8 @@ interface OffersAndConcoursViewProps {
   offers: PublishedOffer[];
   concours: ConcoursData;
   myPassport?: SharedPassport;
-  onApplyWithPassport: (offer: PublishedOffer) => void;
+  query?: string;
+  onApplyWithPassport?: (offer: PublishedOffer) => void;
   onSpeak: (text: string) => void;
 }
 
@@ -19,11 +23,15 @@ export default function OffersAndConcoursView({
   offers,
   concours,
   myPassport,
+  query,
   onApplyWithPassport,
   onSpeak,
 }: OffersAndConcoursViewProps) {
-  const [section, setSection] = useState<'all' | 'partners' | 'concours'>('all');
-  const [search, setSearch] = useState('');
+  const params = new URLSearchParams(query);
+  const [selectedOffer, setSelectedOffer] = useState(params.get('offre') ?? '');
+  const [city, setCity] = useState(params.get('lieu') ?? '');
+  const [section, setSection] = useState<'all' | 'partners' | 'concours'>(selectedOffer || city ? 'partners' : 'all');
+  const [search, setSearch] = useState(params.get('q') ?? '');
   const [onlyRamp, setOnlyRamp] = useState(false);
   const [onlyWritten, setOnlyWritten] = useState(false);
   const [onlyRemote, setOnlyRemote] = useState(false);
@@ -34,15 +42,17 @@ export default function OffersAndConcoursView({
   const appliedOfferIds = myPassport?.appliedOfferIds ?? [];
 
   const filteredOffers = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = terms(search);
     return offers
       .filter((o) => {
+        if (selectedOffer && o.id !== selectedOffer) return false;
+        if (city && !offerLocation(o).includes(terms(city))) return false;
         if (onlyRamp && o.accessRamp !== 'confirmed') return false;
         if (onlyWritten && o.accessWritten !== 'confirmed') return false;
         if (onlyRemote && o.accessRemote !== 'confirmed') return false;
         if (onlyNoDiploma && o.diploma !== 'none') return false;
         if (q) {
-          const hay = `${o.title} ${o.company} ${o.city} ${o.skills.join(' ')}`.toLowerCase();
+          const hay = terms(`${o.title} ${offerLabel(o, lang).title} ${o.company} ${offerLocation(o)} ${o.skills.join(' ')} ${o.skills.map((skill) => skillLabel(lang, skill)).join(' ')}`);
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -53,14 +63,14 @@ export default function OffersAndConcoursView({
         return { offer, matchPct };
       })
       .sort((a, b) => b.matchPct - a.matchPct);
-  }, [offers, search, onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma, activeSkills]);
+  }, [offers, selectedOffer, city, lang, search, onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma, activeSkills]);
 
   const filteredConcours = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = terms(search);
     return concours.reservedRows.filter((row) => {
       if (gradeFilter !== 'ALL' && row.grade !== gradeFilter) return false;
       if (q) {
-        const hay = `${row.grade} ${row.levelLabel} ${row.year} ${row.publishedAt}`.toLowerCase();
+        const hay = terms(`${row.grade} ${row.levelLabel} ${row.year} ${row.publishedAt}`);
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -68,19 +78,19 @@ export default function OffersAndConcoursView({
   }, [concours.reservedRows, gradeFilter, search]);
 
   const heading = t(lang, {
-    fr: 'Offres accessibles et concours réservés',
-    ar: 'عروض الشغل الولوجة والمباريات المخصصة',
-    en: 'Accessible jobs and reserved public exams',
+    fr: 'Trouver un emploi',
+    ar: 'إيجاد عمل',
+    en: 'Find a job',
   });
 
   const subtitle = t(lang, {
-    fr: 'Distinction stricte entre les concours publics officiels (data.gov.ma · emploi-public.ma) et les offres privées publiées via l’espace Employeur (simulation démonstrative).',
-    ar: 'فصل واضح بين المباريات العمومية الرسمية (data.gov.ma · emploi-public.ma) وعروض الشركات المنشورة عبر حساب المشغّل (محاكاة تجريبية).',
-    en: 'Clear separation between official public-sector reserved exams (data.gov.ma) and partner offers published from the Employer portal (demo simulation).',
+    fr: 'Explorez les offres de démonstration et les archives officielles des concours publics.',
+    ar: 'تصفّح العروض التجريبية والأرشيف الرسمي للمباريات العمومية.',
+    en: 'Explore demo jobs and official public competition archives.',
   });
 
   return (
-    <section aria-labelledby="offers-heading">
+    <section className="marketplace" aria-labelledby="offers-heading">
       <div className="view-head">
         <div>
           <h1 id="offers-heading">{heading}</h1>
@@ -92,34 +102,7 @@ export default function OffersAndConcoursView({
         </button>
       </div>
 
-      <div className="metrics-row">
-        <div className="metric-cell">
-          <div className="metric-value accent tabular">{offers.length}</div>
-          <div className="metric-label">
-            {t(lang, { fr: 'Offres partenaires / démo actives', ar: 'عروض شريكة / تجريبية نشطة', en: 'Active partner / demo offers' })}
-          </div>
-        </div>
-        <div className="metric-cell">
-          <div className="metric-value tabular">{concours.summary.reservedLines}</div>
-          <div className="metric-label">
-            {t(lang, { fr: 'Concours unifiés réservés (data.gov.ma)', ar: 'إعلانات مباريات مخصصة (data.gov.ma)', en: 'Official reserved exams (data.gov.ma)' })}
-          </div>
-        </div>
-        <div className="metric-cell">
-          <div className="metric-value tabular">{qadirinSummary.rgph2024.concours2025Posts}</div>
-          <div className="metric-label">
-            {t(lang, { fr: 'Postes concours unifié 2025 (+2 000 candidats)', ar: 'منصب بمباراة 2025 (+2 000 مترشح)', en: '2025 exam seats (2,000+ applicants)' })}
-          </div>
-        </div>
-        <div className="metric-cell">
-          <div className="metric-value tabular">{qadirinSummary.rgph2024.concours2027Planned}</div>
-          <div className="metric-label">
-            {t(lang, { fr: 'Postes prévus loi de finances 2027', ar: 'منصب مبرمج بقانون مالية 2027', en: 'Seats planned in 2027 Finance Bill' })}
-          </div>
-        </div>
-      </div>
-
-      <div className="panel" style={{ marginBottom: '1.25rem', display: 'grid', gap: '0.85rem' }}>
+      <div className="panel market-search" style={{ marginBottom: '1.25rem', display: 'grid', gap: '0.85rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'end' }}>
           <div style={{ flex: '1 1 260px' }}>
             <label className="field-label" htmlFor="offers-search">
@@ -130,11 +113,12 @@ export default function OffersAndConcoursView({
               type="search"
               className="input-text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={lang === 'fr' ? 'Ex. Ouarzazate, chat, Excel, Technicien…' : 'مثال: ورزازات، كتابة، إكسيل، تقني…'}
+              onChange={(e) => { setSelectedOffer(''); setSearch(e.target.value); }}
+              placeholder={t(lang, { fr: 'Ex. Excel, Technicien…', ar: 'مثال: إكسيل، تقني…', en: 'e.g. Excel, technician…' })}
             />
           </div>
-          <div className="seg-group-light" role="group" aria-label="Type d'opportunité">
+          {section !== 'concours' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}</span><input className="input-text" type="search" value={city} onChange={(event) => {setSelectedOffer(''); setCity(event.target.value);}} /></label>}
+          <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Type d’opportunité', ar: 'نوع الفرصة', en: 'Opportunity type' })}>
             <button type="button" className="seg-btn" aria-pressed={section === 'all'} onClick={() => setSection('all')}>
               {t(lang, { fr: 'Tout', ar: 'الكل', en: 'All' })}
             </button>
@@ -142,12 +126,14 @@ export default function OffersAndConcoursView({
               {t(lang, { fr: `Entreprises (${offers.length})`, ar: `الشركات (${offers.length})`, en: `Companies (${offers.length})` })}
             </button>
             <button type="button" className="seg-btn" aria-pressed={section === 'concours'} onClick={() => setSection('concours')}>
-              {t(lang, { fr: 'Concours (20)', ar: 'المباريات (20)', en: 'Exams (20)' })}
+              {t(lang, { fr: 'Archives des concours', ar: 'أرشيف المباريات', en: 'Competition archive' })}
             </button>
           </div>
         </div>
 
         {section !== 'concours' && (
+          <details className="market-filters">
+            <summary>{t(lang, { fr: 'Filtres', ar: 'المرشحات', en: 'Filters' })} ({[onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma].filter(Boolean).length})</summary>
           <div className="cat-filters" style={{ margin: 0, padding: '0.65rem 0 0', borderBottom: 0 }}>
             <label className="cat-check">
               <input type="checkbox" checked={onlyRamp} onChange={() => setOnlyRamp((v) => !v)} />
@@ -166,68 +152,45 @@ export default function OffersAndConcoursView({
               <span>{t(lang, { fr: 'Sans diplôme', ar: 'بدون دبلوم', en: 'No degree required' })}</span>
             </label>
           </div>
+          </details>
         )}
       </div>
 
+      {selectedOffer && <button type="button" className="btn-secondary market-reset" onClick={() => setSelectedOffer('')}>{t(lang, { fr: 'Afficher toutes les offres', ar: 'عرض كل العروض', en: 'Show all jobs' })}</button>}
       {section !== 'concours' && (
         <div style={{ marginBottom: '1.75rem' }}>
-          <h2 className="section-title">
-            {t(lang, {
-              fr: 'Offres d’entreprises partenaires (simulation / publiées via #/employeur)',
-              ar: 'عروض الشركات الشريكة (محاكاة / منشورة عبر حساب الشركة)',
-              en: 'Partner employer offers (demo / published via #/employeur)',
-            })}
+          <h2 className="section-title" aria-live="polite">
+            {t(lang, { fr: `Offres de démonstration (${filteredOffers.length})`, ar: `عروض تجريبية (${filteredOffers.length})`, en: `Demo jobs (${filteredOffers.length})` })}
           </h2>
-          <p className="rights-meta" style={{ marginBottom: '0.85rem' }}>
-            {t(lang, {
-              fr: 'Aucune offre privée n’étant publiée en open data sur data.gov.ma, cette section illustre le circuit réel avec les offres saisies dans le compte Employeur. Une mention « À vérifier » ne provoque aucune exclusion automatique.',
-              ar: 'بما أن عروض القطاع الخاص غير متوفرة كبيانات مفتوحة على data.gov.ma، يعرض هذا القسم العروض المسجلة في حساب الشركة. أي خانة «قيد التحقق» لا تُقصي المترشح تلقائيًا.',
-              en: 'Because private job listings are not published as open data on data.gov.ma, this section shows offers submitted from the Employer portal. "To verify" never auto-excludes candidates.',
-            })}
-          </p>
-
           <div style={{ display: 'grid', gap: '1rem' }}>
             {filteredOffers.map(({ offer, matchPct }) => {
               const applied = appliedOfferIds.includes(offer.id);
               return (
-                <article key={offer.id} className="panel">
+                <article key={offer.id} className="panel marketplace-job">
                   <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem' }}>
                     <div>
-                      <h3 style={{ margin: 0, fontSize: 'var(--text-h2)', color: 'var(--ink)' }}>{offer.title}</h3>
+                      <h3 style={{ margin: 0, fontSize: 'var(--text-h2)', color: 'var(--ink)' }}><bdi>{offerLabel(offer, lang).title}</bdi></h3>
                       <p className="rights-meta" style={{ margin: '0.2rem 0 0' }}>
-                        {offer.company} · {offer.city} · {offer.contract}
+                        <bdi>{offer.company} · {offerLabel(offer, lang).city} · {offer.contract}{offer.salary && !offer.contract.includes(offer.salary) ? ` · ${offer.salary}` : ''}</bdi>
                       </p>
                       <p className="rights-meta" style={{ margin: '0.25rem 0 0' }}>
-                        {t(lang, { fr: 'Compétences :', ar: 'الكفاءات:', en: 'Skills:' })} {offer.skills.join(' · ')}
+                        {t(lang, { fr: 'Compétences :', ar: 'الكفاءات:', en: 'Skills:' })} {offer.skills.map((skill) => skillLabel(lang, skill)).join(' · ')}
                         {offer.diploma === 'none' ? ` · ${t(lang, { fr: 'Accessible sans diplôme', ar: 'مفتوح بدون دبلوم', en: 'Open without degree' })}` : ''}
                       </p>
                     </div>
-                    {myPassport && <div style={{ textAlign: 'end' }}>
-                      <div className="metric-value accent tabular">{matchPct} %</div>
+                    {myPassport && offer.skills.length > 0 && <div style={{ textAlign: 'end' }}>
+                      <div className="metric-value accent tabular">{new Intl.NumberFormat(lang === 'ar' ? 'ar-MA' : lang, { style: 'percent' }).format(matchPct / 100)}</div>
                       <div className="rights-meta">
-                        {t(lang, { fr: 'Compétences passeport', ar: 'توافق مع جوازك', en: 'Passport match' })}
+                        {t(lang, { fr: 'Compétences demandées présentes dans votre profil', ar: 'المهارات المطلوبة المسجلة في ملفك', en: 'Requested skills listed in your profile' })}
                       </div>
                     </div>}
                   </div>
 
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', margin: '0.85rem 0' }}>
-                    <span className={`status-cell ${offer.accessRamp === 'confirmed' ? 'status-ok' : 'status-warn'}`}>
-                      {t(lang, { fr: 'Plain-pied', ar: 'دخول سهل', en: 'Step-free' })}:{' '}
-                      {offer.accessRamp === 'confirmed' ? t(lang, { fr: 'Confirmé', ar: 'مؤكد', en: 'Confirmed' }) : t(lang, { fr: 'À vérifier', ar: 'للتأكد', en: 'To verify' })}
-                    </span>
-                    <span className={`status-cell ${offer.accessSanitary === 'confirmed' ? 'status-ok' : 'status-warn'}`}>
-                      {t(lang, { fr: 'WC PMR', ar: 'مرحاض مهيأ', en: 'Restroom' })}:{' '}
-                      {offer.accessSanitary === 'confirmed' ? t(lang, { fr: 'Confirmé', ar: 'مؤكد', en: 'Confirmed' }) : t(lang, { fr: 'À vérifier', ar: 'للتأكد', en: 'To verify' })}
-                    </span>
-                    <span className={`status-cell ${offer.accessWritten === 'confirmed' ? 'status-ok' : 'status-warn'}`}>
-                      {t(lang, { fr: 'Écrit/Chat', ar: 'كتابة', en: 'Chat/Email' })}:{' '}
-                      {offer.accessWritten === 'confirmed' ? t(lang, { fr: 'Confirmé', ar: 'مؤكد', en: 'Confirmed' }) : t(lang, { fr: 'À vérifier', ar: 'للتأكد', en: 'To verify' })}
-                    </span>
-                    <span className={`status-cell ${offer.accessRemote === 'confirmed' ? 'status-ok' : 'status-warn'}`}>
-                      {t(lang, { fr: 'Télétravail', ar: 'عن بعد', en: 'Remote' })}:{' '}
-                      {offer.accessRemote === 'confirmed' ? t(lang, { fr: 'Confirmé', ar: 'مؤكد', en: 'Confirmed' }) : t(lang, { fr: 'À vérifier', ar: 'للتأكد', en: 'To verify' })}
-                    </span>
-                  </div>
+                  <p className="rights-meta">
+                    {t(lang, { fr: 'Source : espace employeur (démonstration)', ar: 'المصدر: فضاء المشغّل (تجريبي)', en: 'Source: employer workspace (demo)' })}
+                    {offer.createdAt && Number.isFinite(Date.parse(offer.createdAt)) && <> · <time dateTime={offer.createdAt}>{new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : lang, { dateStyle: 'medium' }).format(new Date(offer.createdAt))}</time></>}
+                  </p>
+                  <WorkplaceAccessibility lang={lang} offer={offer} />
 
                   <div className="divider-top" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                     <span className="rights-meta">
@@ -243,9 +206,9 @@ export default function OffersAndConcoursView({
                             en: 'Sent without medical diagnosis: only practical workplace needs are shared.',
                           })}
                     </span>
-                    {!applied && !myPassport?.shareEnabled ? (
-                      <a href="#/jeune/passeport" className="btn-primary" style={{ textDecoration: 'none' }}>
-                        {myPassport
+                    {(!onApplyWithPassport || (!applied && !myPassport?.shareEnabled)) ? (
+                      <a href={onApplyWithPassport ? "#/jeune/passeport" : `#/jeune/offres?offre=${encodeURIComponent(offer.id)}`} className="btn-primary" style={{ textDecoration: 'none' }}>
+                        {!onApplyWithPassport ? t(lang, { fr: 'Continuer dans mon espace', ar: 'المتابعة في حسابي', en: 'Continue in my workspace' }) : myPassport
                           ? t(lang, { fr: 'Autoriser d’abord le partage', ar: 'اسمح بالمشاركة أولًا', en: 'Allow sharing first' })
                           : t(lang, { fr: 'Créer d’abord mon passeport', ar: 'أنشئ جوازي أولًا', en: 'Create my passport first' })}
                       </a>
@@ -253,7 +216,7 @@ export default function OffersAndConcoursView({
                       type="button"
                       className="btn-primary"
                       disabled={applied}
-                      onClick={() => onApplyWithPassport(offer)}
+                      onClick={() => onApplyWithPassport?.(offer)}
                     >
                       {applied ? (
                         <>
@@ -307,7 +270,7 @@ export default function OffersAndConcoursView({
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
               <select
-                aria-label="Filtrer par grade"
+                aria-label={t(lang, { fr: 'Filtrer par grade', ar: 'التصفية حسب الدرجة', en: 'Filter by grade' })}
                 className="input-select"
                 style={{ width: 'auto' }}
                 value={gradeFilter}
@@ -324,7 +287,7 @@ export default function OffersAndConcoursView({
             </div>
           </div>
 
-          <div className="data-table-wrap">
+          <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
             <table className="data-table">
               <thead>
                 <tr>
@@ -360,6 +323,35 @@ export default function OffersAndConcoursView({
           <ConcoursCoachPanel lang={lang} />
         </div>
       )}
+      <details className="market-method"><summary>{t(lang, { fr: 'Sources et chiffres des concours', ar: 'مصادر وأرقام المباريات', en: 'Competition sources and figures' })}</summary>
+      <div className="metrics-row">
+        <div className="metric-cell">
+          <div className="metric-value accent tabular">{offers.length}</div>
+          <div className="metric-label">
+            {t(lang, { fr: 'Offres partenaires / démo actives', ar: 'عروض شريكة / تجريبية نشطة', en: 'Active partner / demo offers' })}
+          </div>
+        </div>
+        <div className="metric-cell">
+          <div className="metric-value tabular">{concours.summary.reservedLines}</div>
+          <div className="metric-label">
+            {t(lang, { fr: 'Concours unifiés réservés (data.gov.ma)', ar: 'إعلانات مباريات مخصصة (data.gov.ma)', en: 'Official reserved exams (data.gov.ma)' })}
+          </div>
+        </div>
+        <div className="metric-cell">
+          <div className="metric-value tabular">{qadirinSummary.rgph2024.concours2025Posts}</div>
+          <div className="metric-label">
+            {t(lang, { fr: 'Postes concours unifié 2025 (+2 000 candidats)', ar: 'منصب بمباراة 2025 (+2 000 مترشح)', en: '2025 exam seats (2,000+ applicants)' })}
+          </div>
+        </div>
+        <div className="metric-cell">
+          <div className="metric-value tabular">{qadirinSummary.rgph2024.concours2027Planned}</div>
+          <div className="metric-label">
+            {t(lang, { fr: 'Postes prévus loi de finances 2027', ar: 'منصب مبرمج بقانون مالية 2027', en: 'Seats planned in 2027 Finance Bill' })}
+          </div>
+        </div>
+      </div>
+
+      </details>
     </section>
   );
 }

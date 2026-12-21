@@ -229,7 +229,7 @@ export default function JobAdapterView({ lang, onSpeak }: JobAdapterViewProps) {
             />
           </div>
 
-          <div className="data-table-wrap" style={{ marginTop: '1rem' }}>
+          <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })} style={{ marginTop: '1rem' }}>
             <table className="data-table">
               <thead>
                 <tr>

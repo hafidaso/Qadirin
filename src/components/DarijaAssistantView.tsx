@@ -60,15 +60,15 @@ export default function DarijaAssistantView({ lang, onSpeakClip }: DarijaAssista
   };
 
   const heading = t(lang, {
-    fr: 'Assistant IA Qadirin (RAG data.gov.ma)',
-    ar: 'مساعد قادرين الذكي (مرتبط بـ data.gov.ma)',
-    en: 'Qadirin AI Assistant (RAG data.gov.ma)',
+    fr: 'Assistant Qadirin',
+    ar: 'مساعد قادرين',
+    en: 'Qadirin assistant',
   });
 
   const subtitle = t(lang, {
-    fr: 'Propulsé par Claude API via proxy sécurisé (/api/claude) ancré strictement sur nos 1 414 structures officielles, avec repli local hors ligne automatique.',
-    ar: 'مدعوم بـ Claude API عبر وسيط آمن (/api/claude) ومرتبط حصريًا بـ 1 414 بنية رسمية، مع عمل محلي تلقائي عند انقطاع الشبكة.',
-    en: 'Powered by Claude API via a secure proxy (/api/claude) strictly grounded in our 1,414 official centers, with automatic offline fallback.',
+    fr: 'Posez une question à l’écrit ou à la voix sur les lieux, vos droits et les concours. Des réponses aux questions fréquentes sont disponibles hors ligne.',
+    ar: 'اطرح سؤالًا بالكتابة أو بالصوت عن المراكز أو الحقوق أو المباريات. تتوفر إجابات عن الأسئلة الشائعة دون اتصال.',
+    en: 'Type or speak a question about local centres, your rights or public competitions. Common questions can be answered offline.',
   });
 
   return (
@@ -92,7 +92,7 @@ export default function DarijaAssistantView({ lang, onSpeakClip }: DarijaAssista
       </div>
 
       <div className="panel">
-        <div className="quick-chips" role="group" aria-label="Quick questions">
+        <div className="quick-chips" role="group" aria-label={t(lang, { fr: 'Questions fréquentes', ar: 'الأسئلة الشائعة', en: 'Common questions' })}>
           {QUICK_QUESTIONS.map((qq) => (
             <button key={qq.query} type="button" className="btn-secondary" onClick={() => void ask(t(lang, qq))}>
               {t(lang, qq)}

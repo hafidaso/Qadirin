@@ -1,3 +1,4 @@
+import { terms } from '../utils/discovery';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import {
@@ -43,8 +44,10 @@ interface QadirinMapProps {
   structures: Structure[];
   regions: RegionStat[];
   reports: AccessibilityReport[];
-  reporterLabel: string;
-  onSubmitReport: (r: Omit<AccessibilityReport, 'id' | 'createdAt' | 'status'>) => void;
+  initialQuery?: string;
+  initialView?: 'list' | 'map';
+  reporterLabel?: string;
+  onSubmitReport?: (r: Omit<AccessibilityReport, 'id' | 'createdAt' | 'status'>) => void;
   onSpeakClip: (clipId: string, fallback: string) => void;
 }
 
@@ -75,6 +78,8 @@ export default function QadirinMap({
   structures,
   regions,
   reports,
+  initialQuery = '',
+  initialView = 'list',
   reporterLabel,
   onSubmitReport,
   onSpeakClip,
@@ -84,10 +89,10 @@ export default function QadirinMap({
   const layerRef = useRef<L.LayerGroup | null>(null);
   const overlayLayerRef = useRef<L.LayerGroup | null>(null);
 
-  const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
-  const [scope, setScope] = useState<'drt' | 'rsk' | 'tta' | 'all'>('drt');
+  const [viewMode, setViewMode] = useState<'list' | 'map'>(initialView);
+  const [scope, setScope] = useState<'drt' | 'rsk' | 'tta' | 'all'>(initialQuery || !onSubmitReport ? 'all' : 'drt');
   const [regionFilter, setRegionFilter] = useState('ALL');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [activeCats, setActiveCats] = useState<Record<StructureCategory, boolean>>({
     coaph: true,
     handicap_assoc: true,
@@ -267,16 +272,16 @@ export default function QadirinMap({
   }, [structures, gpsPos]);
 
   const catAndQueryMatched = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = terms(query);
     return structures.filter((s) => {
       if (!activeCats[s.category]) return false;
       if (q) {
-        const hay = `${s.nameFr} ${s.nameAr} ${s.addressFr} ${s.addressAr} ${s.city} ${s.province}`.toLowerCase();
+        const hay = terms(`${s.nameFr} ${s.nameAr} ${s.addressFr} ${s.addressAr} ${s.city} ${s.province} ${s.regionFr ?? ''} ${regions.find((region) => region.code === s.regionCode)?.nameAr ?? ''}`);
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [structures, activeCats, query]);
+  }, [structures, activeCats, query, regions]);
 
   const filtered = useMemo(() => {
     if (gpsPos) {
@@ -489,7 +494,7 @@ export default function QadirinMap({
 
   const handleSaveReport = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selected) return;
+    if (!selected || !onSubmitReport || !reporterLabel) return;
     onSubmitReport({
       structureId: selected.id,
       structureName: lang === 'ar' ? selected.nameAr : selected.nameFr,
@@ -704,7 +709,7 @@ export default function QadirinMap({
               })}
             </div>
           )}
-          {!showReportForm ? (
+          {onSubmitReport && (!showReportForm ? (
             <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={openReportForm}>
               {t(lang, { fr: 'Signaler ce lieu (5 questions)', ar: 'بلّغ عن هذا المكان (5 أسئلة)', en: 'Report accessibility (5 questions)' })}
             </button>
@@ -730,7 +735,7 @@ export default function QadirinMap({
                 <button type="button" className="btn-secondary" onClick={() => setShowReportForm(false)}>{t(lang, { fr: 'Annuler', ar: 'إلغاء', en: 'Cancel' })}</button>
               </div>
             </form>
-          )}
+          ))}
         </div>
       </div>
     );

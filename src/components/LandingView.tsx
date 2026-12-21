@@ -1,154 +1,164 @@
-import { useEffect } from 'react';
-import { Building2, FileText, HeartHandshake, Landmark, LogIn, UserRound, Volume2 } from 'lucide-react';
-import { skillLabel } from '../data/adaptationCatalog';
-import { qadirinSummary } from '../data/qadirinData';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Search, Volume2 } from 'lucide-react';
+import { allStructures, metadata } from '../data/qadirinData';
 import { DEMO_PASSPORT } from '../store/useQadirinStore';
-import { UI, t } from '../i18n';
-import type { Lang } from '../types';
+import { skillLabel } from '../data/adaptationCatalog';
+import { t } from '../i18n';
+import type { Lang, PublishedOffer } from '../types';
+import WorkplaceAccessibility from './WorkplaceAccessibility';
+import { offerLabel, offersLink, terms } from '../utils/discovery';
 
-export type LandingSection = 'projet' | 'comptes' | 'a-propos';
-
-export const LANDING_LINKS: { id: LandingSection; label: { fr: string; ar: string; en: string } }[] = [
-  { id: 'projet', label: { fr: 'Le projet', ar: 'المشروع', en: 'The project' } },
-  { id: 'comptes', label: { fr: 'Pour qui ?', ar: 'لمن؟', en: 'Who is it for?' } },
-  { id: 'a-propos', label: { fr: 'Qui sommes-nous ?', ar: 'من نحن؟', en: 'About us' } },
+export const SERVICE_LINKS = [
+  { href: '#/emploi', icon: Briefcase, label: { fr: 'Trouver un emploi', ar: 'إيجاد عمل', en: 'Find a job' }, desc: { fr: 'Explorez les offres et les concours.', ar: 'تصفّح عروض الشغل والمباريات.', en: 'Explore jobs and public competitions.' } },
+  { href: '#/jeune/cv', icon: FileText, label: { fr: 'Créer mon CV', ar: 'إنشاء سيرتي الذاتية', en: 'Create my CV' }, desc: { fr: 'Valorisez vos compétences et exportez votre CV.', ar: 'أبرز مهاراتك وحمّل سيرتك الذاتية.', en: 'Showcase your skills and export your CV.' } },
+  { href: '#/lieux', icon: MapPin, label: { fr: 'Lieux accessibles', ar: 'أماكن قريبة', en: 'Nearby support' }, title: { fr: 'Trouver un accompagnement', ar: 'العثور على الدعم', en: 'Find local support' }, desc: { fr: 'Repérez les centres, formations et associations.', ar: 'اعثر على المراكز والتكوينات والجمعيات.', en: 'Find support centres, training and associations.' } },
+  { href: '#/droits', icon: Scale, label: { fr: 'Mes droits', ar: 'حقوقي', en: 'My rights' }, title: { fr: 'Connaître mes droits', ar: 'التعرّف على حقوقي', en: 'Know my rights' }, desc: { fr: 'Consultez les aides et les démarches utiles.', ar: 'اطّلع على المساعدات والإجراءات.', en: 'Find assistance and practical guidance.' } },
 ];
 
-interface LandingViewProps {
+const journey = [
+  { fr: 'Créer un profil', ar: 'إنشاء ملف مهني', en: 'Create a profile' },
+  { fr: 'Identifier ses compétences', ar: 'تحديد المهارات', en: 'Identify skills' },
+  { fr: 'Découvrir les opportunités', ar: 'استكشاف الفرص', en: 'Explore opportunities' },
+  { fr: 'Vérifier les aménagements', ar: 'التحقق من التهيئات', en: 'Check workplace adjustments' },
+  { fr: 'Préparer sa candidature', ar: 'إعداد طلب الترشّح', en: 'Prepare an application' },
+];
+
+const journeyDetails = [
+  { fr: 'Hiba renseigne sa formation, son expérience et le métier qu’elle recherche.', ar: 'تُدخل هبة معلومات عن تكوينها وخبرتها والعمل الذي تبحث عنه.', en: 'Hiba adds her education, experience and the job she is looking for.' },
+  { fr: 'Elle ajoute ses compétences à son passeport professionnel.', ar: 'تضيف مهاراتها إلى جوازها المهني.', en: 'She adds her skills to her professional passport.' },
+  { fr: 'Elle consulte les offres de démonstration et les archives des concours publics.', ar: 'تتصفّح العروض التجريبية وأرشيف المباريات العمومية.', en: 'She explores demo jobs and the public competition archive.' },
+  { fr: 'Elle examine l’accès aux locaux, la communication écrite et les possibilités de télétravail.', ar: 'تراجع إمكانية دخول المقر والتواصل الكتابي والعمل عن بُعد.', en: 'She checks access to the premises, written communication and remote working options.' },
+  { fr: 'Elle prépare son CV et décide si elle souhaite partager son passeport.', ar: 'تُعدّ سيرتها الذاتية وتختار ما إذا كانت ستشارك جوازها المهني.', en: 'She prepares her CV and chooses whether to share her passport.' },
+];
+
+const coaphSource = metadata.datasets.find(({ id }) => id === 'coaph');
+
+const support = allStructures.filter((place) => ['coaph', 'ofppt', 'handicap_assoc'].includes(place.category));
+
+export default function LandingView({ lang, offers, onDemo, onSpeak }: {
   lang: Lang;
-  section?: LandingSection;
+  offers: PublishedOffer[];
+  onDemo: () => void;
   onSpeak: (text: string) => void;
-}
-
-export default function LandingView({ lang, section, onSpeak }: LandingViewProps) {
-  useEffect(() => {
-    if (section) document.getElementById(section)?.scrollIntoView();
-  }, [section]);
-
-  const heading = t(lang, {
-    fr: 'Vos compétences méritent d’être vues.',
-    ar: 'مهاراتك تستحق أن تُرى.',
-    en: 'Your skills deserve to be seen.',
-  });
-  const subtitle = t(lang, {
-    fr: 'Qadirin aide les personnes en situation de handicap au Maroc à créer leur CV, connaître leurs droits et trouver un travail adapté.',
-    ar: 'قادرين منصة تساعد الأشخاص في وضعية إعاقة بالمغرب على إنشاء سيرتهم الذاتية ومعرفة حقوقهم وإيجاد عمل يناسبهم.',
-    en: 'Qadirin helps people with disabilities in Morocco create a CV, know their rights, and find work that suits them.',
-  });
-
-  const steps = [
-    {
-      title: { fr: 'Remplir un seul formulaire', ar: 'املأ استمارة واحدة', en: 'Fill in one form' },
-      text: { fr: 'Études, expérience, travail recherché et aménagements utiles. Aucun diagnostic médical.', ar: 'الدراسة والتجربة والعمل المطلوب والتهيئة اللازمة، دون أي تشخيص طبي.', en: 'Education, experience, job wanted, and useful adjustments. No medical diagnosis.' },
-    },
-    {
-      title: { fr: 'Obtenir son CV', ar: 'احصل على سيرتك الذاتية', en: 'Get your CV' },
-      text: { fr: 'Il est créé automatiquement en arabe, en français ou en anglais, prêt à enregistrer en PDF.', ar: 'تُنشأ تلقائيًا بالعربية أو الفرنسية أو الإنجليزية، وجاهزة للحفظ بصيغة PDF.', en: 'It is created automatically in Arabic, French, or English, ready to save as a PDF.' },
-    },
-    {
-      title: { fr: 'Choisir qui voit quoi', ar: 'اختر من يرى ماذا', en: 'Choose who sees what' },
-      text: { fr: 'Rien n’est partagé avec une entreprise sans votre accord.', ar: 'لا يُشارك أي شيء مع الشركات دون موافقتك.', en: 'Nothing is shared with a company without your consent.' },
-    },
+}) {
+  const [keyword, setKeyword] = useState('');
+  const [city, setCity] = useState('');
+  const [placeQuery, setPlaceQuery] = useState('');
+  const featured = offers.slice(0, 3);
+  const demoOffer = offers.find((offer) => offer.id === 'off-1');
+  const heading = [
+    { fr: 'Votre talent.', ar: 'موهبتك.', en: 'Your talent.' },
+    { fr: 'Votre avenir.', ar: 'مستقبلك.', en: 'Your future.' },
+    { fr: 'À votre rythme.', ar: 'على إيقاعك.', en: 'At your pace.' },
   ];
-
-  const audiences = [
-    { icon: UserRound, title: { fr: 'Personnes en situation de handicap', ar: 'الأشخاص في وضعية إعاقة', en: 'People with disabilities' }, text: { fr: 'Profil, CV, offres, concours, droits et lieux d’aide.', ar: 'الملف المهني، السيرة الذاتية، فرص الشغل، المباريات، الحقوق ومراكز المساعدة.', en: 'Profile, CV, jobs, public exams, rights, and places that help.' } },
-    { icon: Building2, title: { fr: 'Entreprises', ar: 'الشركات', en: 'Companies' }, text: { fr: 'Profils partagés avec accord, aide à l’adaptation d’un poste et offres accessibles.', ar: 'الملفات المشارَكة بموافقة أصحابها، المساعدة على تهيئة المناصب، ونشر عروض ولوجة.', en: 'Profiles shared with consent, help adapting a job, and accessible offers.' } },
-    { icon: HeartHandshake, title: { fr: 'Associations et centres COAPH', ar: 'الجمعيات ومراكز COAPH', en: 'Associations and COAPH centers' }, text: { fr: 'Vérification sur le terrain de l’accessibilité des lieux signalés.', ar: 'التحقق ميدانيًا من ولوجية الأماكن المبلّغ عنها.', en: 'On-site checks of the accessibility of reported places.' } },
-    { icon: Landmark, title: { fr: 'Ministère et décideurs', ar: 'الوزارة وصناع القرار', en: 'Ministry and policymakers' }, text: { fr: 'Chiffres par région pour orienter les projets, sans noms.', ar: 'أرقام حسب الجهات لتوجيه المشاريع، دون أسماء.', en: 'Figures by region to guide projects, without names.' } },
-  ];
-
-  const { rgph2024 } = qadirinSummary;
+  const intro = t(lang, {
+    fr: 'Trouvez un emploi, préparez votre CV et découvrez les aménagements disponibles pour travailler dans de bonnes conditions au Maroc.',
+    ar: 'اكتشف فرص عمل تناسب مهاراتك، وأنشئ سيرتك الذاتية، وتعرّف على التسهيلات المتاحة في بيئة العمل بالمغرب.',
+    en: 'Find a job, prepare your CV and discover workplace adjustments that can help you work in Morocco.',
+  });
+  const demoLabel = t(lang, { fr: 'Offre de démonstration', ar: 'عرض تجريبي', en: 'Demo opportunity' });
+  const action = t(lang, { fr: 'Rechercher', ar: 'بحث', en: 'Search' });
+  const hiba = t(lang, { fr: 'Découvrir le parcours de Hiba', ar: 'اكتشف مسار هبة', en: 'Explore Hiba’s journey' });
+  const places = support.filter((place) => terms(`${place.city} ${place.nameFr} ${place.nameAr} ${place.regionFr ?? ''}`).includes(terms(placeQuery)));
+  const supportPreview = ['coaph', 'ofppt', 'handicap_assoc'].flatMap((category) => {
+    const place = places.find((item) => item.category === category);
+    return place ? [place] : [];
+  });
 
   return (
-    <main id="main-content" tabIndex={-1} className="public-wrap">
-      <section className="landing-hero">
-        <div>
-          <h1>{heading}</h1>
-          <p className="landing-lead">{subtitle}</p>
-          <div className="landing-actions">
-            <a href="#/connexion" className="btn-primary">
-              <LogIn size={18} className="flip-rtl" aria-hidden="true" />
-              {t(lang, { fr: 'Commencer', ar: 'ابدأ الآن', en: 'Get started' })}
-            </a>
-            <button type="button" className="btn-secondary" onClick={() => onSpeak(`${heading} ${subtitle}`)}>
-              <Volume2 size={16} aria-hidden="true" />
-              {t(lang, UI.readAloud)}
-            </button>
+    <main id="main-content" tabIndex={-1} className="public-wrap talent-home">
+      <section className="talent-hero" aria-labelledby="talent-title">
+        <div className="talent-copy">
+          <p className="talent-kicker"><span aria-hidden="true" />{t(lang, { fr: 'L’emploi inclusif au Maroc', ar: 'التشغيل الدامج في المغرب', en: 'Inclusive employment in Morocco' })}</p>
+          <h1 id="talent-title">{heading.map((line, index) => <span key={line.fr} className={index === 2 ? 'talent-highlight' : undefined}>{t(lang, line)}</span>)}</h1>
+          <p className="talent-intro">{intro}</p>
+          <form className="talent-search" role="search" onSubmit={(event) => {
+            event.preventDefault();
+            window.location.hash = offersLink({ keyword, city });
+          }}>
+            <label><span><Briefcase size={15} aria-hidden="true" />{t(lang, { fr: 'Métier ou compétence', ar: 'المهنة أو المهارة', en: 'Job or skill' })}</span><input type="search" value={keyword} onChange={(event) => setKeyword(event.target.value)} placeholder={t(lang, { fr: 'Ex. Excel', ar: 'مثال: إكسيل', en: 'e.g. Excel' })} /></label>
+            <label><span><MapPin size={15} aria-hidden="true" />{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}</span><input type="search" value={city} onChange={(event) => setCity(event.target.value)} placeholder={t(lang, { fr: 'Ex. Ouarzazate', ar: 'مثال: ورزازات', en: 'e.g. Ouarzazate' })} /></label>
+            <button className="btn-primary" type="submit"><Search size={18} aria-hidden="true" />{action}</button>
+          </form>
+          <div className="talent-actions">
+            <a href="#/jeune/cv"><FileText size={17} aria-hidden="true" />{t(lang, { fr: 'Créer mon CV gratuitement', ar: 'إنشاء سيرتي الذاتية مجانًا', en: 'Create my CV for free' })}</a>
+            <button type="button" onClick={onDemo}>{hiba}<ArrowRight className="flip-rtl" size={17} aria-hidden="true" /></button>
+            <button type="button" onClick={() => onSpeak(`${heading.map((line) => t(lang, line)).join(' ')} ${intro} ${SERVICE_LINKS.map((service) => t(lang, service.label)).join('. ')}.`)}><Volume2 size={17} aria-hidden="true" />{t(lang, { fr: 'Écouter cette page', ar: 'الاستماع إلى الصفحة', en: 'Listen to this page' })}</button>
           </div>
         </div>
-        <figure className="landing-sample">
-          <figcaption>
-            <FileText size={15} aria-hidden="true" />
-            {t(lang, { fr: 'Exemple de profil', ar: 'مثال لملف مهني', en: 'Sample profile' })}
-          </figcaption>
-          <strong className="landing-sample-name">{t(lang, { fr: 'Hiba', ar: 'هبة', en: 'Hiba' })}</strong>
-          <span>{t(lang, { fr: 'Assistante administrative · Ouarzazate', ar: 'مساعدة إدارية · ورزازات', en: 'Administrative assistant · Ouarzazate' })}</span>
-          <ul>{DEMO_PASSPORT.skills.map((s) => <li key={s}>{skillLabel(lang, s)}</li>)}</ul>
+        <figure className="talent-portrait">
+          <picture>
+            <source media="(max-width: 680px)" srcSet="/media/qadirin-hero-small.webp" />
+            <img src="/media/qadirin-hero.webp" fetchPriority="high" width="800" height="1000" alt={t(lang, { fr: 'Une professionnelle marocaine en fauteuil roulant à son bureau.', ar: 'مهنية مغربية تستخدم كرسيًا متحركًا في مكتبها.', en: 'A Moroccan professional using a wheelchair at her desk.' })} />
+          </picture>
+          {demoOffer && <figcaption><a href={offersLink({ offer: demoOffer.id })}>
+            <span className="portrait-icon"><Briefcase size={22} aria-hidden="true" /></span>
+            <span><small>{demoLabel}</small><strong dir="auto">{offerLabel(demoOffer, lang).title}</strong><small dir="auto">{offerLabel(demoOffer, lang).city}</small></span>
+            <ArrowUpRight size={19} className="flip-rtl" aria-hidden="true" />
+          </a></figcaption>}
         </figure>
       </section>
 
-      <section id="projet" className="landing-section" aria-labelledby="projet-h">
-        <h2 id="projet-h">{t(lang, { fr: 'Le projet', ar: 'ما هو المشروع؟', en: 'The project' })}</h2>
-        <p className="landing-lead">
-          {t(lang, {
-            fr: `Au Maroc, seulement ${rgph2024.employedPct} % des personnes en situation de handicap ont un emploi (RGPH 2024). Les droits, les aides et les offres existent, mais ils sont dispersés. Qadirin les réunit au même endroit.`,
-            ar: `في المغرب، ${rgph2024.employedPct}% فقط من الأشخاص في وضعية إعاقة لديهم عمل (إحصاء 2024). الحقوق والمساعدات وفرص الشغل موجودة لكنها متفرقة، وقادرين تجمعها في مكان واحد.`,
-            en: `In Morocco, only ${rgph2024.employedPct}% of people with disabilities have a job (2024 census). Rights, support, and jobs exist but are scattered. Qadirin brings them together in one place.`,
-          })}
-        </p>
-        <ol className="landing-steps">
-          {steps.map((s) => (
-            <li key={s.title.fr}>
-              <h3>{t(lang, s.title)}</h3>
-              <p>{t(lang, s.text)}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="talent-section" aria-labelledby="service-title">
+        <h2 id="service-title">{t(lang, { fr: 'Que souhaitez-vous faire aujourd’hui ?', ar: 'ماذا تريد أن تفعل اليوم؟', en: 'What would you like to do today?' })}</h2>
+        <div className="talent-services">{SERVICE_LINKS.map(({ href, icon: Icon, label, title, desc }) => (
+          <a href={href} key={href}><Icon size={27} aria-hidden="true" /><h3>{t(lang, title ?? label)}</h3><p>{t(lang, desc)}</p><ArrowRight size={21} className="flip-rtl" aria-hidden="true" /></a>
+        ))}</div>
       </section>
 
-      <section id="comptes" className="landing-section" aria-labelledby="comptes-h">
-        <h2 id="comptes-h">{t(lang, { fr: 'Un espace pour chacun', ar: 'فضاء خاص بكل فئة', en: 'A space for everyone' })}</h2>
-        <ul className="landing-audiences">
-          {audiences.map(({ icon: Icon, title, text }) => (
-            <li key={title.fr}>
-              <Icon size={24} aria-hidden="true" />
-              <div>
-                <h3>{t(lang, title)}</h3>
-                <p>{t(lang, text)}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <a href="#/connexion" className="btn-primary landing-link">
-          {t(lang, { fr: 'Essayer un compte de démonstration', ar: 'جرّب حسابًا تجريبيًا', en: 'Try a demo account' })}
-        </a>
+      <section className="talent-section" aria-labelledby="featured-title">
+        <div className="section-heading"><h2 id="featured-title">{t(lang, { fr: 'Des opportunités adaptées à vos compétences.', ar: 'فرص تناسب مهاراتك.', en: 'Opportunities that fit your skills.' })}</h2><a className="btn-secondary" href="#/emploi">{t(lang, { fr: 'Toutes les offres', ar: 'كل العروض', en: 'All jobs' })}<ArrowRight className="flip-rtl" size={18} aria-hidden="true" /></a></div>
+        <div className="talent-jobs">{featured.map((offer) => (
+          <article key={offer.id}>
+            <small className="job-source">{demoLabel}</small>
+            <h3 dir="auto">{offerLabel(offer, lang).title}</h3>
+            <p dir="auto">{offer.company} · {offerLabel(offer, lang).city}</p>
+            <p dir="auto">{offer.contract}{offer.salary && !offer.contract.includes(offer.salary) ? ` · ${offer.salary}` : ''}</p>
+            <p className="job-skills">{offer.skills.map((skill) => skillLabel(lang, skill)).join(' · ')}</p>
+            <WorkplaceAccessibility lang={lang} offer={offer} />
+            <a className="talent-detail" href={offersLink({ offer: offer.id })}>{t(lang, { fr: 'Voir l’offre', ar: 'عرض التفاصيل', en: 'View job' })}<ArrowRight className="flip-rtl" size={18} aria-hidden="true" /></a>
+          </article>
+        ))}</div>
       </section>
 
-      <section id="a-propos" className="landing-section" aria-labelledby="about-h">
-        <h2 id="about-h">{t(lang, { fr: 'Qui sommes-nous ?', ar: 'من نحن؟', en: 'About us' })}</h2>
-        <p className="landing-lead">
-          {t(lang, {
-            fr: 'Nous sommes l’équipe 11 du Hackathon Open Data, 3e édition. Nous transformons les données publiques marocaines en un service simple pour les personnes en situation de handicap.',
-            ar: 'نحن الفريق 11 في هاكاثون البيانات المفتوحة، الدورة الثالثة. نحوّل البيانات العمومية المغربية إلى خدمة بسيطة للأشخاص في وضعية إعاقة.',
-            en: 'We are team 11 of the Open Data Hackathon, 3rd edition. We turn Moroccan public data into a simple service for people with disabilities.',
-          })}
-        </p>
-        <dl className="landing-facts">
-          <div>
-            <dt>{t(lang, { fr: 'Nos données', ar: 'بياناتنا', en: 'Our data' })}</dt>
-            <dd>{t(lang, { fr: '1 414 structures officielles publiées sur data.gov.ma.', ar: '1414 مؤسسة رسمية منشورة على data.gov.ma.', en: '1,414 official places published on data.gov.ma.' })}</dd>
+      <section className="talent-section talent-support" aria-labelledby="support-title">
+        <div>
+          <h2 id="support-title">{t(lang, { fr: 'Un accompagnement près de chez vous.', ar: 'دعم بالقرب منك.', en: 'Support close to home.' })}</h2>
+          <p>{t(lang, { fr: 'Recherchez un centre COAPH, un lieu de formation ou une association à partir des données ouvertes marocaines.', ar: 'ابحث عن مركز توجيه أو مكان للتكوين أو جمعية انطلاقًا من البيانات المغربية المفتوحة.', en: 'Find a COAPH centre, training provider or association using Moroccan open data.' })}</p>
+          <form className="place-search" onSubmit={(event) => {event.preventDefault(); window.location.hash = `#/lieux?${new URLSearchParams({ q: placeQuery })}`;}}>
+            <label>{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}<input type="search" className="input-text" value={placeQuery} onChange={(event) => setPlaceQuery(event.target.value)} /></label>
+            <button className="btn-primary" type="submit">{action}</button>
+          </form>
+          <div className="talent-actions">
+            <a href="#/lieux?vue=carte"><MapPin size={17} aria-hidden="true" />{t(lang, { fr: 'Ouvrir la carte', ar: 'فتح الخريطة', en: 'Open map' })}</a>
+            <a href="#/lieux">{t(lang, { fr: 'Consulter la liste', ar: 'عرض القائمة', en: 'Browse the list' })}</a>
           </div>
-          <div>
-            <dt>{t(lang, { fr: 'Votre vie privée', ar: 'خصوصيتك', en: 'Your privacy' })}</dt>
-            <dd>{t(lang, { fr: 'Jamais de diagnostic médical. Sans compte, vos réponses restent sur votre appareil. Avec un compte, vous choisissez qui les voit.', ar: 'لا نطلب أي تشخيص طبي، بدون حساب تبقى أجوبتك على جهازك، ومع الحساب تختار من يراها.', en: 'Never a medical diagnosis. Without an account, your answers stay on your device. With one, you choose who sees them.' })}</dd>
-          </div>
-          <div>
-            <dt>{t(lang, { fr: 'Où en est le projet ?', ar: 'أين وصل المشروع؟', en: 'Project status' })}</dt>
-            <dd>{t(lang, { fr: 'C’est un prototype : les offres d’entreprises affichées sont des exemples.', ar: 'نسخة أولية: عروض الشركات المعروضة أمثلة تجريبية.', en: 'This is a prototype: the company offers shown are examples.' })}</dd>
-          </div>
-        </dl>
+          <small className="support-source">
+            <a href="https://data.gov.ma/">data.gov.ma · ODbL</a>
+            {coaphSource && <> · <a href={coaphSource.url}>{t(lang, { fr: 'Répertoire COAPH', ar: 'دليل مراكز التوجيه', en: 'COAPH directory' })}</a> · <time dateTime={coaphSource.updated}>{new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : lang, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${coaphSource.updated}-01T00:00:00Z`))}</time></>}
+          </small>
+        </div>
+        <div className="support-preview">
+          <svg aria-hidden="true" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid meet">
+            <path d="M0 46H400M0 92H400M0 138H400M0 184H400M80 0V230M160 0V230M240 0V230M320 0V230" fill="none" stroke="currentColor" strokeOpacity=".19" />
+            {places.filter((place) => place.lat && place.lon).map((place) => <circle key={place.id} cx={((place.lon + 18) / 18) * 360 + 20} cy={((36 - place.lat) / 16) * 206 + 12} r="3" fill="currentColor" opacity=".45" />)}
+          </svg>
+          <ul>{supportPreview.map((place) => <li key={place.id}><MapPin size={17} aria-hidden="true" /><span><span dir="auto">{lang === 'ar' && place.nameAr ? place.nameAr : place.nameFr}</span><small>{t(lang, { fr: 'Accessibilité à vérifier', ar: 'الولوجية تحتاج إلى تحقق', en: 'Accessibility to verify' })}</small></span></li>)}</ul>
+          {!supportPreview.length && <p role="status">{t(lang, { fr: 'Aucun résultat dans cet aperçu.', ar: 'لا توجد نتائج في هذه المعاينة.', en: 'No matches in this preview.' })}</p>}
+        </div>
       </section>
+
+      <section className="talent-section talent-journey" aria-labelledby="journey-title">
+        <div><p className="talent-kicker">{t(lang, { fr: 'Profil de démonstration', ar: 'ملف تجريبي', en: 'Demo profile' })}</p><h2 id="journey-title">{hiba}.</h2><p dir="auto">{t(lang, { fr: DEMO_PASSPORT.profile?.targetJob ?? '', ar: 'مساعدة إدارية · ورزازات', en: 'Administrative assistant' })}{lang !== 'ar' && <> · {DEMO_PASSPORT.city}</>}</p><button type="button" className="btn-primary" onClick={onDemo}>{t(lang, { fr: 'Ouvrir la démo de Hiba', ar: 'فتح حساب هبة التجريبي', en: 'Open Hiba’s demo' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></button></div>
+        <ol>{journey.map((step, index) => <li key={step.fr}><details><summary>{t(lang, step)}</summary><p>{t(lang, journeyDetails[index])}</p></details></li>)}</ol>
+      </section>
+
+      <section className="talent-section talent-employers" aria-labelledby="employer-title">
+        <img src="/media/qadirin-employers.webp" loading="lazy" width="760" height="506" alt={t(lang, { fr: 'Des collègues examinent des maquettes dans un atelier.', ar: 'زملاء يراجعون تصاميم في ورشة عمل.', en: 'Colleagues reviewing layouts in a design workshop.' })} />
+        <div><h2 id="employer-title">{t(lang, { fr: 'Recrutez des compétences.', ar: 'وظّف أصحاب الكفاءات.', en: 'Hire for skills.' })}</h2><p>{t(lang, { fr: 'Apprenez à adapter un poste, rédigez une offre et consultez les profils que les candidats ont choisi de partager.', ar: 'تعرّف على كيفية تهيئة منصب، واكتب عرض عمل، واطّلع على الملفات التي اختار المرشحون مشاركتها.', en: 'Learn how to adapt a role, draft an offer and review profiles that candidates choose to share.' })}</p><a href="#/employeur" className="btn-primary">{t(lang, { fr: 'Essayer l’espace employeur', ar: 'جرّب فضاء المشغّل', en: 'Try the employer workspace' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></a></div>
+      </section>
+
+      <section className="talent-section talent-trust" aria-labelledby="trust-title"><h2 id="trust-title">{t(lang, { fr: 'Vos données, vos choix.', ar: 'بياناتك، اختياراتك.', en: 'Your data, your choices.' })}</h2><p>{t(lang, { fr: 'Vous décidez si votre profil peut être partagé. Les offres d’entreprises illustrent le parcours de candidature. Les répertoires et les archives proviennent de données ouvertes. La présence d’un lieu dans le répertoire ne confirme pas son accessibilité.', ar: 'أنت من يقرر مشاركة ملفك. عروض الشركات أمثلة لتجربة الترشح. تستند الأدلة والأرشيفات إلى البيانات المفتوحة. إدراج مكان في الدليل لا يؤكد إمكانية الولوج إليه.', en: 'You decide whether to share your profile. Company listings demonstrate the application process. Directories and archives come from open data. A directory listing does not verify accessibility.' })}</p><a href="#/a-propos">{t(lang, { fr: 'Sources et confidentialité', ar: 'المصادر والخصوصية', en: 'Sources and privacy' })}</a></section>
     </main>
   );
 }

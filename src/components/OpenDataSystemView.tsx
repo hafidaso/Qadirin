@@ -213,7 +213,7 @@ export default function OpenDataSystemView({
 
       <div className="panel">
         <h2 className="section-title">{t(lang, { fr: 'Catalogue des 10 jeux officiels synchronisés', ar: 'قائمة الـ10 ملفات الرسمية المتزامنة', en: 'Catalog of 10 official synced datasets' })}</h2>
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
           <table className="data-table">
             <thead>
               <tr>

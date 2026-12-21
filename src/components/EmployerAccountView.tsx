@@ -92,9 +92,9 @@ export default function EmployerAccountView({
         <div>
           <h1 id="emp-heading">
             {t(lang, {
-              fr: 'Espace Employeur : passeports reçus et adaptation',
-              ar: 'حساب الشركة: الجوازات الواردة وتكييف المناصب',
-              en: 'Employer Portal: received passports & job adaptation',
+              fr: 'Espace employeur',
+              ar: 'فضاء المشغّل',
+              en: 'Employer workspace',
             })}
           </h1>
           <p>
@@ -105,7 +105,9 @@ export default function EmployerAccountView({
             })}
           </p>
         </div>
-        <div className="seg-group-light" role="group" aria-label="Outils employeur">
+      </div>
+
+      <div className="seg-group-light role-actions" role="group" aria-label={t(lang, { fr: 'Outils employeur', ar: 'أدوات المشغّل', en: 'Hiring tools' })}>
           <button type="button" className="seg-btn" aria-pressed={subTab === 'passports'} onClick={() => setSubTab('passports')}>
             {t(lang, { fr: `Passeports reçus (${passports.length})`, ar: `الجوازات الواردة (${passports.length})`, en: `Received passports (${passports.length})` })}
           </button>
@@ -119,8 +121,6 @@ export default function EmployerAccountView({
             {t(lang, { fr: 'Publier une offre', ar: 'نشر عرض شغل', en: 'Post a job' })}
           </button>
         </div>
-      </div>
-
       {subTab === 'adapter' && <JobAdapterView lang={lang} onSpeak={onSpeak} />}
       {subTab === 'audit' && <EmployerAiRewriter lang={lang} />}
 
@@ -191,7 +191,7 @@ export default function EmployerAccountView({
               )}
               {active.note && <p className="rights-meta">« {active.note} »</p>}
 
-              <div className="data-table-wrap" style={{ margin: '1rem 0' }}>
+              <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })} style={{ margin: '1rem 0' }}>
                 <table className="data-table">
                   <thead>
                     <tr>
@@ -208,6 +208,7 @@ export default function EmployerAccountView({
                           <td>
                             <select
                               className="input-select"
+                              aria-label={opt ? t(lang, opt.label) : nid}
                               value={needMap[nid] ?? active.needResponses[nid] ?? 'pending'}
                               onChange={(e) =>
                                 setNeedMap((prev) => ({ ...prev, [nid]: e.target.value as AccommodationStatus }))
@@ -266,7 +267,7 @@ export default function EmployerAccountView({
             </h2>
             <div>
               <label className="field-label" htmlFor="off-title">{t(lang, { fr: 'Intitulé du poste', ar: 'عنوان المنصب', en: 'Job title' })}</label>
-              <input id="off-title" className="input-text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex. Assistant(e) comptable junior" required />
+              <input id="off-title" className="input-text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t(lang, { fr: 'Ex. Assistant comptable junior', ar: 'مثال: مساعد محاسب مبتدئ', en: 'e.g. Junior accounting assistant' })} required />
             </div>
             <div>
               <label className="field-label" htmlFor="off-city">{t(lang, { fr: 'Ville', ar: 'المدينة', en: 'City' })}</label>

@@ -80,7 +80,7 @@ export default function EmployerAiRewriter({ lang }: { lang: Lang }) {
             {result.adaptations.length > 0 && (
               <div className="divider-top">
                 <h3 style={{ margin: '0 0 0.35rem' }}>{t(lang, { fr: 'Aménagements indicatifs', ar: 'تهيئات وتقدير أولي', en: 'Indicative adjustments' })}</h3>
-                <div className="data-table-wrap">
+                <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
                   <table className="data-table">
                     <thead>
                       <tr>

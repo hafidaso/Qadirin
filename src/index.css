@@ -1,19 +1,14 @@
-/* Makani · Trajectoire Inclusive
-   Design system: Moroccan civic atlas palette (mineral paper, Atlantic ink, deep civic teal)
-   Fonts: Atkinson Hyperlegible (FR/EN) + IBM Plex Sans Arabic (AR)
-   Discipline: 3 body font sizes, WCAG 2.2 AA default / AAA high-contrast mode */
-
 :root {
-  --bg: #f5f7f8;
+  --bg: #faf9f5;
   --surface: #ffffff;
-  --surface-subtle: #ecf1f4;
-  --ink: #0f2933;
-  --ink-muted: #455c66;
-  --border: #d4dde3;
-  --border-strong: #b0bfc9;
-  --accent: #0e5a6d;
-  --accent-hover: #0a4554;
-  --accent-soft: #e2f0f4;
+  --surface-subtle: #f1f5ef;
+  --ink: #152724;
+  --ink-muted: #475953;
+  --border: #d8e3dd;
+  --border-strong: #73867c;
+  --accent: #075e54;
+  --accent-hover: #06483f;
+  --accent-soft: #ddf3e9;
   --accent-ink: #ffffff;
 
   /* Semantic statuses (used strictly in data tables, map legend & match matrices) */
@@ -40,17 +35,17 @@
   --cat-hospital: #0f766e;
   --cat-bts: #4338ca;
 
-  /* Strict 3-size body scale (+ brand/h1 display exempt) */
+  /* Shared workspace type scale */
   --text-brand: 1.375rem;
   --text-h1: clamp(1.75rem, 3vw, 2.35rem);
-  --text-h2: 1.25rem;
-  --text-body: 0.9375rem;
-  --text-sm: 0.8125rem;
+  --text-h2: 1.375rem;
+  --text-body: 1.0625rem;
+  --text-sm: 0.9375rem;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --font-latin: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
-  --font-ar: 'IBM Plex Sans Arabic', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ar: 'Alexandria', 'Plus Jakarta Sans', system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --container-max: 1320px;
 }

@@ -25,15 +25,15 @@ export default function AssociationAccountView({
   const verified = reports.filter((r) => r.status === 'verified').length;
 
   const heading = t(lang, {
-    fr: 'Espace Association / COAPH : validation terrain',
-    ar: 'حساب الجمعية / مركز COAPH: التحقق الميداني',
-    en: 'Association / COAPH Portal: field verification',
+    fr: 'Vérifications sur le terrain',
+    ar: 'التحقق الميداني',
+    en: 'Field verification',
   });
 
   const subtitle = t(lang, {
-    fr: 'Chaque signalement citoyen arrive avec le badge « déclaré ». Après vérification, il passe en « vérifié » sur la carte publique et rejoint le jeu mensuel data.gov.ma (ODbL).',
-    ar: 'كل تبليغ جديد يصل بشارة «مصرّح به». بعد التحقق الميداني يتحول فورًا إلى «مؤكد» على الخريطة العمومية ويدخل ضمن حزمة data.gov.ma الشهرية.',
-    en: 'Every citizen report arrives tagged "reported". After field review, it updates live to "verified" on the public map and enters the monthly ODbL export.',
+    fr: 'Examinez les signalements et consignez vos observations. Les validations de démonstration se reflètent dans la carte de l’espace candidat sur cet appareil.',
+    ar: 'راجع التبليغات وسجّل ملاحظاتك. تظهر نتائج التحقق التجريبية في خريطة فضاء المرشح على هذا الجهاز.',
+    en: 'Review submitted reports and record your findings. Demo decisions are reflected on the candidate map on this device.',
   });
 
   return (
@@ -47,25 +47,6 @@ export default function AssociationAccountView({
           <Volume2 size={16} aria-hidden="true" />
           {t(lang, UI.readAloud)}
         </button>
-      </div>
-
-      <div className="metrics-row">
-        <div className="metric-cell">
-          <div className="metric-value alert tabular">{pending}</div>
-          <div className="metric-label">{t(lang, { fr: 'Signalements « déclaré » en attente', ar: 'تبليغات بانتظار التحقق', en: 'Pending "reported" reviews' })}</div>
-        </div>
-        <div className="metric-cell">
-          <div className="metric-value accent tabular">{verified}</div>
-          <div className="metric-label">{t(lang, { fr: 'Lieux passés en « vérifié »', ar: 'أماكن مؤكدة ميدانيًا', en: 'Places verified in the field' })}</div>
-        </div>
-        <div className="metric-cell">
-          <div className="metric-value tabular">4</div>
-          <div className="metric-label">{t(lang, { fr: 'Centres COAPH en Drâa-Tafilalet', ar: 'مراكز COAPH بدرعة-تافيلالت', en: 'COAPH centers in Draa-Tafilalet' })}</div>
-        </div>
-        <div className="metric-cell">
-          <div className="metric-value alert tabular">0</div>
-          <div className="metric-label">{t(lang, { fr: 'COAPH à Midelt (priorité mobile)', ar: 'COAPH بميدلت (أولوية قافلة متنقلة)', en: 'COAPH in Midelt (mobile priority)' })}</div>
-        </div>
       </div>
 
       <div className="panel" style={{ marginBottom: '1.5rem' }}>
@@ -104,6 +85,7 @@ export default function AssociationAccountView({
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.65rem', alignItems: 'center' }}>
                 <input
                   type="text"
+                  aria-label={t(lang, { fr: 'Note de vérification', ar: 'ملاحظة التحقق', en: 'Verification note' })}
                   className="input-text"
                   style={{ flex: '1 1 260px' }}
                   value={notes[rep.id] ?? ''}
@@ -138,7 +120,7 @@ export default function AssociationAccountView({
 
       <div className="panel">
         <h2 className="section-title">{t(lang, { fr: 'Couverture Drâa-Tafilalet par province (data.gov.ma)', ar: 'تغطية أقاليم درعة-تافيلالت (data.gov.ma)', en: 'Draa-Tafilalet coverage by province (data.gov.ma)' })}</h2>
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
           <table className="data-table">
             <thead>
               <tr>
@@ -171,6 +153,27 @@ export default function AssociationAccountView({
           </table>
         </div>
       </div>
+      <details className="market-method"><summary>{t(lang, { fr: 'Bilan des signalements', ar: 'حصيلة التبليغات', en: 'Report overview' })}</summary>
+      <div className="metrics-row">
+        <div className="metric-cell">
+          <div className="metric-value alert tabular">{pending}</div>
+          <div className="metric-label">{t(lang, { fr: 'Signalements « déclaré » en attente', ar: 'تبليغات بانتظار التحقق', en: 'Pending "reported" reviews' })}</div>
+        </div>
+        <div className="metric-cell">
+          <div className="metric-value accent tabular">{verified}</div>
+          <div className="metric-label">{t(lang, { fr: 'Lieux passés en « vérifié »', ar: 'أماكن مؤكدة ميدانيًا', en: 'Places verified in the field' })}</div>
+        </div>
+        <div className="metric-cell">
+          <div className="metric-value tabular">4</div>
+          <div className="metric-label">{t(lang, { fr: 'Centres COAPH en Drâa-Tafilalet', ar: 'مراكز COAPH بدرعة-تافيلالت', en: 'COAPH centers in Draa-Tafilalet' })}</div>
+        </div>
+        <div className="metric-cell">
+          <div className="metric-value alert tabular">0</div>
+          <div className="metric-label">{t(lang, { fr: 'COAPH à Midelt (priorité mobile)', ar: 'COAPH بميدلت (أولوية قافلة متنقلة)', en: 'COAPH in Midelt (mobile priority)' })}</div>
+        </div>
+      </div>
+
+      </details>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Building2, Database, FileText, HeartHandshake, Landmark, UserRound, Users } from 'lucide-react';
+import { ArrowRight, Building2, Database, FileText, HeartHandshake, Landmark, UserRound } from 'lucide-react';
 import { supabase } from '../utils/supabase';
 import AuthForm from './AuthForm';
 import { UI, t } from '../i18n';
@@ -7,6 +7,7 @@ import type { AccountRole, Lang } from '../types';
 
 interface LoginViewProps {
   lang: Lang;
+  initialGroup?: 'person' | 'organisation' | null;
   hasProfile: boolean;
   accountEmail: string; // '' = signed out
   recovering: boolean;
@@ -21,13 +22,13 @@ const ORGANISATIONS: { role: AccountRole; icon: typeof Building2 }[] = [
   { role: 'opendata', icon: Database },
 ];
 
-export default function LoginView({ lang, hasProfile, accountEmail, recovering, onAccount, onEnter }: LoginViewProps) {
-  const [group, setGroup] = useState<'person' | 'organisation' | null>(null);
+export default function LoginView({ lang, initialGroup = null, hasProfile, accountEmail, recovering, onAccount, onEnter }: LoginViewProps) {
+  const [group, setGroup] = useState<'person' | 'organisation' | null>(initialGroup);
   const demo = t(lang, { fr: 'Démo', ar: 'تجريبي', en: 'Demo' });
 
   const entry = (key: string, Icon: typeof Building2, title: string, desc: string, onClick: () => void, isDemo: boolean) => (
     <li key={key}>
-      <button type="button" className="login-entry" onClick={onClick}>
+      <button type="button" className="login-entry" id={`entry-${key}`} onClick={onClick}>
         <Icon size={22} aria-hidden="true" />
         <span className="login-entry-text">
           <strong>{title}</strong>
@@ -60,20 +61,32 @@ export default function LoginView({ lang, hasProfile, accountEmail, recovering, 
           {entry('account', UserRound, t(lang, { fr: 'Continuer avec mon compte', ar: 'المتابعة بحسابي', en: 'Continue with my account' }), accountEmail, onAccount, false)}
         </ul>
       )}
-      <p className="landing-lead" id="login-q">{t(lang, { fr: 'Qui êtes-vous ?', ar: 'من أنت؟', en: 'Who are you?' })}</p>
+      <p className="landing-lead" id="login-q">{t(lang, { fr: 'Quel espace souhaitez-vous ouvrir ?', ar: 'أي فضاء تريد فتحه؟', en: 'Which workspace would you like to open?' })}</p>
 
       <div className="login-groups" role="group" aria-labelledby="login-q">
-        <button type="button" className="login-group" aria-pressed={group === 'person'} onClick={() => setGroup('person')}>
-          <UserRound size={28} aria-hidden="true" />
-          {t(lang, { fr: 'Une personne en situation de handicap', ar: 'شخص في وضعية إعاقة', en: 'A person with a disability' })}
+        <button type="button" className="login-group" aria-expanded={group === 'person'} aria-controls="login-choices" onClick={() => setGroup('person')}>
+          <UserRound size={25} aria-hidden="true" />
+          {t(lang, { fr: 'Je cherche un emploi', ar: 'أبحث عن عمل', en: 'I’m looking for work' })}
         </button>
-        <button type="button" className="login-group" aria-pressed={group === 'organisation'} onClick={() => setGroup('organisation')}>
-          <Users size={28} aria-hidden="true" />
-          {t(lang, { fr: 'Une entreprise, une association ou une administration', ar: 'شركة أو جمعية أو إدارة', en: 'A company, association, or public body' })}
-        </button>
+        {[
+          { icon: Building2, label: { fr: 'Je recrute', ar: 'أبحث عن موظفين', en: 'I’m hiring' } },
+          { icon: HeartHandshake, label: { fr: 'Je représente une association', ar: 'أمثّل جمعية', en: 'I represent an association' } },
+          { icon: Landmark, label: { fr: 'Je représente une administration', ar: 'أمثّل إدارة', en: 'I represent a public body' } },
+        ].map(({ icon: Icon, label }, index) => (
+          <button key={label.fr} type="button" className="login-group" aria-controls="login-choices" onClick={() => {
+            setGroup('organisation');
+            requestAnimationFrame(() => document.getElementById(`entry-${ORGANISATIONS[index].role}`)?.focus());
+          }}><Icon size={25} aria-hidden="true" />{t(lang, label)}</button>
+        ))}
       </div>
+      <ul className="login-list">
+        {entry('hiba', FileText,
+          t(lang, { fr: 'Découvrir le compte de Hiba', ar: 'اكتشف حساب هبة', en: 'Explore Hiba’s account' }),
+          t(lang, { fr: 'Un profil déjà rempli pour découvrir le service.', ar: 'ملف معبأ مسبقًا لاكتشاف الخدمة.', en: 'A completed profile to discover the service.' }),
+          () => onEnter('jeune', true), true)}
+      </ul>
 
-      <div aria-live="polite">
+      <div id="login-choices">
         {group === 'person' && (
           <>
           {supabase && !accountEmail && <AuthForm key="person" lang={lang} kind="person" onDone={onAccount} />}
@@ -84,12 +97,6 @@ export default function LoginView({ lang, hasProfile, accountEmail, recovering, 
               hasProfile ? t(lang, { fr: 'Continuer avec mon profil', ar: 'المتابعة بملفي', en: 'Continue with my profile' }) : t(lang, { fr: 'Créer mon profil', ar: 'إنشاء ملفي', en: 'Create my profile' }),
               t(lang, { fr: 'Sans mot de passe. Vos réponses restent sur cet appareil.', ar: 'بدون كلمة مرور. تبقى أجوبتك على هذا الجهاز.', en: 'No password. Your answers stay on this device.' }),
               () => onEnter('jeune', false), false
-            )}
-            {entry(
-              'hiba', FileText,
-              t(lang, { fr: 'Voir le compte de Hiba', ar: 'عرض حساب هبة', en: 'See Hiba’s account' }),
-              t(lang, { fr: 'Un profil déjà rempli pour découvrir le service.', ar: 'ملف معبأ مسبقًا لاكتشاف الخدمة.', en: 'A completed profile to discover the service.' }),
-              () => onEnter('jeune', true), true
             )}
           </ul>
           </>

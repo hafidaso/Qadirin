@@ -57,7 +57,7 @@ export default function ObservatoryView({
     <section aria-labelledby="obs-heading">
       <div className="view-head">
         <div>
-          <h1 id="obs-heading">{heading}</h1>
+          <h2 id="obs-heading">{heading}</h2>
           <p>{subtitle}</p>
         </div>
         <button
@@ -220,7 +220,7 @@ export default function ObservatoryView({
             en: 'Degree gap: data.gov.ma vs HCP context (Tier 2)',
           })}
         </h2>
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
           <table className="data-table">
             <thead>
               <tr>
@@ -274,7 +274,7 @@ export default function ObservatoryView({
             en: 'All 12 Moroccan regions (COAPH 2024 × CNSS 2022)',
           })}
         </h2>
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
           <table className="data-table">
             <thead>
               <tr>
@@ -308,7 +308,7 @@ export default function ObservatoryView({
             en: 'CNSS social protection: verified units (2021 vs 2022)',
           })}
         </h2>
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
           <table className="data-table">
             <thead>
               <tr>
@@ -349,7 +349,7 @@ export default function ObservatoryView({
             en: 'Official data.gov.ma sources used (Tier 1)',
           })}
         </h2>
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Tableau de données', ar: 'جدول البيانات', en: 'Data table' })}>
           <table className="data-table">
             <thead>
               <tr>

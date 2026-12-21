@@ -162,7 +162,8 @@ export default function ProfileForm({ lang, existing, inAccount, onSave }: Profi
   );
 
   return (
-    <div className="panel">
+    <div className="panel profile-wizard">
+      <div className="wizard-progress" aria-hidden="true"><span style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
       <div className="wizard-steps" role="group" aria-label={t(lang, { fr: 'Étapes du formulaire', ar: 'خطوات الاستمارة', en: 'Form steps' })}>
         {STEPS.map((label, i) => (
           <button key={i} type="button" className={`wizard-step-btn ${step === i ? 'is-active' : ''}`} aria-current={step === i ? 'step' : undefined} onClick={() => goTo(i)}>
