@@ -53,3 +53,24 @@ export function regionGaps(): RegionGap[] {
     })
     .sort((a, b) => b.peoplePerCentre - a.peoplePerCentre);
 }
+
+export interface PlanStep {
+  region: RegionGap;
+  province: UncoveredProvince;
+}
+
+/** Order of opening: each new desk goes to the region with the most people per centre at that moment. */
+export function openingOrder(regions: RegionGap[]): PlanStep[] {
+  const left = regions.map((region) => ({ region, centres: region.coaphCount, todo: [...region.uncovered] }));
+  const order: PlanStep[] = [];
+  for (;;) {
+    const next = left.filter((r) => r.todo.length).sort((a, b) => b.region.people / b.centres - a.region.people / a.centres)[0];
+    if (!next) return order;
+    order.push({ region: next.region, province: next.todo.shift()! });
+    next.centres++;
+  }
+}
+
+/** People per centre once the desks of the plan are open. A desk counts as one centre. */
+export const loadAfter = (r: RegionGap, opened: ReadonlySet<string>) =>
+  r.people / (r.coaphCount + r.uncovered.filter((p) => opened.has(p.nameFr)).length);

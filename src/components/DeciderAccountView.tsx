@@ -5,6 +5,7 @@ import type { Lang } from '../types';
 import { UI, t } from '../i18n';
 import { CENSUS_REPORT, regionGaps } from '../utils/coverage';
 import MinistryDashboard from './MinistryDashboard';
+import MinistryMap3D from './MinistryMap3D';
 
 interface MinisterialProject {
   id: string;
@@ -165,7 +166,7 @@ interface DeciderAccountViewProps {
 }
 
 export default function DeciderAccountView({ lang, onSpeak, children }: DeciderAccountViewProps) {
-  const [tab, setTab] = useState<'decide' | 'explore'>('decide');
+  const [tab, setTab] = useState<'map' | 'decide' | 'explore'>('map');
   const [regionCode, setRegionCode] = useState(REGIONS[0].code);
   const number = new Intl.NumberFormat(lang === 'ar' ? 'ar-MA' : lang);
   const { rgph2024 } = qadirinSummary;
@@ -210,10 +211,23 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
   const exploreTitle = t(lang, { fr: 'Explorer les données', ar: 'استكشاف البيانات', en: 'Explore the data' });
   const tabs = (
     <div className="seg-group-light dash-tabs" role="group" aria-label={t(lang, { fr: 'Affichage', ar: 'طريقة العرض', en: 'View' })}>
+      <button type="button" className="seg-btn" aria-pressed={tab === 'map'} onClick={() => setTab('map')}>{t(lang, { fr: 'Carte 3D', ar: 'الخريطة 3D', en: '3D map' })}</button>
       <button type="button" className="seg-btn" aria-pressed={tab === 'decide'} onClick={() => setTab('decide')}>{heading}</button>
       <button type="button" className="seg-btn" aria-pressed={tab === 'explore'} onClick={() => setTab('explore')}>{exploreTitle}</button>
     </div>
   );
+
+  if (tab === 'map') {
+    return (
+      <section aria-labelledby="dec-heading">
+        <div className="view-head model-head">
+          <h1 id="dec-heading">{t(lang, { fr: 'Où ouvrir le prochain point d’accueil ?', ar: 'أين نفتح الشباك القادم؟', en: 'Where should the next desk open?' })}</h1>
+          {tabs}
+        </div>
+        <MinistryMap3D lang={lang} />
+      </section>
+    );
+  }
 
   if (tab === 'explore') {
     return (
