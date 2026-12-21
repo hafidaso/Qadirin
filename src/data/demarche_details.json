@@ -1,0 +1,1103 @@
+{
+ "checkedOn": "2026-12-21",
+ "docs": {
+  "نسخة من بطاقة التعريف الوطنية أو وثيقة تثبت هوية الشخص المعاق أو عقد الازدياد للقاصرين": [
+   "Copie de la CNI, ou document prouvant l’identité de la personne handicapée, ou acte de naissance pour les mineurs",
+   "Copy of the national ID card, or proof of the disabled person’s identity, or a birth certificate for minors"
+  ],
+  "استمارة الإعاقة مسلمة من إدارة التعاون الوطني": [
+   "Formulaire « handicap » remis par l’Entraide nationale",
+   "“Disability” form issued by Entraide Nationale"
+  ],
+  "ملف طبي عند الاقتضاء": [
+   "Dossier médical, si nécessaire",
+   "Medical file, if needed"
+  ],
+  "طلب الحصول على شهادة طبية تثبت الإعاقة": [
+   "Demande de certificat médical attestant le handicap",
+   "Request for the medical certificate proving disability"
+  ],
+  "بالنسبة للمؤمن أو الأرملة": [
+   "Pour l’assuré(e), la veuve ou le veuf :",
+   "For the insured person, widow or widower:"
+  ],
+  "استمارة طلب تمديد الحق في الاستفادة من الخدمات المضمونة برسم نظام التأمين الإجباري الأساسي عن المرض": [
+   "Formulaire de demande de prolongation du droit aux prestations de l’AMO",
+   "Form requesting extended AMO health cover"
+  ],
+  "صورة للمؤمن (في حالة إذا كان المستفيد غير مسجل لدى الصندوق)": [
+   "Photo de l’assuré (si le bénéficiaire n’est pas inscrit à la caisse)",
+   "Photo of the insured person (if the beneficiary is not registered with the fund)"
+  ],
+  "نسخة من بطاقة التعريف الوطنية للمؤمن (في حالة إذا كان المستفيد غير مسجل لدى الصندوق)": [
+   "Copie de la CNI de l’assuré (si le bénéficiaire n’est pas inscrit à la caisse)",
+   "Copy of the insured person’s ID card (if the beneficiary is not registered with the fund)"
+  ],
+  "نسخة من بطاقة التسجيل": [
+   "Copie de la carte d’immatriculation",
+   "Copy of the registration card"
+  ],
+  "نسخة من بطاقة التعريف الوطنية للمستفيد": [
+   "Copie de la CNI du bénéficiaire",
+   "Copy of the beneficiary’s ID card"
+  ],
+  "الوثائق الطبية التي تثبت حالة الإعاقة (تقرير طبي مفصل مؤرخ، موقع ومؤشر عليه من طرف الطبيب المعالج المختص، حامل لرقم التعريف الوطني الاستدلالي للممارس المهني INPE - نتائج الفحوصات السريرية وشبه السريرية المحددة للإعاقة)": [
+   "Documents médicaux prouvant le handicap : rapport détaillé, daté, signé et cacheté par le médecin spécialiste traitant (avec son numéro INPE), et résultats des examens",
+   "Medical documents proving the disability: detailed report, dated, signed and stamped by the treating specialist (with their INPE number), and test results"
+  ],
+  "بالنسبة للوصي الغير المسجل بالصندوق:": [
+   "Pour le tuteur non inscrit à la caisse :",
+   "For a guardian not registered with the fund:"
+  ],
+  "صورة للوصي": [
+   "Photo du tuteur",
+   "Photo of the guardian"
+  ],
+  "عقد الوصاية": [
+   "Acte de tutelle",
+   "Guardianship deed"
+  ],
+  "بالنسبة للأم المؤمنة المتكفلة بطفل معاق:": [
+   "Pour la mère assurée qui a un enfant handicapé à charge :",
+   "For an insured mother caring for a disabled child:"
+  ],
+  "صورة للمؤمنة (في حالة إذا كان المستفيد غير مسجل لدى الصندوق)": [
+   "Photo de l’assurée (si le bénéficiaire n’est pas inscrit à la caisse)",
+   "Photo of the insured mother (if the beneficiary is not registered with the fund)"
+  ],
+  "نسخة من بطاقة التعريف الوطنية للزوج بالنسبة للمؤمنة المتزوجة": [
+   "Copie de la CNI du conjoint, pour l’assurée mariée",
+   "Copy of the husband’s ID card, for a married insured woman"
+  ],
+  "عقد الكفالة أو التكفل بالطفل المستفيد": [
+   "Acte de kafala ou de prise en charge de l’enfant",
+   "Kafala deed or proof of care for the child"
+  ],
+  "تنضاف الوثائق التالية بالنسبة للحالات الخاصة الموالية : حالة الأم المطلقة:": [
+   "Documents à ajouter pour une mère divorcée :",
+   "Documents to add for a divorced mother:"
+  ],
+  "وثيقة الطلاق تنص على التكفل العائلي": [
+   "Acte de divorce mentionnant la prise en charge familiale",
+   "Divorce document stating who supports the family"
+  ],
+  "نتائج الفحوصات السريرية وشبه السريرية التي تبرر المرض موضوع الطلب - ملحق 1 قائمة الأمراض الخطيرة و المزمنة و الوثائق المطلوبة": [
+   "Résultats des examens qui justifient la maladie concernée (annexe 1 : liste des maladies graves et chroniques et documents demandés)",
+   "Test results supporting the illness concerned (annex 1: list of serious and chronic illnesses and required documents)"
+  ],
+  "تقرير طبي من طرف الطبيب المعالج يبين طبيعة المرض": [
+   "Rapport du médecin traitant précisant la nature de la maladie",
+   "Report by the treating doctor stating the nature of the illness"
+  ],
+  "ملف خاص بالفحص الطبي للمرض المزمن معبئ من طرف الطبيب المعالج": [
+   "Dossier d’examen médical pour maladie chronique, rempli par le médecin traitant",
+   "Medical examination file for chronic illness, completed by the treating doctor"
+  ],
+  "شهادة تبتث وضعية الطالب": [
+   "Certificat attestant la situation de l’étudiant(e)",
+   "Certificate proving the student’s situation"
+  ],
+  "نسخة من بطاقة التعريف الوطنية للمرافق": [
+   "Copie de la CNI de l’accompagnant(e)",
+   "Copy of the assistant’s ID card"
+  ],
+  "نسخة من بطاقة الطالب الخاصة بالمرافق": [
+   "Copie de la carte d’étudiant de l’accompagnant(e)",
+   "Copy of the assistant’s student card"
+  ],
+  "نسخة من شهادة التسجيل بالنسبة للمرافق": [
+   "Copie du certificat d’inscription de l’accompagnant(e)",
+   "Copy of the assistant’s enrolment certificate"
+  ],
+  "شهادة طبية": [
+   "Certificat médical",
+   "Medical certificate"
+  ],
+  "شهادة لإثبات العجز": [
+   "Certificat prouvant l’incapacité",
+   "Certificate proving the incapacity"
+  ],
+  "طلب وثيقة": [
+   "Demande écrite du document",
+   "Written request for the document"
+  ],
+  "شهادة تتبث وضعية الطالب": [
+   "Certificat attestant la situation de l’étudiant(e)",
+   "Certificate proving the student’s situation"
+  ],
+  "طلب الحصول على القرار الإداري": [
+   "Demande de la décision administrative",
+   "Request for the administrative decision"
+  ],
+  "تقرير طبي يحدد الصعوبات التي يعاني منها صاحب الطلب مسلم من طرف اللجان الطبية الإقليمية لوزارة الصحة أو المركز الوطني محمد السادس للمعاقين والمراكز الجهوية التابعة له": [
+   "Rapport médical précisant les difficultés, délivré par les commissions médicales provinciales du ministère de la Santé, ou par le Centre national Mohammed VI des handicapés et ses centres régionaux",
+   "Medical report describing the difficulties, issued by the Ministry of Health’s provincial medical boards, or by the Mohammed VI National Centre for the Disabled and its regional centres"
+  ],
+  "التزام المرافق": [
+   "Engagement écrit de l’accompagnant(e)",
+   "Written undertaking by the assistant"
+  ],
+  "طلب": [
+   "Demande écrite",
+   "Written request"
+  ],
+  "شهادة تثبت الإعاقة": [
+   "Certificat attestant le handicap",
+   "Certificate proving the disability"
+  ],
+  "نسخة من بطاقة الطالب": [
+   "Copie de la carte d’étudiant",
+   "Copy of the student card"
+  ],
+  "شهادة": [
+   "Certificat (le portail ne précise pas lequel : demandez à l’établissement)",
+   "Certificate (the portal does not say which one: ask the institution)"
+  ],
+  "بطاقة الطالب": [
+   "Carte d’étudiant",
+   "Student card"
+  ],
+  "طلب مؤشر عليه من طرف السلطة الحكومية المكلفة بالأشخاص في وضعية اعاقة": [
+   "Demande visée par l’autorité chargée des personnes en situation de handicap",
+   "Request stamped by the authority in charge of persons with disabilities"
+  ],
+  "نسخة من شهادة المصادقة بصفة منعزلة مسلمة من طرف السلطة الحكومية المكلفة بالتجهيز و النقل": [
+   "Copie du certificat d’homologation à titre isolé délivré par l’autorité chargée de l’équipement et du transport",
+   "Copy of the individual approval certificate issued by the transport authority"
+  ],
+  "شهادة التعريف مسلمة من طرف السلطة الحكومية المكلفة بالتجهيز و النقل": [
+   "Certificat d’identification du véhicule délivré par l’autorité chargée de l’équipement et du transport",
+   "Vehicle identification certificate issued by the transport authority"
+  ],
+  "شهادة طبية مسلمة وفق القانون رقم 05-52 بمثابة مدونة السير.": [
+   "Certificat médical délivré selon la loi 52-05 (code de la route)",
+   "Medical certificate issued under law 52-05 (road traffic code)"
+  ],
+  "نسخة من البطاقة الوطنية للتعريف الإلكترونية أو من شهادة الإقامة بالنسبة للأجانب المقيمين بالمغرب": [
+   "Copie de la CNI, ou du titre de séjour pour les étrangers résidant au Maroc",
+   "Copy of the national ID card, or residence permit for foreigners living in Morocco"
+  ],
+  "نسخة من رخصة السياقة": [
+   "Copie du permis de conduire",
+   "Copy of the driving licence"
+  ],
+  "وثيقة الجولان تحت نظام القبول المؤقت لوسائل النقل التي يمتلكها الأشخاص الذين لهم محل إقامة اعتيادي في الخارج": [
+   "Document de circulation sous admission temporaire, pour les véhicules des personnes résidant habituellement à l’étranger",
+   "Temporary admission document, for vehicles of people usually living abroad"
+  ],
+  "فاتورة الشراء الأصلية بالنسبة للسيارات ذات ثلاثة أشهر أو أقل من العمر": [
+   "Facture d’achat originale pour les voitures de trois mois ou moins",
+   "Original purchase invoice for cars three months old or less"
+  ],
+  "شهادة طبية أصلية مسلمة من طرف مصالح وزارة الصحة تثبت الإصابة بإحدى الإعاقات الجسدية الواردة بالجدول المحدد للمعايير الطبية والتقنية الملحق بالقرار": [
+   "Certificat médical original délivré par les services du ministère de la Santé, attestant l’un des handicaps physiques du tableau annexé à l’arrêté",
+   "Original medical certificate issued by Ministry of Health services, proving one of the physical disabilities listed in the order’s annex"
+  ],
+  "نسخة من البطاقة الوطنية للتعريف": [
+   "Copie de la CNI",
+   "Copy of the national ID card"
+  ],
+  "طلب الاستفادة من الإعفاء من الرسوم والمكوس الجمركية المستحقة على السلع المتوصل بها كهبة": [
+   "Demande d’exonération des droits et taxes de douane sur les biens reçus en don",
+   "Request for exemption from customs duties and taxes on donated goods"
+  ],
+  "نسخة من الشهادة الطبية التي تحدد التجهيزات اللازمة": [
+   "Copie du certificat médical précisant les équipements nécessaires",
+   "Copy of the medical certificate stating the equipment needed"
+  ],
+  "مذكرة تقنية": [
+   "Notice technique",
+   "Technical note"
+  ],
+  "شهادة المراقبة التقنية": [
+   "Certificat de contrôle technique",
+   "Technical inspection certificate"
+  ],
+  "وصل أداء الرسوم المفروضة بموجب النصوص التنظيمية الجاري بها العمل": [
+   "Reçu de paiement des droits prévus par la réglementation",
+   "Receipt for the fees set by the regulations"
+  ],
+  "طلب الترخيص بالإعفاء من الرسوم والمكوس الجمركية عند تعشير كرسي معد خصيصا للأشخاص في وضعية إعاقة.": [
+   "Demande d’exonération des droits et taxes de douane pour un fauteuil destiné à une personne handicapée",
+   "Request for exemption from customs duties and taxes for a chair designed for a disabled person"
+  ],
+  "ترخيص خاص مسلم من لدن مديرية الأدوية والصيدلة التابعة لوزارة الصحة": [
+   "Autorisation spéciale de la Direction du médicament et de la pharmacie (ministère de la Santé)",
+   "Special authorisation from the Medicines and Pharmacy Directorate (Ministry of Health)"
+  ],
+  "طلب الحصول على التعويضات العائلية (311-1-14)": [
+   "Demande d’allocations familiales (formulaire 311-1-14)",
+   "Family allowance application (form 311-1-14)"
+  ],
+  "نسخة من البطاقة الوطنية للتعريف الإلكترونية للمؤمن له(ها) أو سند الإقامة بالنسبة للأجانب (بطاقة الإقامة أو بطاقة التسجيل) إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي": [
+   "Copie de la CNI de l’assuré(e), ou du titre de séjour pour les étrangers, si la CNSS ne l’a pas déjà",
+   "Copy of the insured person’s ID card, or residence permit for foreigners, if CNSS does not already have it"
+  ],
+  "نسخة من البطاقة الوطنية للتعريف الإلكترونية للزوج (ة) أو سند الإقامة بالنسبة للأجانب (بطاقة الإقامة أو بطاقة التسجيل) إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي": [
+   "Copie de la CNI du conjoint, ou du titre de séjour pour les étrangers, si la CNSS ne l’a pas déjà",
+   "Copy of the spouse’s ID card, or residence permit for foreigners, if CNSS does not already have it"
+  ],
+  "نسخة من عقد الزواج (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي) ، أوإقرار بالنسب / حكم يثبت العلاقة الأبوية": [
+   "Copie de l’acte de mariage (si la CNSS ne l’a pas déjà), ou reconnaissance de filiation / jugement prouvant le lien parental",
+   "Copy of the marriage certificate (if CNSS does not already have it), or acknowledgement of parentage / judgment proving it"
+  ],
+  "نسخة من الحكم القضائي الذي يحدد نسبة العجز(70% على الأقل)": [
+   "Copie du jugement fixant le taux d’incapacité (70 % au moins)",
+   "Copy of the court ruling setting the incapacity rate (at least 70%)"
+  ],
+  "شهادة بنكية شخصية أو نموذج شيك (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي)": [
+   "Attestation bancaire personnelle ou spécimen de chèque, si la CNSS ne l’a pas déjà",
+   "Personal bank certificate or specimen cheque, if CNSS does not already have it"
+  ],
+  "نسخة من عقد الازدياد بالنسبة لكل طفل": [
+   "Copie de l’acte de naissance de chaque enfant",
+   "Copy of each child’s birth certificate"
+  ],
+  "شهادة مدرسية بالنسبة للطفل البالغ من العمر أكثر من 12 سنة وأقل من 21 سنة": [
+   "Certificat de scolarité pour chaque enfant de plus de 12 ans et de moins de 21 ans",
+   "School certificate for each child over 12 and under 21"
+  ],
+  "شهادة التكوين بالنسبة للطفل البالغ من العمر أكثر من 12 سنة وأقل من 18 سنة": [
+   "Attestation de formation pour chaque enfant de plus de 12 ans et de moins de 18 ans",
+   "Training certificate for each child over 12 and under 18"
+  ],
+  "نسخة من عقد التبني": [
+   "Copie de l’acte d’adoption",
+   "Copy of the adoption deed"
+  ],
+  "ملف إثبات وضعية شخص ذو الاحتياجات الخاصة، مرجع رقم : 41-1-310. بالنسبة لكل طفل ذو الاحتياجات الخاصة": [
+   "Dossier « justification de la situation d’une personne à besoins spécifiques » (réf. 310-1-41), pour chaque enfant concerné",
+   "“Proof of special needs” file (ref. 310-1-41), for each child concerned"
+  ],
+  "شهادة تثبت الدخل الإجمالي الخاضع للضريبة لصاحب الطلب، مسلمة من طرف السلطات المختصة بالنسبة لكل طفل ذو الاحتياجات الخاصة": [
+   "Attestation du revenu global imposable du demandeur, pour chaque enfant à besoins spécifiques",
+   "Certificate of the applicant’s total taxable income, for each child with special needs"
+  ],
+  "تصريح بالشرف، مرجع رقم: 310-1-42، يثبت أن صاحب الطلب لا يتوفر على دخل كافي لتلبية حاجيات الطفل ذو الاحتياجات الخاصة": [
+   "Déclaration sur l’honneur (réf. 310-1-42) que le demandeur n’a pas un revenu suffisant pour les besoins de l’enfant",
+   "Sworn statement (ref. 310-1-42) that the applicant’s income does not cover the child’s needs"
+  ],
+  "شهادة تثبت الدخل الإجمالي الخاضع للضريبة للطفل ذو الاحتياجات الخاصة": [
+   "Attestation du revenu global imposable de l’enfant à besoins spécifiques",
+   "Certificate of the total taxable income of the child with special needs"
+  ],
+  "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي": [
+   "Copie de la carte d’immatriculation à la CNSS et à la caisse étrangère",
+   "Copy of the registration cards of CNSS and the foreign fund"
+  ],
+  "عقد ازدياد للأطفال اقل من 18 سنة": [
+   "Acte de naissance des enfants de moins de 18 ans",
+   "Birth certificates of children under 18"
+  ],
+  "نسخة من البطاقة الوطنية للتعريف الإلكترونية لصاحب الطلب أوسند الإقامة (بطاقة الإقامة أو بطاقة التسجيل) بالنسبة للأجانب (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي)": [
+   "Copie de la CNI du demandeur, ou du titre de séjour pour les étrangers, si la CNSS ne l’a pas déjà",
+   "Copy of the applicant’s ID card, or residence permit for foreigners, if CNSS does not already have it"
+  ],
+  "نسخة من عقد الازدياد": [
+   "Copie de l’acte de naissance",
+   "Copy of the birth certificate"
+  ],
+  "نسخة كاملة من رسم الولادة": [
+   "Copie intégrale de l’acte de naissance",
+   "Full copy of the birth record"
+  ],
+  "نسخة من عقد الزواج مترجم للفرنسية": [
+   "Copie de l’acte de mariage traduite en français",
+   "Copy of the marriage certificate translated into French"
+  ],
+  "كشف بنكي لحساب شخصي": [
+   "Relevé d’un compte bancaire personnel",
+   "Statement for a personal bank account"
+  ],
+  "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز": [
+   "Certificat et rapports médicaux d’un spécialiste, validés par la commission médicale provinciale, précisant la date de début de l’incapacité",
+   "Certificate and medical reports from a specialist, approved by the provincial medical board, stating when the incapacity began"
+  ],
+  "نسخة من البطاقة الوطنية للتعريف لصاحب الطلب": [
+   "Copie de la CNI du demandeur",
+   "Copy of the applicant’s ID card"
+  ],
+  "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب": [
+   "Copie de la CNI du demandeur",
+   "Copy of the applicant’s ID card"
+  ],
+  "نظير من التصريح بالحادثة": [
+   "Exemplaire de la déclaration d’accident",
+   "Copy of the accident report form"
+  ],
+  "نظير من الشواهد الطبية( الشهادة الطبية الأولية، الشهادة الطبية للتمديد، شهادة الشفاء شهادة استئناف العمل الشهادة الطبية أو تقرير الخبرة الذي يحدد نسبة العجز)": [
+   "Copies des certificats médicaux : certificat initial, prolongation, guérison, reprise du travail, et certificat ou expertise fixant le taux d’incapacité",
+   "Copies of the medical certificates: initial, extension, recovery, return to work, and the certificate or expert report setting the incapacity rate"
+  ],
+  "الشهادة الإدارية التي تثبت الوضعية الإدارية للمصاب": [
+   "Attestation administrative de la situation de la victime",
+   "Administrative certificate of the injured person’s status"
+  ],
+  "الشهادة الإدارية التي تثبت علاقة الحادثة بممارسة العمل": [
+   "Attestation administrative du lien entre l’accident et le travail",
+   "Administrative certificate linking the accident to work"
+  ],
+  "محضر الضابطة القضائية أو وصل معاينة الحادثة في حالة وقوعها أثناء مسافة الذهاب و الإياب": [
+   "Procès-verbal de police judiciaire ou reçu de constat, si l’accident a eu lieu sur le trajet",
+   "Police report or accident record receipt, if it happened on the way to or from work"
+  ],
+  "تقرير مفصل حول الظروف و الأسباب المؤدية لوقوع الحادثة": [
+   "Rapport détaillé sur les circonstances et les causes de l’accident",
+   "Detailed report on the circumstances and causes of the accident"
+  ],
+  "الأجرة السنوية السابقة لوقوع الحادثة": [
+   "Salaire annuel précédant l’accident",
+   "Annual salary before the accident"
+  ],
+  "نسخة من شهادة الوفاة": [
+   "Copie de l’acte de décès",
+   "Copy of the death certificate"
+  ],
+  "نسخة من عقد الإراثة": [
+   "Copie de l’acte d’hérédité",
+   "Copy of the inheritance deed"
+  ],
+  "نسخة من عقد الزواج": [
+   "Copie de l’acte de mariage",
+   "Copy of the marriage certificate"
+  ],
+  "تصريح بالشرف بعدم الزواج": [
+   "Déclaration sur l’honneur de non-remariage ou de célibat",
+   "Sworn statement of not being married"
+  ],
+  "شهادة التكفل بالأصول": [
+   "Attestation de prise en charge des ascendants",
+   "Proof of support for parents"
+  ],
+  "شهادة طبية تثبت الإعاقة في حالة وجود يتامى معاقين": [
+   "Certificat médical attestant le handicap, s’il y a des orphelins handicapés",
+   "Medical certificate proving disability, if there are disabled orphans"
+  ],
+  "نسخ من الشواهد المدرسية أو شواهد متابعة التدريب المهني بالنسبة للأولاد البالغين 16 سنة فما فوق": [
+   "Certificats de scolarité ou de formation professionnelle pour les enfants de 16 ans et plus",
+   "School or vocational training certificates for children aged 16 and over"
+  ],
+  "شهادة تثبت الممثل القانوني لذوي الحقوق( وكالة)": [
+   "Document désignant le représentant légal des ayants droit (procuration)",
+   "Document naming the legal representative of the beneficiaries (power of attorney)"
+  ],
+  "نسخة أصلية من المقرر القضائي القاضي بالتعويض": [
+   "Copie originale de la décision de justice accordant l’indemnisation",
+   "Original copy of the court decision granting compensation"
+  ],
+  "محضر الصلح موقع عليه من طرف المصاب أو ذوي حقوقه.": [
+   "Procès-verbal de conciliation signé par la victime ou ses ayants droit",
+   "Conciliation record signed by the injured person or their beneficiaries"
+  ],
+  "نسخة من بطاقة التعريف الوطنية للمؤمن(في حالة إذا كان المستفيد غير مسجل لدى الصندوق)": [
+   "Copie de la CNI de l’assuré (si le bénéficiaire n’est pas inscrit à la caisse)",
+   "Copy of the insured person’s ID card (if the beneficiary is not registered with the fund)"
+  ],
+  "شهادة طبية تثبث الإعاقة في حالة وجود يتامى معاقين": [
+   "Certificat médical attestant le handicap, s’il y a des orphelins handicapés",
+   "Medical certificate proving disability, if there are disabled orphans"
+  ],
+  "طلب راتب الزمانة (314-1-04)": [
+   "Demande de pension d’invalidité (formulaire 314-1-04)",
+   "Invalidity pension application (form 314-1-04)"
+  ],
+  "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي": [
+   "Copie de la carte d’immatriculation à la CNSS",
+   "Copy of the CNSS registration card"
+  ],
+  "نسخة من البطاقة الوطنية للتعريف الإلكترونية (أو نسخة من بطاقة الإقامة أو شهادة التسجيل بالنسبة للأجانب)": [
+   "Copie de la CNI (ou du titre de séjour pour les étrangers)",
+   "Copy of the national ID card (or residence permit for foreigners)"
+  ],
+  "نسخة من محضر الشرطة أو الدرك الملكي في حالة ما إذا كان العجز ناتجا عن حادث بالطريق العام": [
+   "Copie du procès-verbal de police ou de gendarmerie, si l’incapacité vient d’un accident de la route",
+   "Copy of the police or gendarmerie report, if the incapacity comes from a road accident"
+  ],
+  "استمارة الحلول محل الضحية في الحقوق الخاصة بالعجز تحمل إمضاء و طابع المشغل": [
+   "Formulaire de subrogation en matière d’invalidité, signé et cacheté par l’employeur",
+   "Invalidity subrogation form, signed and stamped by the employer"
+  ],
+  "شهادة الإقامة إذا كان أداء المعاش سيتم خارج المغرب بالنسبة للمقيمين خارج المغرب": [
+   "Certificat de résidence, si la pension est versée à l’étranger",
+   "Certificate of residence, if the pension is paid abroad"
+  ],
+  "شهادة عدد الأيام المصرح بها لدى أنظمة الاحتياط الاجتماعي الأخرى بالنسبة للطلبات المقدمة في إطار التنسيق بين أنظمة الاحتياط الاجتماعي المغربية": [
+   "Attestation des jours déclarés auprès des autres régimes marocains, si vous avez cotisé à plusieurs régimes",
+   "Certificate of days declared with other Moroccan schemes, if you contributed to several"
+  ],
+  "وثيقة تعريف بنكية توضحIBAN ورمز BIC إذا كان أداء المعاش سيتم خارج المغرب بالنسبة للمقيمين خارج المغرب": [
+   "RIB avec IBAN et BIC, si la pension est versée à l’étranger",
+   "Bank details with IBAN and BIC, if the pension is paid abroad"
+  ],
+  "1- بالنسبة لبرنامج المعينات التقنية والاجهزةالتعويضية والبديلة:": [
+   "1. Pour les aides techniques et les appareillages :",
+   "1. For assistive devices, orthoses and prostheses:"
+  ],
+  "طلب خطي يحمل الاسم الكامل للمستفيد وعنوانه الشخصي ورقم هاتفه اذا أمكن،موجه الى مدير التعاون الوطني": [
+   "Demande écrite au directeur de l’Entraide nationale, avec nom complet, adresse et si possible téléphone",
+   "Written request to the director of Entraide Nationale, with full name, address and, if possible, phone number"
+  ],
+  "نسخة من البطاقة الوطنية (أو عقد الازدياد اذا كان المستفيد قاصرا مع نسخة من بطاقة التعريف الوطنية لولي أمره)": [
+   "Copie de la CNI (pour un mineur : acte de naissance et copie de la CNI du tuteur)",
+   "Copy of the national ID card (for a minor: birth certificate and copy of the guardian’s ID card)"
+  ],
+  "نسخة من بطاقة راميد سارية المفعول": [
+   "Copie de la carte RAMED en cours de validité (RAMED est devenu AMO-Tadamon)",
+   "Copy of a valid RAMED card (RAMED has become AMO-Tadamon)"
+  ],
+  "شهادة طبية تبين نوع الاعاقة": [
+   "Certificat médical précisant le type de handicap",
+   "Medical certificate stating the type of disability"
+  ],
+  "2-بالنسبة لبرنامج المساعدات العينية:": [
+   "2. Pour les aides en nature :",
+   "2. For help in kind:"
+  ],
+  "شهادة طبية حديثة تثبث الاعاقة": [
+   "Certificat médical récent attestant le handicap",
+   "Recent medical certificate proving the disability"
+  ],
+  "تصريح بالشرف حول عدم الاستفادة من أي معاش": [
+   "Déclaration sur l’honneur de ne percevoir aucune pension",
+   "Sworn statement that you receive no pension"
+  ]
+ },
+ "items": {
+  "idarati-2033": {
+   "page": "69dde312-54cc-41f4-b5fd-3ee9b345e5e1",
+   "days": 3,
+   "docs": [
+    "نسخة من بطاقة التعريف الوطنية أو وثيقة تثبت هوية الشخص المعاق أو عقد الازدياد للقاصرين",
+    "استمارة الإعاقة مسلمة من إدارة التعاون الوطني",
+    "ملف طبي عند الاقتضاء",
+    "طلب الحصول على شهادة طبية تثبت الإعاقة"
+   ],
+   "laws": [
+    "مرسوم بتطبيق القانون رقم 05.81 المتعلق بالرعاية الاجتماعية للمكفوفين وضعاف البصر",
+    "والقانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين",
+    "المرسوم رقم 2.99.651 بمثابة النظام الأساسي الخاص بهيئة الأطباء والصيادلة وأطباء الأسنان المشتركة بين الوزارات",
+    "منشور حول تنظيم واختصاصات اللجان الطبية بالعمالات والأقاليم",
+    "مشروع قرار وزير الصحة قيد الإعداد بتحديد الوثائق المطلوبة للحصول على بعض القرارات الإدارية"
+   ]
+  },
+  "idarati-808": {
+   "page": "300abceb-4c29-4c29-b321-df154b660336",
+   "days": 30,
+   "docs": [
+    "بالنسبة للمؤمن أو الأرملة",
+    "استمارة طلب تمديد الحق في الاستفادة من الخدمات المضمونة برسم نظام التأمين الإجباري الأساسي عن المرض",
+    "صورة للمؤمن (في حالة إذا كان المستفيد غير مسجل لدى الصندوق)",
+    "نسخة من بطاقة التعريف الوطنية للمؤمن (في حالة إذا كان المستفيد غير مسجل لدى الصندوق)",
+    "نسخة من بطاقة التسجيل",
+    "نسخة من بطاقة التعريف الوطنية للمستفيد",
+    "الوثائق الطبية التي تثبت حالة الإعاقة (تقرير طبي مفصل مؤرخ، موقع ومؤشر عليه من طرف الطبيب المعالج المختص، حامل لرقم التعريف الوطني الاستدلالي للممارس المهني INPE - نتائج الفحوصات السريرية وشبه السريرية المحددة للإعاقة)",
+    "بالنسبة للوصي الغير المسجل بالصندوق:",
+    "استمارة طلب تمديد الحق في الاستفادة من الخدمات المضمونة برسم نظام التأمين الإجباري الأساسي عن المرض",
+    "نسخة من بطاقة التعريف الوطنية للمستفيد",
+    "صورة للوصي",
+    "نسخة من بطاقة التعريف الوطنية للمستفيد",
+    "عقد الوصاية",
+    "الوثائق الطبية التي تثبت حالة الإعاقة (تقرير طبي مفصل مؤرخ، موقع ومؤشر عليه من طرف الطبيب المعالج المختص، حامل لرقم التعريف الوطني الاستدلالي للممارس المهني INPE - نتائج الفحوصات السريرية وشبه السريرية المحددة للإعاقة)",
+    "بالنسبة للأم المؤمنة المتكفلة بطفل معاق:",
+    "استمارة طلب تمديد الحق في الاستفادة من الخدمات المضمونة برسم نظام التأمين الإجباري الأساسي عن المرض",
+    "صورة للمؤمنة (في حالة إذا كان المستفيد غير مسجل لدى الصندوق)",
+    "نسخة من بطاقة التعريف الوطنية للمؤمن(في حالة إذا كان المستفيد غير مسجل لدى الصندوق)",
+    "نسخة من بطاقة التسجيل",
+    "نسخة من بطاقة التعريف الوطنية للمستفيد",
+    "نسخة من بطاقة التعريف الوطنية للزوج بالنسبة للمؤمنة المتزوجة",
+    "عقد الكفالة أو التكفل بالطفل المستفيد",
+    "تنضاف الوثائق التالية بالنسبة للحالات الخاصة الموالية : حالة الأم المطلقة:",
+    "وثيقة الطلاق تنص على التكفل العائلي",
+    "عقد الكفالة أو التكفل بالطفل المستفيد"
+   ],
+   "laws": [
+    "ظهير رقم 296-02-1 الصادر في 03 أكتوبر 2002 بتنفيذ القانون رقم 00 - 65 بمثابة مدونة التغطية الصحية الأساسية",
+    "ظهير رقم 52-16-1 بتنفيذ القانون الإطار رقم 13-97 المتعلق بحماية حقوق الأشخاص في وضعية إعاقة والنهوض بها",
+    "مرسوم رقم 2.05.733 بتطبيق القانون رقم 65.00 بمثابة مدونة التغطية الصحية الأساسية"
+   ]
+  },
+  "idarati-816": {
+   "page": "2b7fa474-298a-4949-bfb0-5a5cfafd88f6",
+   "days": 30,
+   "docs": [
+    "نتائج الفحوصات السريرية وشبه السريرية التي تبرر المرض موضوع الطلب - ملحق 1 قائمة الأمراض الخطيرة و المزمنة و الوثائق المطلوبة",
+    "تقرير طبي من طرف الطبيب المعالج يبين طبيعة المرض",
+    "ملف خاص بالفحص الطبي للمرض المزمن معبئ من طرف الطبيب المعالج"
+   ],
+   "laws": [
+    "ظهير رقم 296-02-1 الصادر في 03 أكتوبر 2002 بتنفيذ القانون رقم 00 - 65 بمثابة مدونة التغطية الصحية الأساسية",
+    "مرسوم رقم 733-05-2 القاضي بتطبيق القانون رقم 00-65",
+    "المرسوم رقم 736-05-2 بتحديد نسب تغطية الخدمات الطبية",
+    "رار لوزير الصحة رقم 05-2518 بتحديد قائمة الأمراض الخطيرة والأمراض التي يترتب عنها عجز يتطلب علاجا طويل الأمد أو باهظ الثمن، كما تم تغييره وتتميمه"
+   ]
+  },
+  "idarati-353": {
+   "page": "f2f5e2c6-0e85-48cf-8d6e-2546aa6fe1d6",
+   "days": 7,
+   "docs": [
+    "شهادة تبتث وضعية الطالب",
+    "نسخة من بطاقة التعريف الوطنية للمرافق",
+    "نسخة من بطاقة الطالب الخاصة بالمرافق",
+    "نسخة من شهادة التسجيل بالنسبة للمرافق"
+   ],
+   "laws": [
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993) بتنفيذ القانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين",
+    "الظهير شريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حق"
+   ]
+  },
+  "idarati-405": {
+   "page": "ef50b0a0-f6d6-40ef-b9aa-b3ef61686981",
+   "days": 60,
+   "docs": [
+    "شهادة طبية",
+    "شهادة لإثبات العجز"
+   ],
+   "laws": [
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993) بتنفيذ القانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين",
+    "الظهير شريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حقوق الأشخاص في وضعية إعاقة والنهوض بها."
+   ]
+  },
+  "idarati-469": {
+   "page": "9dc806a4-9da9-4745-870c-dc7b7c8f15a4",
+   "days": 3,
+   "docs": [
+    "طلب وثيقة",
+    "شهادة تتبث وضعية الطالب",
+    "نسخة من بطاقة التعريف الوطنية للمرافق",
+    "نسخة من بطاقة الطالب الخاصة بالمرافق",
+    "نسخة من شهادة التسجيل بالنسبة للمرافق"
+   ],
+   "laws": [
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993) بتنفيذ القانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين",
+    "الظهير شريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حقوق الأشخاص في وضعية إعاقة والنهوض بها."
+   ]
+  },
+  "idarati-526": {
+   "page": "d236428f-09ff-416d-a01b-ab4a75cf9095",
+   "days": 7,
+   "docs": [
+    "شهادة تبتث وضعية الطالب",
+    "نسخة من بطاقة التعريف الوطنية للمرافق",
+    "نسخة من بطاقة الطالب الخاصة بالمرافق",
+    "نسخة من شهادة التسجيل بالنسبة للمرافق"
+   ],
+   "laws": [
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993) بتنفيذ القانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين",
+    "الظهير شريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حق"
+   ]
+  },
+  "idarati-583": {
+   "page": "42abbeff-068c-438f-a7a4-ea5429d62ceb",
+   "days": 15,
+   "docs": [
+    "طلب الحصول على القرار الإداري",
+    "تقرير طبي يحدد الصعوبات التي يعاني منها صاحب الطلب مسلم من طرف اللجان الطبية الإقليمية لوزارة الصحة أو المركز الوطني محمد السادس للمعاقين والمراكز الجهوية التابعة له",
+    "التزام المرافق"
+   ],
+   "laws": [
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993) بتنفيذ القانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين",
+    "الظهير شريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حقوق الأشخاص في وضعية إعاقة والنهوض بها"
+   ]
+  },
+  "idarati-628": {
+   "page": "ca7f13a7-66de-4b58-83f8-55b6214b13fc",
+   "days": 7,
+   "docs": [
+    "طلب الحصول على القرار الإداري",
+    "تقرير طبي يحدد الصعوبات التي يعاني منها صاحب الطلب مسلم من طرف اللجان الطبية الإقليمية لوزارة الصحة أو المركز الوطني محمد السادس للمعاقين والمراكز الجهوية التابعة له",
+    "التزام المرافق"
+   ],
+   "laws": [
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993) بتنفيذ القانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين",
+    "الظهير الشريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حقوق الأشخاص في وضعية إعاقة والنهوض بها."
+   ]
+  },
+  "idarati-736": {
+   "page": "9503a074-aff1-48ef-98d5-eddee57a5401",
+   "days": 2,
+   "docs": [
+    "طلب",
+    "شهادة تثبت الإعاقة",
+    "نسخة من بطاقة الطالب"
+   ],
+   "laws": [
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993) بتنفيذ القانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين؛",
+    "الظهير شريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حقوق الأشخاص في وضعية إعاقة والنهوض بها؛",
+    "قانون 01.00 المتعلق بالتعليم العالي؛",
+    "الأنظمة الداخلية للجامعة ومؤسساتها"
+   ]
+  },
+  "idarati-772": {
+   "page": "a9427c28-2d6e-445f-a76f-cac2b7a96213",
+   "days": 60,
+   "docs": [
+    "طلب",
+    "نسخة من بطاقة الطالب",
+    "شهادة تثبت الإعاقة"
+   ],
+   "laws": [
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993)",
+    "الظهير شريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حقوق الأشخاص في وضعية إعاقة والنهوض بها"
+   ]
+  },
+  "idarati-2387": {
+   "page": "c761804b-c60d-4094-9e97-90cce32c77b4",
+   "days": 7,
+   "docs": [
+    "طلب",
+    "شهادة",
+    "بطاقة الطالب"
+   ],
+   "laws": [
+    "الظهير شريف رقم 1.16.52 صادر في 19 من رجب 1437 (27 أبريل 2016) بتنفيذ القانون الإطار رقم 97.13 المتعلق بحماية حقوق الأشخاص في وضعية إعاقة والنهوض بها.",
+    "الظهير الشريف رقم 1.92.30 صادر في 22 من ربيع الأول 1414 (10 سبتمبر 1993) بتنفيذ القانون رقم 07.92 المتعلق بالرعاية الاجتماعية للأشخاص المعاقين"
+   ]
+  },
+  "idarati-96": {
+   "page": "6a6f3500-4a38-43bc-92ba-a12c1dc9345a",
+   "days": 10,
+   "docs": [
+    "طلب مؤشر عليه من طرف السلطة الحكومية المكلفة بالأشخاص في وضعية اعاقة",
+    "نسخة من شهادة المصادقة بصفة منعزلة مسلمة من طرف السلطة الحكومية المكلفة بالتجهيز و النقل",
+    "شهادة التعريف مسلمة من طرف السلطة الحكومية المكلفة بالتجهيز و النقل",
+    "شهادة طبية مسلمة وفق القانون رقم 05-52 بمثابة مدونة السير.",
+    "نسخة من البطاقة الوطنية للتعريف الإلكترونية أو من شهادة الإقامة بالنسبة للأجانب المقيمين بالمغرب",
+    "نسخة من رخصة السياقة",
+    "وثيقة الجولان تحت نظام القبول المؤقت لوسائل النقل التي يمتلكها الأشخاص الذين لهم محل إقامة اعتيادي في الخارج",
+    "فاتورة الشراء الأصلية بالنسبة للسيارات ذات ثلاثة أشهر أو أقل من العمر"
+   ],
+   "laws": [
+    "الفصل 164 من مدونة الجمارك والضرائب غير المباشرة.",
+    "الفصل 190 المكرر 3 مرات الى الفصل 190 المكرر 8 مرات من المرسوم رقم 2.77.862 بتاريخ 25 شوال 1397(9 أكتوبر 1977) بتطبيق مدونة الجمارك والضرائب غير المباشرة"
+   ]
+  },
+  "idarati-1130": {
+   "page": "279553ba-f6ad-482a-a081-5697a908ddd2",
+   "days": 7,
+   "docs": [
+    "شهادة طبية أصلية مسلمة من طرف مصالح وزارة الصحة تثبت الإصابة بإحدى الإعاقات الجسدية الواردة بالجدول المحدد للمعايير الطبية والتقنية الملحق بالقرار",
+    "نسخة من رخصة السياقة",
+    "نسخة من البطاقة الوطنية للتعريف"
+   ],
+   "laws": [
+    "القانون بمثابة مدونة السير",
+    "القانون المتعلق بالرعاية الاجتماعية للأشخاص المعاقين",
+    "قانون المالية للسنة المالية 2008",
+    "المرسوم رقم 2.19.886 صادر في 22 من جمادى الأولى 1442 (6يناير 2021) بتغيير وتتميم المرسوم رقم 2.77.862 الصادر في 25 من شوال 1397 ( 9 أكتوبر 1977) بتطبيق مدونة الجمارك والضرائب غير المباشرة الراجعة لإدارة الجمارك والضرائب غير المباشرة المصادق عليها بالظهير",
+    "قرار مشترك لوزير الاقتصاد والمالية ووزيرة الصحة ووزير التجهيز والنقل ووزيرة التنمية الاجتماعية والأسرة والتضامن المتعلق بتحديد شروط تطبيق رسم الاستيراد الأدنى على السيارات المعدة خصيصا للأشخاص ذوي الاحتياجات الخاصة",
+    "قرار لوزيرة التضامن والتنمية الاجتماعية والمساواة والأسرة في شأن الوثائق اللازمة للتأشير على طلب الاستفادة من الإعفاء المنصوص عليه في الفصل 1-164-ع من مدونة الجمارك والضرائب غير المباشرة على السيارات المعدة خصيصا للأشخاص في وضعية إعاقة (قيد النشر)"
+   ]
+  },
+  "idarati-1429": {
+   "page": "fbe616b9-c6f4-4aa6-bd34-104271dbc34c",
+   "days": 10,
+   "docs": [
+    "طلب الاستفادة من الإعفاء من الرسوم والمكوس الجمركية المستحقة على السلع المتوصل بها كهبة"
+   ],
+   "laws": [
+    "مدونة الجمارك والضرائب غير المباشرة المصادق عليها بالظهير الشريف بمثابة قانون رقم 1.77.339بتاريخ 25 شوال 1397 (09 أكتوبر 1977) كما تم تتميمه وتغييره",
+    "المدونة العامة للضرائب المحدثة بموجب المادة 5 من قانون المالية 43-06 للسنة المالية 2007، الصادر بتنفيذه الظهير الشريف رقم 1-06-232 بتاريخ 31 ديسمبر 2006 كما تم تتميمه وتغييره",
+    "المرسوم رقم 2.77.862 بتاريخ 25 شوال 1397(9 أكتوبر 1977) بتطبيق مدونة الجمارك والضرائب غير المباشرة كما تم تتميمه وتغييره"
+   ]
+  },
+  "idarati-1782": {
+   "page": "c5d3f2f7-53d3-4b1e-bd78-706974cee9ae",
+   "days": 30,
+   "docs": [
+    "طلب",
+    "نسخة من الشهادة الطبية التي تحدد التجهيزات اللازمة",
+    "مذكرة تقنية",
+    "شهادة المراقبة التقنية",
+    "وصل أداء الرسوم المفروضة بموجب النصوص التنظيمية الجاري بها العمل"
+   ],
+   "laws": [
+    "القانون رقم 52.05 المتعلق بمدونة السير على الطرق كما تم تغييره و تتميمه",
+    "المرسوم رقم 2.10.421 صادر في 20 من شوال 1431 (29 سبتمبر 2010) بتطبيق أحكام القانون رقم 52.05 المتعلق بمدونة السير على الطريق بشأن المركبات كما تم تغييره وتتميمه",
+    "قرار لوزير التجهيز والنقل رقم 2730.10 صادر في 19 من محرم 1432 (25 ديسمبر2010) بشأن المصادقة على المركبات وعناصرها وتوابعها كما تم تغييره وتتميمه"
+   ]
+  },
+  "idarati-1934": {
+   "page": "42176b84-2ced-4dc4-8540-27f7b94fb6e0",
+   "days": 10,
+   "docs": [
+    "طلب الترخيص بالإعفاء من الرسوم والمكوس الجمركية عند تعشير كرسي معد خصيصا للأشخاص في وضعية إعاقة.",
+    "شهادة طبية مسلمة وفق القانون رقم 05-52 بمثابة مدونة السير.",
+    "ترخيص خاص مسلم من لدن مديرية الأدوية والصيدلة التابعة لوزارة الصحة"
+   ],
+   "laws": [
+    "مدونة الجمارك والضرائب غير المباشرة المصادق عليها بالظهير الشريف بمثابة قانون رقم 1.77.339بتاريخ 25 شوال 1397 (09 أكتوبر 1977) ، كما تم تتميمه وتغييره",
+    "المدونة العامة للضرائب المحدثة بموجب المادة 5 من قانون المالية 43-06 للسنة المالية 2007، الصادر بتنفيذه الظهير الشريف رقم 1-06-232 بتاريخ 31 ديسمبر 2006 كما تم تتميمه وتغييره"
+   ]
+  },
+  "idarati-216": {
+   "page": "31837f3f-1b04-4468-a4ed-3328dbcd0c93",
+   "days": 135,
+   "docs": [
+    "طلب الحصول على التعويضات العائلية (311-1-14)",
+    "نسخة من البطاقة الوطنية للتعريف الإلكترونية للمؤمن له(ها) أو سند الإقامة بالنسبة للأجانب (بطاقة الإقامة أو بطاقة التسجيل) إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي",
+    "نسخة من البطاقة الوطنية للتعريف الإلكترونية للزوج (ة) أو سند الإقامة بالنسبة للأجانب (بطاقة الإقامة أو بطاقة التسجيل) إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي",
+    "نسخة من عقد الزواج (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي) ، أوإقرار بالنسب / حكم يثبت العلاقة الأبوية",
+    "نسخة من الحكم القضائي الذي يحدد نسبة العجز(70% على الأقل)",
+    "شهادة بنكية شخصية أو نموذج شيك (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي)",
+    "نسخة من عقد الازدياد بالنسبة لكل طفل",
+    "شهادة مدرسية بالنسبة للطفل البالغ من العمر أكثر من 12 سنة وأقل من 21 سنة",
+    "شهادة التكوين بالنسبة للطفل البالغ من العمر أكثر من 12 سنة وأقل من 18 سنة",
+    "نسخة من عقد التبني",
+    "ملف إثبات وضعية شخص ذو الاحتياجات الخاصة، مرجع رقم : 41-1-310. بالنسبة لكل طفل ذو الاحتياجات الخاصة",
+    "شهادة تثبت الدخل الإجمالي الخاضع للضريبة لصاحب الطلب، مسلمة من طرف السلطات المختصة بالنسبة لكل طفل ذو الاحتياجات الخاصة",
+    "تصريح بالشرف، مرجع رقم: 310-1-42، يثبت أن صاحب الطلب لا يتوفر على دخل كافي لتلبية حاجيات الطفل ذو الاحتياجات الخاصة",
+    "شهادة تثبت الدخل الإجمالي الخاضع للضريبة للطفل ذو الاحتياجات الخاصة"
+   ],
+   "laws": [
+    "ظهير شريف بمثابة قانون رقم 1.72.184 بتاريخ 15 جمادى الثانية 1392. (27 يوليوز 1972)",
+    "مرسوم رقم 2.72.541 بتاريخ 23 ذي القعدة 1392 (30 دجنبر1972)",
+    "المرسوم رقم 2.08.358 الصادر في 5 رجب 1429 (9 يوليوز 2008)",
+    "مرسوم رقم 386ـ22ـ2 صادرفي 17 من شوال 1444(8 ماي 2023)بتحديد لائحة القرارات الإدارية التي تقتضي معالجة الطلبات الملتعلقة بها تمديد الأجل القانوني المحدد لتسليمها، لإنجازخبرة تقنية أو بحث عمومي"
+   ]
+  },
+  "idarati-1077": {
+   "page": "c55efa6a-9174-4744-aebb-5913cb5e024f",
+   "days": 60,
+   "docs": [
+    "استمارة رقم PT-MA-12",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من البطاقة الوطنية للتعريف الإلكترونية لصاحب الطلب أوسند الإقامة (بطاقة الإقامة أو بطاقة التسجيل) بالنسبة للأجانب (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي)",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي الموقعة بإيفورا في 14 نوفمبر 1998 بين حكومة المملكة المغربية وحكومة الجمهورية البرتغالية"
+   ]
+  },
+  "idarati-1086": {
+   "page": "7a2fcdad-046d-4c5f-b573-4a04f5d355aa",
+   "days": 60,
+   "docs": [
+    "استمارة رقم L/M 16",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من البطاقة الوطنية للتعريف الإلكترونية لصاحب الطلب أوسند الإقامة (بطاقة الإقامة أو بطاقة التسجيل) بالنسبة للأجانب (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي)",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي المبرمة يوم 2 أكتوبر 2006 بين المملكة المغربية ومملكة لوكسمبورغ"
+   ]
+  },
+  "idarati-1195": {
+   "page": "e6a12d88-d7a2-4b30-9583-2ac152085023",
+   "days": 60,
+   "docs": [
+    "استمارة رقم MN 204",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من البطاقة الوطنية للتعريف الإلكترونية لصاحب الطلب أوسند الإقامة (بطاقة الإقامة أو بطاقة التسجيل) بالنسبة للأجانب (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي)",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي الموقعة في 14 فبراير 1972 بين المملكة المغربية ومملكة هولندا المعدلة في 24 يونيو 2002"
+   ]
+  },
+  "idarati-1268": {
+   "page": "048acd39-409f-4a7e-889d-1ed143b333c0",
+   "days": 60,
+   "docs": [
+    "استمارة رقم QUE/MAR4",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من البطاقة الوطنية للتعريف لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "مذكرة الاتفاق المغربية الكيبيكية في مجال الضمان االجتماعي بهدف الحفاظ على حقوق و مكتسبات جالية البلدين الموقعة في 25 ماي 2000"
+   ]
+  },
+  "idarati-1275": {
+   "page": "c002ee62-0fc4-4c08-aafd-0619c3636d36",
+   "days": 60,
+   "docs": [
+    "استمارة رقم CAN/MAR1",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي الموقعة بالرباط في فاتح يوليو 1998 بين حكومة المملكة المغربية وحكومة كندا"
+   ]
+  },
+  "idarati-1289": {
+   "page": "50041a05-1362-4466-b240-9fdac8c16a15",
+   "days": 30,
+   "docs": [
+    "نظير من التصريح بالحادثة",
+    "نظير من الشواهد الطبية( الشهادة الطبية الأولية، الشهادة الطبية للتمديد، شهادة الشفاء شهادة استئناف العمل الشهادة الطبية أو تقرير الخبرة الذي يحدد نسبة العجز)",
+    "الشهادة الإدارية التي تثبت الوضعية الإدارية للمصاب",
+    "الشهادة الإدارية التي تثبت علاقة الحادثة بممارسة العمل",
+    "محضر الضابطة القضائية أو وصل معاينة الحادثة في حالة وقوعها أثناء مسافة الذهاب و الإياب",
+    "تقرير مفصل حول الظروف و الأسباب المؤدية لوقوع الحادثة",
+    "الأجرة السنوية السابقة لوقوع الحادثة",
+    "نسخة من البطاقة الوطنية للتعريف",
+    "نسخة من شهادة الوفاة",
+    "نسخة من عقد الإراثة",
+    "نسخة من عقد الزواج",
+    "تصريح بالشرف بعدم الزواج",
+    "شهادة التكفل بالأصول",
+    "شهادة طبية تثبت الإعاقة في حالة وجود يتامى معاقين",
+    "نسخ من الشواهد المدرسية أو شواهد متابعة التدريب المهني بالنسبة للأولاد البالغين 16 سنة فما فوق",
+    "شهادة تثبت الممثل القانوني لذوي الحقوق( وكالة)",
+    "نسخة أصلية من المقرر القضائي القاضي بالتعويض",
+    "محضر الصلح موقع عليه من طرف المصاب أو ذوي حقوقه."
+   ],
+   "laws": [
+    "المقررات القضائية القاضية بتخويل الحق في الإيراد",
+    "قرار وزير التشغيل و الشؤون الاجتماعية الصادر بتاريخ 20 ماي 1967 بتطبيق الظهير الشريف الصادر في 31 ماي 1943 بتمديد مقتضيات التشريع المتعلق بالتعويض عن حوادث الشغل إلى الأمراض المهنية.",
+    "القانون رقم 18.12 المتعلق بالتعويض عن حوادث الشغل الصادر بتنفيذه الظهير الشريف رقم 1.14.190 بتاريخ 29 ديسمبر 2014",
+    "مقررلوزير اشغل والادماج المهني الصادر بتاريخ 9 صفر 1441 (8 اكتوبر 2019) القاضي بتحديد مبلغ الزيادة في الإيرادات الممنوحة للمصابين في حوادث الشغل و الأمراض المهنية بعجز كلي يضطرهم إلى الإستعانة بشخص آخر للقيام بأعمال الحياة العادية .",
+    "قرار لوزير التشغيل و الشؤون الاجتماعية الصادر في 29 من صفر 1437 ( 11 دجنبر 2015 ) بتحديد نموذج محضر الصلح المثبت بموجبه الإتفاق المبرم بين المصاب بالحادثة أو ذوي حقوقه و المقاولة المؤمنة للمشغل.",
+    "قرار لوزير التشغيل و الشؤون الإجتماعية الصادر في 29 من صفر 1437 ( 11 دجنبر 2015 ) بتحديد مصاريف الجنازة و المعايير المعتمدة لاحتساب مصاريف نقل جثمان المصاب في حالة الوفاة"
+   ]
+  },
+  "idarati-1453": {
+   "page": "bea4fa18-f842-44b7-87ea-ef18ecad80f1",
+   "days": 60,
+   "docs": [
+    "استمارة رقم M/L 2",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي بين المغرب وليبيا الموقعة في 04 غشت 1983"
+   ]
+  },
+  "idarati-1473": {
+   "page": "ab7bf961-61b4-4800-9d2a-e2ae69abc1d9",
+   "days": 60,
+   "docs": [
+    "استمارة رقم DK-MA 3",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي بين المملكة المغربية والمملكة الدنماركية والبروتوكول الملحق بها الموقعين بكوبنهاك في 26 أبريل 1982"
+   ]
+  },
+  "idarati-1506": {
+   "page": "1a5cd2d9-e5db-4d26-945b-c0ca731d16cc",
+   "days": 60,
+   "docs": [
+    "استمارة رقم S/M3",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي المبرمة بالرباط يوم 4 يناير 1980 بين المملكة المغربية والمملكة السويدية"
+   ]
+  },
+  "idarati-1532": {
+   "page": "c42a7310-e71e-4b57-9b56-9e00a141ba66",
+   "days": 60,
+   "docs": [
+    "استمارة رقم BM 8-2",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي الموقعة في 24 يونيو 1968 بين المملكة المغربية والمملكة البلجيكية"
+   ]
+  },
+  "idarati-1546": {
+   "page": "81cd4da3-aede-4073-b524-8b8ab1574a92",
+   "days": 60,
+   "docs": [
+    "استمارة رقم SE350-15",
+    "استمارة رقم SE350-19",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي والبروتوكول الملحق باتفاقية الضمان الاجتماعي المتعلق بحرية تحويل الاشتراكات إلى صندوق الفرنسيين بالخارج الموقعين بمراكش في 22 أكتوبر 2007 بين المملكة المغربية والجمهورية الفرنسية"
+   ]
+  },
+  "idarati-1553": {
+   "page": "ef048072-147b-4a32-87ac-641d28604ce2",
+   "days": 60,
+   "docs": [
+    "استمارة رقم EM-11",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي بين حكومة المملكة المغربية وحكومة المملكة الإسبانية الموقعة بمدريد يوم 8 نوفمبر 1979"
+   ]
+  },
+  "idarati-1557": {
+   "page": "57fbeba4-99cd-4a90-a39d-56fa5aea50a2",
+   "days": 60,
+   "docs": [
+    "استمارة رقم D/MA 01",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من بطاقة التعريف الوطنية الالكترونية لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي الموقعة بالرباط في 25 مارس 1981 بين المملكة المغربية وجمهورية ألمانيا الاتحادية"
+   ]
+  },
+  "idarati-1569": {
+   "page": "966c3de2-7fa0-4e33-bb20-3b3d9f2284b4",
+   "days": 60,
+   "docs": [
+    "استمارة رقم M/T12",
+    "استمارة رقم M/T13",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي و الصندوق الأجنبي",
+    "عقد ازدياد للأطفال اقل من 18 سنة",
+    "نسخة من البطاقة الوطنية للتعريف لصاحب الطلب",
+    "نسخة من عقد الازدياد",
+    "نسخة كاملة من رسم الولادة",
+    "نسخة من عقد الزواج مترجم للفرنسية",
+    "كشف بنكي لحساب شخصي",
+    "شهادة طبية وتقارير طبية مسلمة من طرف طبيب مختص مصادق عليها من طرف اللجنة الطبية الإقليمية توضح تاريخ الإصابة بالعجز"
+   ],
+   "laws": [
+    "اتفاقية الضمان الاجتماعي الموقعة بالرباط في 6 جمادى الآخرة 1407 (5 فبراير 1987) بين المملكة المغربية والجمهورية التونسية"
+   ]
+  },
+  "idarati-2364": {
+   "page": "0d62afe7-cdda-4539-9006-4249d5870f7f",
+   "days": 60,
+   "docs": [
+    "نسخة من عقد الإراثة",
+    "شهادة التكفل بالأصول",
+    "نسخة من شهادة الوفاة",
+    "شهادة تثبت الممثل القانوني لذوي الحقوق( وكالة)",
+    "الشهادة الإدارية التي تثبت الوضعية الإدارية للمصاب",
+    "الشهادة الإدارية التي تثبت علاقة الحادثة بممارسة العمل",
+    "نسخة أصلية من المقرر القضائي القاضي بالتعويض",
+    "نسخة من البطاقة الوطنية للتعريف",
+    "محضر الصلح موقع عليه من طرف المصاب أو ذوي حقوقه.",
+    "شهادة طبية تثبث الإعاقة في حالة وجود يتامى معاقين",
+    "الأجرة السنوية السابقة لوقوع الحادثة",
+    "نسخة من عقد الزواج",
+    "نظير من الشواهد الطبية( الشهادة الطبية الأولية، الشهادة الطبية للتمديد، شهادة الشفاء شهادة استئناف العمل الشهادة الطبية أو تقرير الخبرة الذي يحدد نسبة العجز)",
+    "نظير من التصريح بالحادثة",
+    "تصريح بالشرف بعدم الزواج",
+    "نسخ من الشواهد المدرسية أو شواهد متابعة التدريب المهني بالنسبة للأولاد البالغين 16 سنة فما فوق",
+    "تقرير مفصل حول الظروف و الأسباب المؤدية لوقوع الحادثة",
+    "محضر الضابطة القضائية أو وصل معاينة الحادثة في حالة وقوعها أثناء مسافة الذهاب و الإياب"
+   ],
+   "laws": [
+    "قرار وزير التشغيل و الشؤون الاجتماعية الصادر بتاريخ 20 ماي 1967 بتطبيق الظهير الشريف الصادر في 31 ماي 1943 بتمديد مقتضيات التشريع المتعلق بالتعويض عن حوادث الشغل إلى الأمراض المهنية.",
+    "مقررلوزير الشغل والادماج المهني الصادلر بتاريخ 9 صفر 1441 (8 أكتوبر 2019) يتعلق بتحديد الأجر السنوي المتخذ أساسا لاحتساب الإيرادات الممنوحة لضحيا حوادث الشغل و الأمراض المهنية أو لذوي حقوقهم.",
+    "قرار لوزير التشغيل و الشؤون الاجتماعية الصادر في 29 من صفر 1437 ( 11 دجنبر 2015 ) بتحديد نموذج محضر الصلح المثبت بموجبه الإتفاق المبرم بين المصاب بالحادثة أو ذوي حقوقه و المقاولة المؤمنة للمشغل.",
+    "المقررات القضائية القاضية بتخويل الحق في الإيراد",
+    "القانون رقم 18.12 المتعلق بالتعويض عن حوادث الشغل الصادر بتنفيذه الظهير الشريف رقم 1.14.190 بتاريخ 29 ديسمبر 2014"
+   ]
+  },
+  "sp-297": {
+   "page": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "days": 135,
+   "docs": [
+    "طلب راتب الزمانة (314-1-04)",
+    "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي",
+    "نسخة من البطاقة الوطنية للتعريف الإلكترونية (أو نسخة من بطاقة الإقامة أو شهادة التسجيل بالنسبة للأجانب)",
+    "نسخة من محضر الشرطة أو الدرك الملكي في حالة ما إذا كان العجز ناتجا عن حادث بالطريق العام",
+    "استمارة الحلول محل الضحية في الحقوق الخاصة بالعجز تحمل إمضاء و طابع المشغل",
+    "شهادة بنكية شخصية أو نموذج شيك (إذا لم يتم الإدلاء بها سابقا للصندوق الوطني للضمان الاجتماعي)",
+    "شهادة الإقامة إذا كان أداء المعاش سيتم خارج المغرب بالنسبة للمقيمين خارج المغرب",
+    "شهادة عدد الأيام المصرح بها لدى أنظمة الاحتياط الاجتماعي الأخرى بالنسبة للطلبات المقدمة في إطار التنسيق بين أنظمة الاحتياط الاجتماعي المغربية",
+    "وثيقة تعريف بنكية توضحIBAN ورمز BIC إذا كان أداء المعاش سيتم خارج المغرب بالنسبة للمقيمين خارج المغرب"
+   ],
+   "laws": [
+    "ظهير شريف بمثابة قانون رقم 1.72.184 بتاريخ 15 جمادى الثانية 1392. (27 يوليوز 1972)",
+    "المرسوم رقم 2.72.541 الصادر في 23 ذي القعدة 1392 (30 ديسمبر 1972)",
+    "المرسوم رقم 2.11.342 (29 يونيو 2011) الذي يحدد الحد الأدنى لمعاشات العجز أو الشيخوخة المقدمة من صندوق الضمان الاجتماعي الوطني",
+    "مرسوم رقم 386ـ22ـ2 صادرفي 17 من شوال 1444(8 ماي 2023)بتحديد لائحة القرارات الإدارية التي تقتضي معالجة الطلبات الملتعلقة بها تمديد الأجل القانوني المحدد لتسليمها، لإنجازخبرة تقنية أو بحث عمومي"
+   ]
+  },
+  "sp-625": {
+   "page": "a23553d5-0a09-4cb5-b65f-5296c8e9a2b3",
+   "days": 30,
+   "docs": [
+    "1- بالنسبة لبرنامج المعينات التقنية والاجهزةالتعويضية والبديلة:",
+    "طلب خطي يحمل الاسم الكامل للمستفيد وعنوانه الشخصي ورقم هاتفه اذا أمكن،موجه الى مدير التعاون الوطني",
+    "نسخة من البطاقة الوطنية (أو عقد الازدياد اذا كان المستفيد قاصرا مع نسخة من بطاقة التعريف الوطنية لولي أمره)",
+    "نسخة من بطاقة راميد سارية المفعول",
+    "شهادة طبية تبين نوع الاعاقة",
+    "2-بالنسبة لبرنامج المساعدات العينية:",
+    "نسخة من بطاقة التعريف الوطنية للمستفيد",
+    "شهادة طبية حديثة تثبث الاعاقة",
+    "نسخة من بطاقة راميد سارية المفعول",
+    "تصريح بالشرف حول عدم الاستفادة من أي معاش"
+   ],
+   "laws": [
+    "مرسوم رقم 2.71.625 بتاريخ 12 محرم 1392(28 يبراير1972) بشأن النظام الأساسي للتعاون الوطني",
+    "قانون المالية رقم 110.13 للسنة المالية 2014 (المادة 13 مكرر)",
+    "قانون المالية رقم 115.13 (المادة 25)",
+    "قانون المالية رقم 22.12 للسنة المالية 2012 (المادة 18)",
+    "مرسوم رقم 2.71.625 بتاريخ 12 محرم 1392 (28 فبراير1972) بشأن النظام الأساسي للتعاون الوطني (الفصل 2)",
+    "مقرر بشأن شروط الاستفادة من المساعدات العينية والمعينات التقنية والأجهزة التعويضية واالبديلة"
+   ]
+  }
+ }
+}

@@ -1,8 +1,15 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Volume2 } from 'lucide-react';
+import { ChevronDown, ExternalLink, Volume2 } from 'lucide-react';
 import type { Demarche, Lang } from '../types';
 import { UI, t } from '../i18n';
 import { matchesSearch } from '../utils/discovery';
+import details from '../data/demarche_details.json';
+import { guideFor } from '../data/rightsGuides';
+
+type Official = { page: string; days: number | null; docs: string[]; laws: string[] };
+const OFFICIAL = details.items as Record<string, Official>;
+const DOC_WORDING = details.docs as Record<string, string[]>;
+
 
 interface RightsGuideViewProps {
   lang: Lang;
@@ -30,9 +37,92 @@ const EVERYDAY_WORDS: Record<Demarche['category'], string> = {
   social_cnss: 'retraite pension تقاعد معاش',
 };
 
+function RightDetails({ item, lang }: { item: Demarche; lang: Lang }) {
+  const guide = guideFor(item.id);
+  const official = OFFICIAL[item.id];
+  if (!guide) return null;
+  const docs = guide.docs?.map((d) => t(lang, d))
+    ?? official?.docs.map((ar) => (lang === 'ar' ? ar : DOC_WORDING[ar]?.[lang === 'fr' ? 0 : 1] ?? ar.replace('استمارة رقم', lang === 'fr' ? 'Formulaire' : 'Form')))
+    ?? [];
+  // The portal mixes headings such as "For the guardian:" with the documents.
+  const groups: { title: string; docs: string[] }[] = [{ title: '', docs: [] }];
+  docs.forEach((d) => (/:$/.test(d.trim()) || d === 'بالنسبة للمؤمن أو الأرملة' ? groups.push({ title: d, docs: [] }) : groups[groups.length - 1].docs.push(d)));
+
+  return (
+    <div className="rights-details" id={`details-${item.id}`}>
+      {guide.notice && <p className="rights-notice"><strong>{t(lang, { fr: 'À savoir :', ar: 'انتبه:', en: 'Please note:' })}</strong> {t(lang, guide.notice)}</p>}
+      {guide.video && (
+        <figure>
+          <video controls preload="none" src={`/media/droits/${guide.video}.mp4`}>
+            <track kind="captions" srcLang="ar" label="العربية" src={`/media/droits/${guide.video}.ar.vtt`} default />
+          </video>
+          <figcaption className="rights-meta">
+            {t(lang, { fr: 'Les deux présentateurs sont des personnages créés par IA, pas de vrais juristes.', ar: 'المقدّمان شخصيتان من إنشاء الذكاء الاصطناعي، وليسا محاميين حقيقيين.', en: 'The two presenters are AI-made characters, not real lawyers.' })}
+          </figcaption>
+        </figure>
+      )}
+      <h4>{t(lang, { fr: 'Ce que vous obtenez', ar: 'ماذا تستفيد؟', en: 'What you get' })}</h4>
+      <p>{t(lang, guide.gives)}</p>
+      <h4>{t(lang, { fr: 'Pour qui ?', ar: 'لمن هذا الحق؟', en: 'Who it is for' })}</h4>
+      <p>{t(lang, guide.who)}</p>
+      <h4>{t(lang, { fr: 'Les étapes', ar: 'الخطوات', en: 'Steps' })}</h4>
+      <ol>{guide.steps.map((s) => <li key={s.fr}>{t(lang, s)}</li>)}</ol>
+      {official?.days && (
+        <>
+          <h4>{t(lang, { fr: 'Délai officiel', ar: 'الأجل الرسمي', en: 'Official time limit' })}</h4>
+          <p>{t(lang, { fr: `${official.days} jours`, ar: `${official.days} ${official.days <= 10 ? 'أيام' : 'يومًا'}`, en: `${official.days} days` })}</p>
+        </>
+      )}
+      {docs.length > 0 && (
+        <>
+          <h4>{t(lang, { fr: 'Documents à préparer', ar: 'الوثائق المطلوبة', en: 'Documents to prepare' })}</h4>
+          {groups.filter((g) => g.docs.length).map((g) => (
+            <div key={g.title}>
+              {g.title && <p><strong>{g.title}</strong></p>}
+              <ul>{g.docs.map((d, i) => <li key={i}>{d}</li>)}</ul>
+            </div>
+          ))}
+        </>
+      )}
+      {guide.tip && (
+        <>
+          <h4>{t(lang, { fr: 'Conseil', ar: 'نصيحة', en: 'Tip' })}</h4>
+          <p>{t(lang, guide.tip)}</p>
+        </>
+      )}
+      <h4>{t(lang, { fr: 'Sources', ar: 'المصادر', en: 'Sources' })}</h4>
+      <ul>
+        {official && (
+          <li>
+            <a href={`https://www.idarati.ma/idarati-procedures/procedures/procedure/${official.page}`} target="_blank" rel="noreferrer">
+              {t(lang, { fr: 'Page officielle de la démarche, idarati.ma', ar: 'الصفحة الرسمية للمسطرة، idarati.ma', en: 'Official procedure page, idarati.ma' })}
+            </a>
+          </li>
+        )}
+        {guide.sources?.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{t(lang, s.label)}</a></li>)}
+        {!official && !guide.sources && <li>{item.source}</li>}
+      </ul>
+      {official?.laws.length ? (
+        <details>
+          <summary>{t(lang, { fr: 'Textes de loi (en arabe)', ar: 'النصوص القانونية', en: 'Legal texts (in Arabic)' })}</summary>
+          <ul lang="ar" dir="rtl">{official.laws.map((l, i) => <li key={i}>{l}</li>)}</ul>
+        </details>
+      ) : null}
+      <p className="rights-meta">
+        {t(lang, {
+          fr: `Vérifié le ${details.checkedOn.split('-').reverse().join('/')}. Résumé et traduction par Qadirin : le texte officiel arabe fait foi. Ceci n’est pas un avis juridique.`,
+          ar: `آخر تحقق: ${details.checkedOn.split('-').reverse().join('/')}. الشرح من إعداد قادرين، والمرجع هو النص الرسمي. هذه المعلومات ليست استشارة قانونية.`,
+          en: `Checked on ${details.checkedOn.split('-').reverse().join('/')}. Summary and translation by Qadirin: the official Arabic text prevails. This is not legal advice.`,
+        })}
+      </p>
+    </div>
+  );
+}
+
 export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuideViewProps) {
   const [cat, setCat] = useState<CatFilter>('all');
   const [search, setSearch] = useState('');
+  const [openId, setOpenId] = useState('');
 
   const filtered = useMemo(() => {
     return demarches.filter((d) => {
@@ -49,9 +139,9 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
   });
 
   const subtitle = t(lang, {
-    fr: 'Répertoire nettoyé depuis idarati.gov.ma (10/2025) et service-public.ma (2021) sur data.gov.ma. Pour déposer la demande en ligne : khadamaty.social.gov.ma.',
-    ar: 'لائحة منقاة من البوابة الوطنية idarati.gov.ma (10/2025) وservice-public.ma (2021) على data.gov.ma. لإيداع الطلب رقميًا: khadamaty.social.gov.ma.',
-    en: 'Cleaned official catalog from idarati.gov.ma (10/2025) and service-public.ma (2021) on data.gov.ma. Apply online at khadamaty.social.gov.ma.',
+    fr: 'Répertoire nettoyé depuis idarati.gov.ma (10/2025) et service-public.ma (2021) sur data.gov.ma. Ouvrez une démarche pour voir les étapes et les documents.',
+    ar: 'لائحة منقاة من البوابة الوطنية idarati.gov.ma (10/2025) وservice-public.ma (2021) على data.gov.ma. افتح أي خدمة لترى الخطوات والوثائق.',
+    en: 'Cleaned official catalog from idarati.gov.ma (10/2025) and service-public.ma (2021) on data.gov.ma. Open a procedure to see its steps and documents.',
   });
 
   return (
@@ -97,7 +187,12 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
       </div>
 
       <div className="panel-flush">
-        {filtered.map((item) => (
+        {filtered.map((item) => {
+          const guide = guideFor(item.id);
+          const free = item.isFree || guide?.free;
+          const deposit = guide?.deposit ? t(lang, guide.deposit) : item.deposit;
+          const open = openId === item.id;
+          return (
           <article key={item.id} className="rights-row">
             <div>
               <h3>{lang === 'ar' ? item.titleAr : item.titleFr}</h3>
@@ -105,32 +200,39 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
               <p className="rights-meta">
                 <strong>{t(lang, { fr: 'Organisme :', ar: 'الإدارة:', en: 'Agency:' })}</strong> {item.org}
               </p>
-              {item.deposit && (
+              {deposit && (
                 <p className="rights-meta">
-                  <strong>{t(lang, { fr: 'Dépôt :', ar: 'مكان الإيداع:', en: 'Submit at:' })}</strong> {item.deposit}
+                  <strong>{t(lang, { fr: 'Dépôt :', ar: 'مكان الإيداع:', en: 'Submit at:' })}</strong> {deposit}
                 </p>
               )}
-              {!item.isFree && (
+              {!free && (
                 <p className="rights-meta">
                   <strong>{t(lang, { fr: 'Frais :', ar: 'الرسوم:', en: 'Fees:' })}</strong>{' '}
                   {item.fee === 'Non précisé' ? t(lang, { fr: 'non précisés dans le fichier public', ar: 'غير محددة في الملف العمومي', en: 'not stated in the public file' }) : <bdi>{item.fee}</bdi>}
                 </p>
               )}
               <p className="rights-meta">{item.source}</p>
+              <button type="button" className="btn-secondary rights-toggle" aria-expanded={open} aria-controls={open ? `details-${item.id}` : undefined} onClick={() => setOpenId(open ? '' : item.id)}>
+                <ChevronDown size={16} aria-hidden="true" />
+                {open ? t(lang, { fr: 'Fermer les détails', ar: 'إغلاق التفاصيل', en: 'Close details' }) : t(lang, { fr: 'Étapes et documents', ar: 'الخطوات والوثائق', en: 'Steps and documents' })}
+                <span className="sr-only"> : {lang === 'ar' ? item.titleAr : item.titleFr}</span>
+              </button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem' }}>
-              {item.isFree && <span className="status-cell status-ok">{t(lang, { fr: 'Gratuit', ar: 'مجانا', en: 'Free' })}</span>}
+              {free && <span className="status-cell status-ok">{t(lang, { fr: 'Gratuit', ar: 'مجانا', en: 'Free' })}</span>}
               <button
                 type="button"
                 className="btn-secondary"
-                onClick={() => onSpeak(lang === 'ar' ? `${item.titleAr}. ${item.org}. ${item.fee}` : `${item.titleFr}. ${item.org}. ${item.fee}`)}
+                onClick={() => onSpeak([lang === 'ar' ? item.titleAr : item.titleFr, ...(guide ? [guide.notice, guide.gives, guide.who, ...guide.steps].map((x) => x && t(lang, x)) : [])].filter(Boolean).join('. '))}
               >
                 <Volume2 size={14} aria-hidden="true" />
                 {t(lang, { fr: 'Écouter', ar: 'استماع', en: 'Listen' })}
               </button>
             </div>
+            {open && <RightDetails item={item} lang={lang} />}
           </article>
-        ))}
+          );
+        })}
         {filtered.length === 0 && (
           <p style={{ padding: '1.5rem', color: 'var(--ink-muted)', margin: 0 }}>
             {t(lang, { fr: 'Aucune démarche ne correspond à cette recherche.', ar: 'لا توجد مسطرة مطابقة لبحثك.', en: 'No procedure matches your search.' })}

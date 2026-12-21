@@ -536,7 +536,7 @@ export default function App() {
           ) : publicRoute.discovery ? (
             <main id="main-content" tabIndex={-1} className="workspace discovery-workspace">
               {publicRoute.discovery === 'offers' && <OffersAndConcoursView key={publicRoute.query} lang={lang} offers={offers} offersFailed={online.failed} concours={concours} query={publicRoute.query} onSpeak={speak} />}
-              {publicRoute.discovery === 'rights' && <RightsGuideView lang={lang} demarches={demarches} onSpeak={(txt) => speakClip('rights_intro', txt)} />}
+              {publicRoute.discovery === 'rights' && <RightsGuideView lang={lang} demarches={demarches} onSpeak={speak} />}
               {publicRoute.discovery === 'map' && <QadirinMap key={publicRoute.query} lang={lang} structures={allStructures} regions={regionalStats.regions} reports={PUBLIC_REPORTS} initialQuery={routeQuery.get('q') ?? ''} initialView={routeQuery.get('vue') === 'carte' ? 'map' : 'list'} onSpeakClip={speakClip} />}
             </main>
           ) : publicRoute.section ? (
@@ -601,7 +601,7 @@ export default function App() {
               />
             )}
             {user.role === 'jeune' && jeuneTab === 'rights' && (
-              <RightsGuideView lang={lang} demarches={demarches} onSpeak={(txt) => speakClip('rights_intro', txt)} />
+              <RightsGuideView lang={lang} demarches={demarches} onSpeak={speak} />
             )}
             {user.role === 'jeune' && jeuneTab === 'passport' && !accountPending && (
               <QrPassportView
