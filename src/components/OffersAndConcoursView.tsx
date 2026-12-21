@@ -9,7 +9,7 @@ interface OffersAndConcoursViewProps {
   lang: Lang;
   offers: PublishedOffer[];
   concours: ConcoursData;
-  passports: SharedPassport[];
+  myPassport?: SharedPassport;
   onApplyWithPassport: (offer: PublishedOffer) => void;
   onSpeak: (text: string) => void;
 }
@@ -18,7 +18,7 @@ export default function OffersAndConcoursView({
   lang,
   offers,
   concours,
-  passports,
+  myPassport,
   onApplyWithPassport,
   onSpeak,
 }: OffersAndConcoursViewProps) {
@@ -29,9 +29,9 @@ export default function OffersAndConcoursView({
   const [onlyRemote, setOnlyRemote] = useState(false);
   const [onlyNoDiploma, setOnlyNoDiploma] = useState(false);
   const [gradeFilter, setGradeFilter] = useState('ALL');
-  const [appliedOfferIds, setAppliedOfferIds] = useState<string[]>([]);
 
-  const activeSkills = passports[0]?.skills ?? [];
+  const activeSkills = myPassport?.skills ?? [];
+  const appliedOfferIds = myPassport?.appliedOfferIds ?? [];
 
   const filteredOffers = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -78,11 +78,6 @@ export default function OffersAndConcoursView({
     ar: 'فصل واضح بين المباريات العمومية الرسمية (data.gov.ma · emploi-public.ma) وعروض الشركات المنشورة عبر حساب المشغّل (محاكاة تجريبية).',
     en: 'Clear separation between official public-sector reserved exams (data.gov.ma) and partner offers published from the Employer portal (demo simulation).',
   });
-
-  const handleApply = (offer: PublishedOffer) => {
-    onApplyWithPassport(offer);
-    setAppliedOfferIds((prev) => (prev.includes(offer.id) ? prev : [...prev, offer.id]));
-  };
 
   return (
     <section aria-labelledby="offers-heading">
@@ -207,12 +202,12 @@ export default function OffersAndConcoursView({
                         {offer.diploma === 'none' ? ` · ${t(lang, { fr: 'Accessible sans diplôme', ar: 'مفتوح بدون دبلوم', en: 'Open without degree' })}` : ''}
                       </p>
                     </div>
-                    <div style={{ textAlign: 'end' }}>
+                    {myPassport && <div style={{ textAlign: 'end' }}>
                       <div className="metric-value accent tabular">{matchPct} %</div>
                       <div className="rights-meta">
                         {t(lang, { fr: 'Compétences passeport', ar: 'توافق مع جوازك', en: 'Passport match' })}
                       </div>
-                    </div>
+                    </div>}
                   </div>
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', margin: '0.85rem 0' }}>
@@ -238,9 +233,9 @@ export default function OffersAndConcoursView({
                     <span className="rights-meta">
                       {applied
                         ? t(lang, {
-                            fr: 'Passeport envoyé ! Consultable dans le compte Employeur (#/employeur).',
-                            ar: 'تم إرسال جوازك! يظهر الآن في حساب الشركة (#/employeur).',
-                            en: 'Passport sent! Visible now inside the Employer portal (#/employeur).',
+                            fr: 'Candidature enregistrée sur cet appareil (démonstration : aucune entreprise réelle n’est contactée).',
+                            ar: 'تم تسجيل ترشيحك على هذا الجهاز (نسخة تجريبية: لا يتم الاتصال بأي شركة حقيقية).',
+                            en: 'Application saved on this device (demo: no real company is contacted).',
                           })
                         : t(lang, {
                             fr: 'Envoi sans diagnostic médical : seuls vos besoins pratiques sont transmis.',
@@ -248,24 +243,30 @@ export default function OffersAndConcoursView({
                             en: 'Sent without medical diagnosis: only practical workplace needs are shared.',
                           })}
                     </span>
-                    <button
+                    {!applied && !myPassport?.shareEnabled ? (
+                      <a href="#/jeune/passeport" className="btn-primary" style={{ textDecoration: 'none' }}>
+                        {myPassport
+                          ? t(lang, { fr: 'Autoriser d’abord le partage', ar: 'اسمح بالمشاركة أولًا', en: 'Allow sharing first' })
+                          : t(lang, { fr: 'Créer d’abord mon passeport', ar: 'أنشئ جوازي أولًا', en: 'Create my passport first' })}
+                      </a>
+                    ) : <button
                       type="button"
                       className="btn-primary"
                       disabled={applied}
-                      onClick={() => handleApply(offer)}
+                      onClick={() => onApplyWithPassport(offer)}
                     >
                       {applied ? (
                         <>
                           <CheckCircle2 size={16} aria-hidden="true" />
-                          {t(lang, { fr: 'Passeport transmis', ar: 'تم إرسال الجواز', en: 'Passport sent' })}
+                          {t(lang, { fr: 'Candidature enregistrée', ar: 'تم تسجيل الترشيح', en: 'Application saved' })}
                         </>
                       ) : (
                         <>
                           <Send size={15} aria-hidden="true" />
-                          {t(lang, { fr: 'Envoyer mon passeport QR', ar: 'أرسل جوازي QR', en: 'Send QR passport' })}
+                          {t(lang, { fr: 'Postuler avec mon passeport', ar: 'ترشّح بجوازي', en: 'Apply with my passport' })}
                         </>
                       )}
-                    </button>
+                    </button>}
                   </div>
                 </article>
               );

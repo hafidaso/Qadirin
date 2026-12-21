@@ -198,6 +198,31 @@ export interface QadirinSummary {
 
 export type AccommodationStatus = 'pending' | 'confirmed' | 'to_verify' | 'to_adapt';
 
+export interface WorkExperience {
+  role: string;
+  place: string;
+  period: string;
+  description: string;
+}
+
+// Unified form answers. Select values are keys of src/data/profileOptions.ts, '' = not answered.
+export interface CandidateProfile {
+  filledBy: string;
+  ageRange: string;
+  phone: string;
+  regionCode: string;
+  educationLevel: string;
+  languages: string[];
+  experiences: WorkExperience[];
+  summary: string;
+  targetJob: string;
+  targetCity: string;
+  workMode: string;
+  wantsAssociationHelp: boolean;
+  allowStatistics: boolean;
+  showNeedsInCv: boolean;
+}
+
 export interface SharedPassport {
   id: string;
   createdAt: string;
@@ -212,6 +237,9 @@ export interface SharedPassport {
   employerStatus: 'new' | 'reviewing' | 'ready_interview' | 'adapting';
   employerReply: string;
   needResponses: Record<string, AccommodationStatus>;
+  origin?: 'mine' | 'link'; // created here, received by link; absent = demo example
+  appliedOfferIds?: string[];
+  profile?: CandidateProfile; // stays on this device, never part of the shared link
 }
 
 export interface AccessibilityReport {

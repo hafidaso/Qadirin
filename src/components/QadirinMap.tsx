@@ -73,14 +73,21 @@ export default function QadirinMap({
   const [selected, setSelected] = useState<Structure | null>(null);
   const [showReportForm, setShowReportForm] = useState(false);
   const [reportSaved, setReportSaved] = useState(false);
-  const [q1, setQ1] = useState(true);
-  const [q2, setQ2] = useState(true);
+  const [q1, setQ1] = useState(false);
+  const [q2, setQ2] = useState(false);
   const [q3, setQ3] = useState(false);
-  const [q4, setQ4] = useState(true);
+  const [q4, setQ4] = useState(false);
   const [q5, setQ5] = useState(false);
   const [comment, setComment] = useState('');
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoNote, setPhotoNote] = useState('');
+
+  const openReportForm = () => {
+    [setQ1, setQ2, setQ3, setQ4, setQ5].forEach((set) => set(false));
+    setComment('');
+    setPhotoNote('');
+    setShowReportForm(true);
+  };
 
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -92,16 +99,18 @@ export default function QadirinMap({
       const result = String(reader.result || '');
       const base64 = result.split(',')[1] || '';
       const out = await preAuditAccessibilityPhoto(base64, file.type || 'image/jpeg', lang);
-      setQ1(out.q1StepFree);
-      setQ2(out.q2ElevatorOrGround);
-      setQ3(out.q3SanitaryPmr);
-      setQ4(out.q4SignageContrast);
-      setQ5(out.q5WrittenOrLsm);
-      setComment(out.comment);
+      if (out) {
+        setQ1(out.q1StepFree);
+        setQ2(out.q2ElevatorOrGround);
+        setQ3(out.q3SanitaryPmr);
+        setQ4(out.q4SignageContrast);
+        setQ5(out.q5WrittenOrLsm);
+        setComment(out.comment);
+      }
       setPhotoNote(
-        out.mode === 'claude'
+        out
           ? t(lang, { fr: 'Pré-rempli par Claude Vision (à vérifier sur place).', ar: 'تم الفحص عبر Claude Vision (يُؤكد ميدانيًا).', en: 'Pre-filled by Claude Vision (confirm on site).' })
-          : t(lang, { fr: 'Pré-audit local (ajoutez ANTHROPIC_API_KEY pour Claude Vision).', ar: 'فحص أولي محلي (أضف ANTHROPIC_API_KEY لتفعيل Vision).', en: 'Local preview (add ANTHROPIC_API_KEY for live Vision).' })
+          : t(lang, { fr: 'La photo n’a pas pu être analysée. Répondez vous-même aux 5 questions.', ar: 'تعذّر تحليل الصورة. أجب بنفسك عن الأسئلة الخمسة.', en: 'The photo could not be analysed. Please answer the 5 questions yourself.' })
       );
       setPhotoBusy(false);
     };
@@ -281,7 +290,7 @@ export default function QadirinMap({
             </div>
           )}
           {!showReportForm ? (
-            <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={() => setShowReportForm(true)}>
+            <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={openReportForm}>
               {t(lang, { fr: 'Signaler ce lieu (5 questions)', ar: 'بلّغ عن هذا المكان (5 أسئلة)', en: 'Report accessibility (5 questions)' })}
             </button>
           ) : (
@@ -293,6 +302,7 @@ export default function QadirinMap({
                   : t(lang, { fr: 'Pré-audit par photo (Claude Vision)', ar: 'فحص أولي بالصورة (Claude Vision)', en: 'Photo pre-audit (Claude Vision)' })}
                 <input type="file" accept="image/*" onChange={(e) => void handlePhotoUpload(e)} style={{ display: 'none' }} />
               </label>
+              <span className="rights-meta">{t(lang, { fr: 'Cochez seulement ce que vous avez vu sur place.', ar: 'ضع علامة فقط على ما رأيته في المكان.', en: 'Tick only what you have seen on site.' })}</span>
               {photoNote && <span className="rights-meta" role="status">{photoNote}</span>}
               <label className="check-row" style={{ padding: '0.3rem 0' }}><input type="checkbox" checked={q1} onChange={() => setQ1((v) => !v)} /><span>{t(lang, { fr: '1. Entrée sans marches / rampe ?', ar: '1. مدخل بدون درج؟', en: '1. Step-free entrance or ramp?' })}</span></label>
               <label className="check-row" style={{ padding: '0.3rem 0' }}><input type="checkbox" checked={q2} onChange={() => setQ2((v) => !v)} /><span>{t(lang, { fr: '2. Rez-de-chaussée ou ascenseur ?', ar: '2. طابق أرضي أو مصعد؟', en: '2. Ground floor or usable elevator?' })}</span></label>

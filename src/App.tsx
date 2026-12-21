@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Briefcase,
   Building2,
@@ -28,10 +28,12 @@ import { DEMO_USERS, useQadirinStore } from './store/useQadirinStore';
 import type { AccountRole, CurrentUser, FontScale, Lang, PublishedOffer } from './types';
 import { UI, t } from './i18n';
 import { playNaturalTts, stopAllSpeech, type TtsEngineStatus } from './utils/ttsPlayer';
+import { decodePassport } from './utils/passportLink';
 import { getOfflineCacheInfo } from './utils/offlineCache';
 import RoleGateway from './components/RoleGateway';
 import JeuneHomeView from './components/JeuneHomeView';
 import QadirinMap from './components/QadirinMap';
+import CvView from './components/CvView';
 import QrPassportView from './components/QrPassportView';
 import DarijaAssistantView from './components/DarijaAssistantView';
 import RightsGuideView from './components/RightsGuideView';
@@ -41,7 +43,7 @@ import AssociationAccountView from './components/AssociationAccountView';
 import DeciderAccountView from './components/DeciderAccountView';
 import OpenDataSystemView from './components/OpenDataSystemView';
 
-type JeuneTab = 'home' | 'map' | 'offers' | 'rights' | 'passport' | 'assistant';
+type JeuneTab = 'home' | 'map' | 'offers' | 'rights' | 'passport' | 'cv' | 'assistant';
 
 const ROLE_PATHS: Record<AccountRole, string> = {
   jeune: '#/jeune',
@@ -57,6 +59,7 @@ const JEUNE_TAB_PATHS: Record<JeuneTab, string> = {
   offers: '#/jeune/offres',
   rights: '#/jeune/droits',
   passport: '#/jeune/passeport',
+  cv: '#/jeune/cv',
   assistant: '#/jeune/assistant',
 };
 
@@ -86,6 +89,8 @@ function parseHash(hash: string): ParsedRoute {
         ? 'rights'
         : sub === 'passeport' || sub === 'passport'
         ? 'passport'
+        : sub === 'cv'
+        ? 'cv'
         : sub === 'assistant'
         ? 'assistant'
         : 'home';
@@ -130,6 +135,7 @@ export default function App() {
   const {
     state,
     addOrUpdatePassport,
+    importPassport,
     respondToPassport,
     submitReport,
     moderateReport,
@@ -154,9 +160,14 @@ export default function App() {
     () => (initialRoute.role ? DEMO_USERS[initialRoute.role] : null)
   );
   const [jeuneTab, setJeuneTab] = useState<JeuneTab>(initialRoute.jeuneTab);
-  const [highlightPassportId, setHighlightPassportId] = useState<string | undefined>(
-    initialRoute.passportId
-  );
+  const [passportToken, setPassportToken] = useState(initialRoute.passportId);
+  const linkedPassport = useMemo(() => (passportToken ? decodePassport(passportToken) : null), [passportToken]);
+  const highlightPassportId = linkedPassport?.id ?? passportToken;
+
+  useEffect(() => {
+    if (linkedPassport) importPassport(linkedPassport);
+  }, [linkedPassport, importPassport]);
+
   const [ttsStatus, setTtsStatus] = useState<TtsEngineStatus>('idle');
   const isSpeaking = ttsStatus !== 'idle';
   const [isOnline, setIsOnline] = useState<boolean>(() => navigator.onLine);
@@ -199,7 +210,7 @@ export default function App() {
         return DEMO_USERS[r.role];
       });
       setJeuneTab(r.jeuneTab);
-      setHighlightPassportId(r.passportId);
+      setPassportToken(r.passportId);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('hashchange', syncFromHash);
@@ -237,15 +248,20 @@ export default function App() {
   };
 
   const pendingReports = state.reports.filter((r) => r.status === 'declared').length;
-  const pendingPassports = state.passports.length;
+  const myPassport = state.passports.find((p) => p.origin === 'mine');
+  const sharedPassports = state.passports.filter((p) => p.shareEnabled);
+  // Shown on the very first render, before importPassport has stored it.
+  const employerPassports =
+    linkedPassport && !state.passports.some((p) => p.id === linkedPassport.id)
+      ? [linkedPassport, ...sharedPassports]
+      : sharedPassports;
+  const pendingPassports = sharedPassports.length;
 
   const applyWithPassport = (offer: PublishedOffer) => {
-    const base = state.passports[0];
-    if (!base) return;
+    if (!myPassport?.shareEnabled) return;
     addOrUpdatePassport({
-      ...base,
-      note: `Candidature pour : ${offer.title} (${offer.company}, ${offer.city}). ${base.note}`.trim(),
-      employerStatus: 'reviewing',
+      ...myPassport,
+      appliedOfferIds: [...(myPassport.appliedOfferIds ?? []), offer.id],
     });
   };
 
@@ -400,7 +416,11 @@ export default function App() {
               </a>
               <a href={JEUNE_TAB_PATHS.passport} className={`sub-tab ${jeuneTab === 'passport' ? 'is-active' : ''}`} aria-current={jeuneTab === 'passport' ? 'page' : undefined}>
                 <QrCode size={15} aria-hidden="true" />
-                <span>{t(lang, { fr: 'Passeport QR', ar: 'جوازي QR', en: 'QR Passport' })}</span>
+                <span>{t(lang, { fr: 'Mon profil', ar: 'ملفي المهني', en: 'My profile' })}</span>
+              </a>
+              <a href={JEUNE_TAB_PATHS.cv} className={`sub-tab ${jeuneTab === 'cv' ? 'is-active' : ''}`} aria-current={jeuneTab === 'cv' ? 'page' : undefined}>
+                <FileText size={15} aria-hidden="true" />
+                <span>{t(lang, { fr: 'Mon CV', ar: 'سيرتي الذاتية', en: 'My CV' })}</span>
               </a>
               <a href={JEUNE_TAB_PATHS.assistant} className={`sub-tab ${jeuneTab === 'assistant' ? 'is-active' : ''}`} aria-current={jeuneTab === 'assistant' ? 'page' : undefined}>
                 <MessageSquare size={15} aria-hidden="true" />
@@ -425,7 +445,7 @@ export default function App() {
             <JeuneHomeView
               lang={lang}
               offersCount={state.offers.length}
-              hasEmployerReply={Boolean(state.passports[0]?.employerReply)}
+              hasEmployerReply={Boolean(myPassport?.employerReply)}
               onSpeakClip={speakClip}
             />
           )}
@@ -445,7 +465,7 @@ export default function App() {
               lang={lang}
               offers={state.offers}
               concours={concours}
-              passports={state.passports}
+              myPassport={myPassport}
               onApplyWithPassport={applyWithPassport}
               onSpeak={(txt) => speakClip('offers_intro', txt)}
             />
@@ -456,10 +476,13 @@ export default function App() {
           {user.role === 'jeune' && jeuneTab === 'passport' && (
             <QrPassportView
               lang={lang}
-              passports={state.passports}
+              existing={myPassport}
               onSavePassport={addOrUpdatePassport}
               onSpeakClip={speakClip}
             />
+          )}
+          {user.role === 'jeune' && jeuneTab === 'cv' && (
+            <CvView lang={lang} passport={myPassport} onSave={addOrUpdatePassport} />
           )}
           {user.role === 'jeune' && jeuneTab === 'assistant' && (
             <DarijaAssistantView lang={lang} onSpeakClip={speakClip} />
@@ -467,8 +490,9 @@ export default function App() {
 
           {user.role === 'employer' && (
             <EmployerAccountView
+              key={highlightPassportId}
               lang={lang}
-              passports={state.passports}
+              passports={employerPassports}
               offers={state.offers}
               highlightPassportId={highlightPassportId}
               onRespond={respondToPassport}
@@ -491,7 +515,7 @@ export default function App() {
             <DeciderAccountView
               lang={lang}
               reports={state.reports}
-              passports={state.passports}
+              passports={sharedPassports}
               regionalStats={regionalStats}
               concours={concours}
               cnssPrestations={cnssPrestations}
@@ -505,7 +529,7 @@ export default function App() {
               lang={lang}
               metadata={metadata}
               reports={state.reports}
-              passports={state.passports}
+              passports={sharedPassports}
               lastSyncAt={state.lastSyncAt}
               onSyncNow={markSyncedNow}
               onSpeak={speak}
@@ -528,9 +552,9 @@ export default function App() {
             <Briefcase size={20} aria-hidden="true" />
             <span>{t(lang, { fr: 'Offres', ar: 'فرص', en: 'Jobs' })}</span>
           </a>
-          <a href={JEUNE_TAB_PATHS.passport} className={jeuneTab === 'passport' ? 'is-active' : ''} aria-current={jeuneTab === 'passport' ? 'page' : undefined}>
-            <QrCode size={20} aria-hidden="true" />
-            <span>{t(lang, { fr: 'QR', ar: 'QR', en: 'QR' })}</span>
+          <a href={JEUNE_TAB_PATHS.passport} className={jeuneTab === 'passport' || jeuneTab === 'cv' ? 'is-active' : ''} aria-current={jeuneTab === 'passport' ? 'page' : undefined}>
+            <UserRound size={20} aria-hidden="true" />
+            <span>{t(lang, { fr: 'Profil', ar: 'ملفي', en: 'Profile' })}</span>
           </a>
           <a href={JEUNE_TAB_PATHS.assistant} className={jeuneTab === 'assistant' ? 'is-active' : ''} aria-current={jeuneTab === 'assistant' ? 'page' : undefined}>
             <MessageSquare size={20} aria-hidden="true" />

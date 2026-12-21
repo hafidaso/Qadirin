@@ -420,4 +420,33 @@ export const ALL_SKILLS = [
   'Base numérique',
   'Design graphique',
   'Développement web',
+  'Accueil',
+  'Vente',
+  'Couture',
+  'Artisanat',
+  'Cuisine',
+  'Agriculture',
 ];
+
+const SKILL_LABELS: Record<string, { ar: string; en: string }> = {
+  Excel: { ar: 'إكسيل', en: 'Excel' },
+  Comptabilité: { ar: 'المحاسبة', en: 'Accounting' },
+  'Gestion administrative': { ar: 'التدبير الإداري', en: 'Administration' },
+  'Communication écrite': { ar: 'التواصل الكتابي', en: 'Written communication' },
+  'Gestion réclamations': { ar: 'معالجة الشكايات', en: 'Complaint handling' },
+  Organisation: { ar: 'التنظيم', en: 'Organisation' },
+  Rigueur: { ar: 'الدقة', en: 'Attention to detail' },
+  'Base numérique': { ar: 'أساسيات الحاسوب', en: 'Basic computer skills' },
+  'Design graphique': { ar: 'التصميم الغرافيكي', en: 'Graphic design' },
+  'Développement web': { ar: 'برمجة المواقع', en: 'Web development' },
+  Accueil: { ar: 'الاستقبال', en: 'Reception' },
+  Vente: { ar: 'البيع', en: 'Sales' },
+  Couture: { ar: 'الخياطة', en: 'Sewing' },
+  Artisanat: { ar: 'الصناعة التقليدية', en: 'Handicrafts' },
+  Cuisine: { ar: 'الطبخ', en: 'Cooking' },
+  Agriculture: { ar: 'الفلاحة', en: 'Farming' },
+};
+
+export function skillLabel(lang: 'fr' | 'ar' | 'en', skill: string): string {
+  return lang === 'fr' ? skill : SKILL_LABELS[skill]?.[lang] ?? skill;
+}

@@ -32,10 +32,11 @@ export default function EmployerAccountView({
 }: EmployerAccountViewProps) {
   const [subTab, setSubTab] = useState<'passports' | 'adapter' | 'audit' | 'publish'>('passports');
   const [selectedId, setSelectedId] = useState(highlightPassportId || passports[0]?.id || '');
-  const active = passports.find((p) => p.id === selectedId) ?? passports[0];
+  // An unreadable or withdrawn link must never fall back to someone else's passport.
+  const active = passports.find((p) => p.id === selectedId) ?? (highlightPassportId ? undefined : passports[0]);
 
-  const [replyText, setReplyText] = useState(active?.employerReply || 'Entretien possible au rez-de-chaussée à Ouarzazate ou en visio avec sous-titrage.');
-  const [empStatus, setEmpStatus] = useState<SharedPassport['employerStatus']>(active?.employerStatus || 'ready_interview');
+  const [replyText, setReplyText] = useState(active?.employerReply ?? '');
+  const [empStatus, setEmpStatus] = useState<SharedPassport['employerStatus']>(active?.employerStatus || 'reviewing');
   const [needMap, setNeedMap] = useState<Record<string, AccommodationStatus>>(active?.needResponses || {});
   const [savedReply, setSavedReply] = useState(false);
 
@@ -51,7 +52,7 @@ export default function EmployerAccountView({
 
   const selectPassport = (p: SharedPassport) => {
     setSelectedId(p.id);
-    setReplyText(p.employerReply || 'Entretien possible au rez-de-chaussée à Ouarzazate ou en visio.');
+    setReplyText(p.employerReply);
     setEmpStatus(p.employerStatus);
     setNeedMap(p.needResponses);
     setSavedReply(false);
@@ -130,7 +131,10 @@ export default function EmployerAccountView({
             {passports.map((p) => (
               <button key={p.id} type="button" className="inspector-list-item" onClick={() => selectPassport(p)}>
                 <div>
-                  <strong>{p.candidateDisplayName}</strong>
+                  <strong>
+                    {p.candidateDisplayName}
+                    {!p.origin && ` · ${t(lang, { fr: 'exemple', ar: 'مثال', en: 'example' })}`}
+                  </strong>
                   <span>{p.city} · {p.id}</span>
                   <span>{p.skills.join(', ')}</span>
                 </div>
@@ -138,12 +142,31 @@ export default function EmployerAccountView({
             ))}
           </div>
 
+          {!active && (
+            <div className="panel" role="status">
+              <h2 className="section-title">
+                {highlightPassportId
+                  ? t(lang, { fr: 'Ce passeport n’est pas disponible', ar: 'هذا الجواز غير متاح', en: 'This passport is not available' })
+                  : t(lang, { fr: 'Aucun passeport reçu', ar: 'لا يوجد أي جواز وارد', en: 'No passport received' })}
+              </h2>
+              {highlightPassportId && (
+                <p style={{ margin: 0 }}>
+                  {t(lang, {
+                    fr: 'Le lien est incomplet ou ancien, ou la personne a arrêté le partage. Demandez-lui un nouveau lien.',
+                    ar: 'الرابط ناقص أو قديم، أو أوقف صاحبه المشاركة. اطلب منه رابطًا جديدًا.',
+                    en: 'The link is incomplete or outdated, or the person stopped sharing. Ask them for a new link.',
+                  })}
+                </p>
+              )}
+            </div>
+          )}
+
           {active && (
             <form className="panel" onSubmit={handleSaveReply}>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                 <div>
                   <h2 className="section-title" style={{ margin: 0 }}>{active.candidateDisplayName}</h2>
-                  <p className="rights-meta">{active.diplomaLabel} · {active.city}</p>
+                  <p className="rights-meta">{[active.diplomaLabel, active.city].filter(Boolean).join(' · ')}</p>
                 </div>
                 <button type="button" className="btn-secondary" onClick={() => onSpeak(`${active.candidateDisplayName}. ${active.skills.join(', ')}.`)}>
                   <Volume2 size={15} aria-hidden="true" />
@@ -160,6 +183,12 @@ export default function EmployerAccountView({
               </div>
 
               <p><strong>{t(lang, { fr: 'Compétences :', ar: 'الكفاءات:', en: 'Skills:' })}</strong> {active.skills.join(' · ')}</p>
+              {Boolean(active.appliedOfferIds?.length) && (
+                <p>
+                  <strong>{t(lang, { fr: 'Candidature pour :', ar: 'مترشح(ة) لـ:', en: 'Applied for:' })}</strong>{' '}
+                  {offers.filter((o) => active.appliedOfferIds?.includes(o.id)).map((o) => `${o.title} (${o.company})`).join(' · ')}
+                </p>
+              )}
               {active.note && <p className="rights-meta">« {active.note} »</p>}
 
               <div className="data-table-wrap" style={{ margin: '1rem 0' }}>
@@ -207,20 +236,20 @@ export default function EmployerAccountView({
                   </select>
                 </div>
                 <div>
-                  <label className="field-label" htmlFor="emp-reply">{t(lang, { fr: 'Message envoyé à la candidate', ar: 'الرسالة المرسلة للمترشح(ة)', en: 'Message to candidate' })}</label>
-                  <textarea id="emp-reply" className="input-text" rows={2} value={replyText} onChange={(e) => setReplyText(e.target.value)} />
+                  <label className="field-label" htmlFor="emp-reply">{t(lang, { fr: 'Message pour le candidat', ar: 'رسالة للمترشح(ة)', en: 'Message to candidate' })}</label>
+                  <textarea id="emp-reply" className="input-text" rows={2} value={replyText} placeholder={t(lang, { fr: 'Ex. Entretien possible au rez-de-chaussée ou en visio avec sous-titrage.', ar: 'مثال: المقابلة ممكنة في الطابق الأرضي أو عن بُعد مع ترجمة نصية.', en: 'e.g. Interview possible on the ground floor or by captioned video call.' })} onChange={(e) => setReplyText(e.target.value)} />
                 </div>
                 <button type="submit" className="btn-primary">
                   <CheckCircle2 size={16} aria-hidden="true" />
-                  {t(lang, { fr: 'Envoyer la réponse en direct', ar: 'إرسال الرد فورًا للمترشح(ة)', en: 'Send live reply' })}
+                  {t(lang, { fr: 'Enregistrer la réponse', ar: 'حفظ الرد', en: 'Save reply' })}
                 </button>
               </div>
               {savedReply && (
                 <div className="feedback-banner" role="status">
                   {t(lang, {
-                    fr: 'Réponse enregistrée ! Elle est maintenant visible instantanément dans le compte Jeune (Hiba).',
-                    ar: 'تم حفظ الرد! سيظهر الآن مباشرةً في حساب هبة.',
-                    en: 'Reply saved! It is now visible immediately in Hiba’s account.',
+                    fr: 'Réponse enregistrée sur cet appareil. Si le candidat utilise un autre appareil, envoyez-la-lui aussi directement.',
+                    ar: 'تم حفظ الرد على هذا الجهاز. إذا كان المترشح يستعمل جهازًا آخر، أرسل له الرد مباشرة أيضًا.',
+                    en: 'Reply saved on this device. If the candidate uses another device, also send it to them directly.',
                   })}
                 </div>
               )}

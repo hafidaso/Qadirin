@@ -10,7 +10,8 @@ Plateforme inclusive d'insertion professionnelle pour les personnes en situation
   - `#/jeune/carte` : **1 414 structures officielles** (liste rapide économe en données + carte Leaflet, pilote Drâa-Tafilalet `Midelt = 0 COAPH`, signalement en 5 questions + **pré-audit photo Claude Vision**)
   - `#/jeune/offres` : **Offres partenaires (démo)** + **20 concours réservés `emploi-public.ma`** + **entraîneur IA concours**
   - `#/jeune/droits` : **38 démarches officielles** (`idarati.gov.ma` & `service-public.ma`)
-  - `#/jeune/passeport` : **Passeport QR en 3 étapes** (sans diagnostic médical, auto-remplissage IA depuis texte/voix, partage WhatsApp)
+  - `#/jeune/passeport` : **Formulaire unifié en 6 étapes** (sans diagnostic médical, enregistré sur l'appareil, passeport QR et partage WhatsApp avec accord)
+  - `#/jeune/cv` : **CV** créé depuis le formulaire (AR/FR/EN, PDF via impression, aide IA à la formulation)
   - `#/jeune/assistant` : **Assistant IA RAG** ancré strictement sur `data.gov.ma` + dictée et lecture vocale
 - **`#/employeur`** : Passeports reçus (sans diagnostic médical), réponse en direct, atelier *Adapter un poste* (`Guide MATNUHPV / Loi 10-03`), **Audit & réécriture inclusive d'offre (IA)** et publication d'offres
 - **`#/association`** : Validation terrain des signalements (`déclaré` → `vérifié` en direct sur la carte) et couverture Drâa-Tafilalet

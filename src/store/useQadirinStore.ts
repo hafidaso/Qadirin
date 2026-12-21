@@ -17,28 +17,51 @@ export interface QadirinLiveState {
   lastSyncAt: string;
 }
 
-const DEFAULT_STATE: QadirinLiveState = {
-  passports: [
-    {
-      id: 'qdr-hiba-01',
-      createdAt: '2026-12-21T09:15:00Z',
-      candidateDisplayName: 'Hiba (Ouarzazate)',
-      city: 'Ouarzazate',
-      diplomaLabel: 'Bac+1 · Faculté Polydisciplinaire de Ouarzazate',
-      skills: ['Excel', 'Gestion administrative', 'Communication écrite'],
-      needs: ['mobility_ramp', 'sanitary_pmr', 'flexible_remote'],
-      note: 'Souhaite un stage ou premier emploi accessible au rez-de-chaussée ou avec ascenseur.',
-      targetEmployerId: 'emp-draa-tech',
-      shareEnabled: true,
-      employerStatus: 'reviewing',
-      employerReply: '',
-      needResponses: {
-        mobility_ramp: 'pending',
-        sanitary_pmr: 'pending',
-        flexible_remote: 'pending',
+export const DEMO_PASSPORT: SharedPassport = {
+  id: 'qdr-hiba-01',
+  createdAt: '2026-12-21T09:15:00Z',
+  candidateDisplayName: 'Hiba (Ouarzazate)',
+  city: 'Ouarzazate',
+  diplomaLabel: 'Bac+1 · Faculté Polydisciplinaire de Ouarzazate',
+  skills: ['Excel', 'Gestion administrative', 'Communication écrite'],
+  needs: ['mobility_ramp', 'sanitary_pmr', 'flexible_remote'],
+  note: 'Souhaite un stage ou premier emploi accessible au rez-de-chaussée ou avec ascenseur.',
+  targetEmployerId: 'emp-draa-tech',
+  shareEnabled: true,
+  employerStatus: 'reviewing',
+  employerReply: '',
+  needResponses: {
+    mobility_ramp: 'pending',
+    sanitary_pmr: 'pending',
+    flexible_remote: 'pending',
+  },
+  profile: {
+    filledBy: 'self',
+    ageRange: '18-24',
+    phone: '',
+    regionCode: 'DRT',
+    educationLevel: 'bac',
+    languages: ['ar', 'fr'],
+    experiences: [
+      {
+        role: 'Bénévole administrative (exemple)',
+        place: 'Association locale, Ouarzazate',
+        period: '2025',
+        description: 'Saisie des inscriptions sur Excel et réponses aux e-mails.',
       },
-    },
-  ],
+    ],
+    summary: 'Organisée et à l’aise à l’écrit, je cherche un premier emploi administratif.',
+    targetJob: 'Assistante administrative',
+    targetCity: 'Ouarzazate',
+    workMode: 'hybrid',
+    wantsAssociationHelp: false,
+    allowStatistics: false,
+    showNeedsInCv: false,
+  },
+};
+
+const DEFAULT_STATE: QadirinLiveState = {
+  passports: [DEMO_PASSPORT],
   reports: [
     {
       id: 'rep-01',
@@ -170,13 +193,24 @@ export const DEMO_USERS: Record<AccountRole, CurrentUser> = {
   },
 };
 
+// Earlier versions saved the visitor's own passport over the demo one: give it back its own identity.
+function splitFromDemo(passports: SharedPassport[]): SharedPassport[] {
+  const identity = (p: SharedPassport) =>
+    JSON.stringify([p.candidateDisplayName, p.city, p.diplomaLabel, p.skills, p.needs]);
+  return passports.flatMap((p) =>
+    p.id === DEMO_PASSPORT.id && !p.origin && identity(p) !== identity(DEMO_PASSPORT)
+      ? [{ ...p, id: `qdr-${Date.now().toString(36)}`, origin: 'mine' as const }, DEMO_PASSPORT]
+      : [p]
+  );
+}
+
 function loadInitial(): QadirinLiveState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as QadirinLiveState;
       if (parsed.passports && parsed.reports && parsed.offers) {
-        return parsed;
+        return { ...parsed, passports: splitFromDemo(parsed.passports) };
       }
     }
   } catch {
@@ -205,6 +239,16 @@ export function useQadirinStore() {
           ? prev.passports.map((p) => (p.id === passport.id ? passport : p))
           : [passport, ...prev.passports],
       };
+    });
+  }, []);
+
+  const importPassport = useCallback((passport: SharedPassport) => {
+    setState((prev) => {
+      const known = prev.passports.find((p) => p.id === passport.id);
+      if (known?.origin === 'mine') return prev;
+      const { employerStatus, employerReply, needResponses } = known ?? passport;
+      const merged = { ...passport, employerStatus, employerReply, needResponses };
+      return { ...prev, passports: [merged, ...prev.passports.filter((p) => p.id !== passport.id)] };
     });
   }, []);
 
@@ -285,6 +329,7 @@ export function useQadirinStore() {
   return {
     state,
     addOrUpdatePassport,
+    importPassport,
     respondToPassport,
     submitReport,
     moderateReport,

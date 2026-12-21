@@ -44,9 +44,9 @@ export const TTS_CLIPS: Record<string, TtsClipDef> = {
   passport_intro: {
     id: 'passport_intro',
     texts: {
-      fr: 'En trois étapes simples, créez votre passeport QR avec vos compétences et vos besoins pratiques. Aucun diagnostic médical n’est demandé.',
-      ar: 'في ثلاث خطوات بسيطة، أنشئ جواز QR بكفاءاتك وحاجياتك العملية فقط، بدون أي تشخيص طبي.',
-      en: 'In three simple steps, create your QR passport with your skills and practical workplace needs. No medical diagnosis is ever required.',
+      fr: 'Remplissez un seul formulaire en six étapes pour créer votre CV et votre passeport. Vous pouvez vous arrêter et continuer plus tard. Aucun diagnostic médical n’est demandé.',
+      ar: 'املأ استمارة واحدة من ست خطوات لإنشاء سيرتك الذاتية وجوازك. يمكنك التوقف والمتابعة لاحقًا، ولا نطلب أي تشخيص طبي.',
+      en: 'Fill in one form in six steps to create your CV and your passport. You can stop and continue later. No medical diagnosis is ever required.',
     },
   },
   offers_intro: {

@@ -52,7 +52,7 @@ export default function JeuneHomeView({
     {
       href: '#/jeune/passeport',
       icon: QrCode,
-      title: { fr: 'Créer mon passeport QR', ar: 'نصاوب جوازي بـ QR', en: 'Create my QR passport' },
+      title: { fr: 'Créer mon profil et mon CV', ar: 'نصاوب ملفي وسيرتي الذاتية', en: 'Create my profile and CV' },
       desc: hasEmployerReply
         ? {
             fr: 'Un employeur a répondu à votre passeport ! Ouvrir pour lire sa réponse.',
@@ -60,9 +60,9 @@ export default function JeuneHomeView({
             en: 'An employer replied to your passport. Open to read their message.',
           }
         : {
-            fr: 'En 3 étapes courtes : mes compétences et mes besoins, sans dossier médical.',
-            ar: 'في 3 خطوات قصيرة: مهاراتي وحاجياتي العملية بدون ملف طبي.',
-            en: 'In 3 short steps: share your skills and workplace needs with no medical file.',
+            fr: 'Un seul formulaire en 6 étapes courtes, sans dossier médical. À continuer quand vous voulez.',
+            ar: 'استمارة واحدة من 6 خطوات قصيرة، بدون ملف طبي. أكملها متى شئت.',
+            en: 'One form in 6 short steps, with no medical file. Finish it whenever you like.',
           },
     },
     {
