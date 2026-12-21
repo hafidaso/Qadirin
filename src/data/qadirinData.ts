@@ -23,7 +23,8 @@ export const allStructures: Structure[] = [
   ...(mjccRaw as Structure[]),
   ...(hopitauxRaw as Structure[]),
   ...(btsRaw as Structure[]),
-];
+  // The source file rounded some numbers (212536000000) or kept only the country code: nobody can call those.
+].map((s) => (/^212(\d{3}0{6})?$/.test(s.phone) ? { ...s, phone: '' } : s));
 
 export const qadirinSummary = summaryRaw as QadirinSummary;
 export const regionalStats = regionalStatsRaw as RegionalStatsData;
@@ -64,7 +65,7 @@ export function getAssistantAnswer(query: string): AssistantFaq {
     };
   }
 
-  if (/ouarzazate|ورزازات|coaph|مركز|center|where/.test(q)) {
+  if (/ouarzazate|ورزازات/.test(q)) {
     return {
       id: 'ouarzazate-coaph',
       keywords: ['ouarzazate', 'coaph'],
@@ -98,7 +99,7 @@ export function getAssistantAnswer(query: string): AssistantFaq {
     };
   }
 
-  if (/carte|بطاقة|card|شهادة|khadamaty|حقوق|وثائق|rights/.test(q)) {
+  if (/carte|بطاقة|card|شهادة|khadamaty|حقوق|وثائق|rights|droits/.test(q)) {
     return {
       id: 'carte',
       keywords: ['carte', 'card', 'بطاقة'],
@@ -115,7 +116,7 @@ export function getAssistantAnswer(query: string): AssistantFaq {
     };
   }
 
-  if (/tanger|طنجة|tetouan|تطوان|tangier|cnss|region/.test(q)) {
+  if (/quelle r[ée]gion|manque|which region|lack|أي جهة|نقص/.test(q)) {
     return {
       id: 'tanger',
       keywords: ['tanger', 'tangier'],

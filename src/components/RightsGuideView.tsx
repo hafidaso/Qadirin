@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ExternalLink, Volume2 } from 'lucide-react';
 import type { Demarche, Lang } from '../types';
 import { UI, t } from '../i18n';
+import { matchesSearch } from '../utils/discovery';
 
 interface RightsGuideViewProps {
   lang: Lang;
@@ -20,19 +21,24 @@ const CAT_LABELS: Record<CatFilter, { fr: string; ar: string; en: string }> = {
   social_cnss: { fr: 'CNSS & AT/MP', ar: 'CNSS وحوادث الشغل', en: 'CNSS & pensions' },
 };
 
+// Everyday words that the official titles do not use.
+const EVERYDAY_WORDS: Record<Demarche['category'], string> = {
+  card_rights: '',
+  health_amo: 'assurance maladie insurance تأمين صحة',
+  education: 'université university student étudiant طالب جامعة دراسة',
+  mobility_tax: 'voiture car vehicle customs douane سيارة جمارك',
+  social_cnss: 'retraite pension تقاعد معاش',
+};
+
 export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuideViewProps) {
   const [cat, setCat] = useState<CatFilter>('all');
   const [search, setSearch] = useState('');
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
     return demarches.filter((d) => {
       if (cat !== 'all' && d.category !== cat) return false;
-      if (q) {
-        const hay = `${d.titleFr} ${d.titleAr} ${d.org} ${d.deposit}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+      const label = d.category === 'card_rights' ? '' : Object.values(CAT_LABELS[d.category]).join(' ');
+      return matchesSearch(`${d.titleFr} ${d.titleAr} ${d.org} ${d.deposit} ${label} ${EVERYDAY_WORDS[d.category]}`, search);
     });
   }, [demarches, cat, search]);
 

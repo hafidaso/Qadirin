@@ -1,4 +1,4 @@
-import { terms } from '../utils/discovery';
+import { searchPlaces } from '../utils/placeSearch';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import {
@@ -115,6 +115,7 @@ export default function QadirinMap({
   const [activeRoute, setActiveRoute] = useState<RouteResult | null>(null);
   const [showManualCity, setShowManualCity] = useState(false);
 
+  const [limit, setLimit] = useState(40);
   const [selected, setSelected] = useState<Structure | null>(null);
   const [showReportForm, setShowReportForm] = useState(false);
   const [reportSaved, setReportSaved] = useState(false);
@@ -217,6 +218,13 @@ export default function QadirinMap({
     setActiveRoute(null);
   };
 
+  const showEverything = () => {
+    setQuery('');
+    setScope('all');
+    setRegionFilter('ALL');
+    setActiveCats(Object.fromEntries(ALL_CATS.map((cat) => [cat, true])) as Record<StructureCategory, boolean>);
+  };
+
   const clearGps = () => {
     setGpsPos(null);
     setGpsError('');
@@ -271,17 +279,10 @@ export default function QadirinMap({
     return map;
   }, [structures, gpsPos]);
 
-  const catAndQueryMatched = useMemo(() => {
-    const q = terms(query);
-    return structures.filter((s) => {
-      if (!activeCats[s.category]) return false;
-      if (q) {
-        const hay = terms(`${s.nameFr} ${s.nameAr} ${s.addressFr} ${s.addressAr} ${s.city} ${s.province} ${s.regionFr ?? ''} ${regions.find((region) => region.code === s.regionCode)?.nameAr ?? ''}`);
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [structures, activeCats, query, regions]);
+  const catAndQueryMatched = useMemo(
+    () => searchPlaces(structures.filter((s) => activeCats[s.category]), query),
+    [structures, activeCats, query]
+  );
 
   const filtered = useMemo(() => {
     if (gpsPos) {
@@ -828,7 +829,7 @@ export default function QadirinMap({
             </strong>
             {gpsPos.accuracyM ? <span className="tabular">(±{gpsPos.accuracyM} m)</span> : null}
             <span className="rights-meta">
-              · {t(lang, { fr: `${filtered.length} centres proches · position non enregistrée`, ar: `\u2066${filtered.length}\u2069 مركز قريب · موقعك لا يُحفظ`, en: `${filtered.length} nearby · location stays on device` })}
+              · {t(lang, { fr: `${filtered.length} centres proches · position non enregistrée`, ar: `\u2066${filtered.length}\u2069 مركز قريب · موقعك لا يُحفظ`, en: `${filtered.length} nearby · location not saved` })}
             </span>
           </div>
         )}
@@ -836,9 +837,9 @@ export default function QadirinMap({
         {!gpsPos && !gpsError && (
           <span className="rights-meta">
             {t(lang, {
-              fr: 'Votre position reste sur votre appareil et sert uniquement à afficher les centres proches.',
-              ar: 'يبقى موقعك على جهازك فقط ويُستعمل لإظهار المراكز القريبة وطريق الوصول.',
-              en: 'Your location stays on your device and is only used to show nearby centers.',
+              fr: 'Votre position sert à afficher les centres proches et n’est pas enregistrée. Si vous choisissez un centre, elle est envoyée au service de cartes OSRM pour calculer le trajet.',
+              ar: 'نستعمل موقعك لإظهار المراكز القريبة ولا نحفظه. عند اختيار مركز، يُرسل إلى خدمة الخرائط OSRM لحساب الطريق.',
+              en: 'Your location is used to show nearby centers and is not saved. If you choose a center, it is sent to the OSRM map service to calculate the route.',
             })}
           </span>
         )}
@@ -879,7 +880,7 @@ export default function QadirinMap({
             type="search"
             className="input-text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setScope('all'); }}
             placeholder={lang === 'ar' ? 'ورزازات، ميدلت، الرشيدية…' : 'Ouarzazate, Midelt, Errachidia…'}
           />
         </div>
@@ -901,9 +902,9 @@ export default function QadirinMap({
         <div>
           <span className="field-label">{t(lang, { fr: 'Zone rapide', ar: 'منطقة سريعة', en: 'Quick area' })}</span>
           <div className="seg-group-light" role="group" aria-label="Area" style={{ flexWrap: 'wrap' }}>
-            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'drt'} onClick={() => { clearGps(); setScope('drt'); setRegionFilter('ALL'); }}>Drâa-Tafilalet</button>
-            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'rsk'} onClick={() => { clearGps(); setScope('rsk'); setRegionFilter('ALL'); }}>Rabat-Salé</button>
-            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'tta'} onClick={() => { clearGps(); setScope('tta'); setRegionFilter('ALL'); }}>Tangier</button>
+            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'drt'} onClick={() => { clearGps(); setScope('drt'); setRegionFilter('ALL'); }}>{t(lang, { fr: 'Drâa-Tafilalet', ar: 'درعة-تافيلالت', en: 'Drâa-Tafilalet' })}</button>
+            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'rsk'} onClick={() => { clearGps(); setScope('rsk'); setRegionFilter('ALL'); }}>{t(lang, { fr: 'Rabat-Salé', ar: 'الرباط-سلا', en: 'Rabat-Salé' })}</button>
+            <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'tta'} onClick={() => { clearGps(); setScope('tta'); setRegionFilter('ALL'); }}>{t(lang, { fr: 'Tanger', ar: 'طنجة', en: 'Tangier' })}</button>
             <button type="button" className="seg-btn" aria-pressed={!gpsPos && scope === 'all'} onClick={() => { clearGps(); setScope('all'); }}>{t(lang, { fr: 'Maroc', ar: 'المغرب', en: 'Morocco' })}</button>
           </div>
         </div>
@@ -961,7 +962,7 @@ export default function QadirinMap({
                 </div>
               </div>
             ) : (
-              filtered.slice(0, 40).map((s) => {
+              filtered.slice(0, limit).map((s) => {
                 const rep = latestReportByStructure.get(s.id);
                 const distKm = distanceById.get(s.id);
                 return (
@@ -983,7 +984,7 @@ export default function QadirinMap({
                         <span className="dot" style={{ backgroundColor: CAT_COLORS[s.category] }} aria-hidden="true" />
                         {lang === 'ar' ? s.nameAr : s.nameFr}
                       </h3>
-                      <p className="rights-meta">{s.city || s.province} · {t(lang, UI.categories[s.category])}</p>
+                      <p className="rights-meta">{s.city || s.province} · {t(lang, UI.categories[s.category]).replace(/ \(\d+\)$/, '')}</p>
                       {s.phone && <p className="rights-meta tabular">{s.phone}</p>}
                     </button>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', justifyContent: 'flex-end' }}>
@@ -1006,12 +1007,23 @@ export default function QadirinMap({
                           ? t(lang, { fr: 'Vérifié', ar: 'مؤكد', en: 'Verified' })
                           : rep?.status === 'declared'
                           ? t(lang, { fr: 'Déclaré', ar: 'مصرّح به', en: 'Reported' })
-                          : t(lang, { fr: 'Signaler', ar: 'بلّغ', en: 'Report' })}
+                          : t(lang, { fr: 'Accessibilité à vérifier', ar: 'الولوجية غير مؤكدة', en: 'Accessibility to verify' })}
                       </span>
                     </div>
                   </div>
                 );
               })
+            )}
+            {filtered.length > limit && (
+              <button type="button" className="btn-secondary" style={{ margin: '1rem' }} onClick={() => setLimit((n) => n + 40)}>
+                {t(lang, { fr: `Afficher plus (${limit} sur ${filtered.length})`, ar: `عرض المزيد (${limit} من ${filtered.length})`, en: `Show more (${limit} of ${filtered.length})` })}
+              </button>
+            )}
+            {filtered.length === 0 && !gpsPos && (
+              <div className="nearby-empty" role="status">
+                <p style={{ margin: 0 }}>{t(lang, { fr: 'Aucun lieu ne correspond à votre recherche.', ar: 'لا يوجد مكان مطابق لبحثك.', en: 'No place matches your search.' })}</p>
+                <button type="button" className="btn-secondary" onClick={showEverything}>{t(lang, { fr: 'Effacer la recherche et les filtres', ar: 'مسح البحث والفلاتر', en: 'Clear search and filters' })}</button>
+              </div>
             )}
           </div>
         )
@@ -1063,7 +1075,7 @@ export default function QadirinMap({
                     </div>
                   </div>
                 ) : (
-                  filtered.slice(0, 35).map((s) => {
+                  filtered.slice(0, limit).map((s) => {
                     const distKm = distanceById.get(s.id);
                     return (
                       <button
@@ -1090,6 +1102,17 @@ export default function QadirinMap({
                       </button>
                     );
                   })
+                )}
+                {filtered.length > limit && (
+                  <button type="button" className="btn-secondary" style={{ margin: '1rem' }} onClick={() => setLimit((n) => n + 40)}>
+                    {t(lang, { fr: `Afficher plus (${limit} sur ${filtered.length})`, ar: `عرض المزيد (${limit} من ${filtered.length})`, en: `Show more (${limit} of ${filtered.length})` })}
+                  </button>
+                )}
+                {filtered.length === 0 && !gpsPos && (
+                  <div className="nearby-empty" role="status">
+                    <p style={{ margin: 0 }}>{t(lang, { fr: 'Aucun lieu ne correspond à votre recherche.', ar: 'لا يوجد مكان مطابق لبحثك.', en: 'No place matches your search.' })}</p>
+                    <button type="button" className="btn-secondary" onClick={showEverything}>{t(lang, { fr: 'Effacer la recherche et les filtres', ar: 'مسح البحث والفلاتر', en: 'Clear search and filters' })}</button>
+                  </div>
                 )}
               </div>
             )}

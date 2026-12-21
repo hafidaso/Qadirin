@@ -2,7 +2,7 @@ import { ArrowRight, Briefcase, FileText, MapPin, MessageSquare, Scale, UserRoun
 import type { Lang, PublishedOffer, SharedPassport } from '../types';
 import { t, UI } from '../i18n';
 import { profileOf } from '../utils/cv';
-import { offerLabel, offersLink, offerLocation, terms } from '../utils/discovery';
+import { offerLabel, offersLink, offerLocation, matchesSearch } from '../utils/discovery';
 import { NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 
 const resources = [
@@ -36,7 +36,7 @@ export default function JeuneHomeView({ lang, offers, passport, onSpeakClip }: {
   const next = complete < checks.length
     ? { href: '#/jeune/passeport', icon: UserRound, label: { fr: passport ? 'Compléter mon profil' : 'Créer mon profil', ar: passport ? 'إكمال ملفي المهني' : 'إنشاء ملفي المهني', en: passport ? 'Complete my profile' : 'Create my profile' } }
     : { href: '#/jeune/cv', icon: FileText, label: { fr: 'Vérifier mon CV', ar: 'مراجعة سيرتي الذاتية', en: 'Review my CV' } };
-  const nearby = city ? offers.filter((offer) => offerLocation(offer).includes(terms(city))) : [];
+  const nearby = city ? offers.filter((offer) => matchesSearch(offerLocation(offer), city)) : [];
   const listed = (nearby.length ? nearby : offers).slice(0, 3);
   const preferences = NEED_OPTIONS.filter((option) => passport?.needs.includes(option.id));
 

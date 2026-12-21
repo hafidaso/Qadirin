@@ -8,6 +8,8 @@ import {
 } from '../data/qadirinData';
 import { ALL_SKILLS, NEED_OPTIONS, type NeedKey } from '../data/adaptationCatalog';
 import type { Lang } from '../types';
+import { terms as normalize } from './discovery';
+import { answerPlace } from './placeSearch';
 
 export interface ClaudeStatus {
   configured: boolean;
@@ -75,13 +77,12 @@ function langName(lang: Lang): string {
 }
 
 function retrieveGroundContext(question: string): string {
-  const terms = question
-    .toLowerCase()
-    .split(/[\s,.;:!?()]+/)
+  const terms = normalize(question)
+    .split(' ')
     .filter((w) => w.length >= 3);
   const scored = allStructures
     .map((s) => {
-      const hay = `${s.nameFr} ${s.nameAr} ${s.city} ${s.province} ${s.category} ${s.addressFr}`.toLowerCase();
+      const hay = normalize(`${s.nameFr} ${s.nameAr} ${s.city} ${s.province} ${s.category} ${s.addressFr}`);
       let score = 0;
       for (const term of terms) {
         if (hay.includes(term)) score += 2;
@@ -104,7 +105,7 @@ function retrieveGroundContext(question: string): string {
 
   const matchedDemarches = demarches
     .filter((d) => {
-      const hay = `${d.titleFr} ${d.titleAr} ${d.org}`.toLowerCase();
+      const hay = normalize(`${d.titleFr} ${d.titleAr} ${d.org}`);
       return terms.some((t) => hay.includes(t));
     })
     .slice(0, 5)
@@ -151,6 +152,8 @@ Context JSON:\n${ctx}`,
   if (res.ok) {
     return { text: res.text, source: `Claude API (${res.model}) · RAG data.gov.ma`, mode: 'claude' };
   }
+  const place = answerPlace(question, lang);
+  if (place) return { ...place, mode: 'local', clipId: 'place' };
   const hit = getAssistantAnswer(question);
   return {
     text: lang === 'fr' ? hit.answerFr : lang === 'ar' ? hit.answerAr : hit.answerEn,

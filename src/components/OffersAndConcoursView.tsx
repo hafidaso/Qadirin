@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { CheckCircle2, Send, Volume2 } from 'lucide-react';
 import { qadirinSummary } from '../data/qadirinData';
 import WorkplaceAccessibility from './WorkplaceAccessibility';
-import { offerLabel, offerLocation, terms } from '../utils/discovery';
+import { matchesSearch, offerLabel, offerLocation, offerText } from '../utils/discovery';
 import { skillLabel } from '../data/adaptationCatalog';
 import ConcoursCoachPanel from './ConcoursCoachPanel';
 import type { ConcoursData, Lang, PublishedOffer, SharedPassport } from '../types';
@@ -42,20 +42,15 @@ export default function OffersAndConcoursView({
   const appliedOfferIds = myPassport?.appliedOfferIds ?? [];
 
   const filteredOffers = useMemo(() => {
-    const q = terms(search);
     return offers
       .filter((o) => {
         if (selectedOffer && o.id !== selectedOffer) return false;
-        if (city && !offerLocation(o).includes(terms(city))) return false;
+        if (!matchesSearch(offerLocation(o), city)) return false;
         if (onlyRamp && o.accessRamp !== 'confirmed') return false;
         if (onlyWritten && o.accessWritten !== 'confirmed') return false;
         if (onlyRemote && o.accessRemote !== 'confirmed') return false;
         if (onlyNoDiploma && o.diploma !== 'none') return false;
-        if (q) {
-          const hay = terms(`${o.title} ${offerLabel(o, lang).title} ${o.company} ${offerLocation(o)} ${o.skills.join(' ')} ${o.skills.map((skill) => skillLabel(lang, skill)).join(' ')}`);
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+        return matchesSearch(offerText(o), search);
       })
       .map((offer) => {
         const matched = offer.skills.filter((sk) => activeSkills.includes(sk)).length;
@@ -63,17 +58,12 @@ export default function OffersAndConcoursView({
         return { offer, matchPct };
       })
       .sort((a, b) => b.matchPct - a.matchPct);
-  }, [offers, selectedOffer, city, lang, search, onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma, activeSkills]);
+  }, [offers, selectedOffer, city, search, onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma, activeSkills]);
 
   const filteredConcours = useMemo(() => {
-    const q = terms(search);
     return concours.reservedRows.filter((row) => {
       if (gradeFilter !== 'ALL' && row.grade !== gradeFilter) return false;
-      if (q) {
-        const hay = terms(`${row.grade} ${row.levelLabel} ${row.year} ${row.publishedAt}`);
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+      return matchesSearch(`${row.grade} ${row.levelLabel} ${row.year} ${row.publishedAt}`, search);
     });
   }, [concours.reservedRows, gradeFilter, search]);
 
@@ -123,10 +113,10 @@ export default function OffersAndConcoursView({
           </div>
           {section !== 'concours' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}</span><input className="input-text" type="search" value={city} onChange={(event) => {setSelectedOffer(''); setCity(event.target.value);}} /></label>}
           <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Offres ou archives', ar: 'العروض أو الأرشيف', en: 'Jobs or archive' })}>
-            <button type="button" className="seg-btn" aria-pressed={section === 'partners'} onClick={() => setSection('partners')}>
+            <button type="button" className="seg-btn" aria-pressed={section === 'partners'} onClick={() => { setSection('partners'); setSearch(''); }}>
               {t(lang, { fr: `Offres (${offers.length})`, ar: `العروض (${offers.length})`, en: `Jobs (${offers.length})` })}
             </button>
-            <button type="button" className="seg-btn" aria-pressed={section === 'concours'} onClick={() => setSection('concours')}>
+            <button type="button" className="seg-btn" aria-pressed={section === 'concours'} onClick={() => { setSection('concours'); setSearch(''); }}>
               {t(lang, { fr: 'Archives des concours', ar: 'أرشيف المباريات', en: 'Competition archive' })}
             </button>
           </div>

@@ -6,7 +6,8 @@ import { skillLabel } from '../data/adaptationCatalog';
 import { t } from '../i18n';
 import type { Lang, PublishedOffer } from '../types';
 import WorkplaceAccessibility from './WorkplaceAccessibility';
-import { offerLabel, offersLink, terms } from '../utils/discovery';
+import { offerLabel, offersLink } from '../utils/discovery';
+import { searchPlaces } from '../utils/placeSearch';
 
 export const SERVICE_LINKS = [
   { href: '#/emploi', icon: Briefcase, label: { fr: 'Trouver un emploi', ar: 'إيجاد عمل', en: 'Find a job' }, desc: { fr: 'Explorez les offres d’emploi.', ar: 'تصفّح عروض الشغل.', en: 'Explore job offers.' } },
@@ -59,7 +60,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
   const demoLabel = t(lang, { fr: 'Offre de démonstration', ar: 'عرض تجريبي', en: 'Demo opportunity' });
   const action = t(lang, { fr: 'Rechercher', ar: 'بحث', en: 'Search' });
   const hiba = t(lang, { fr: 'Découvrir le parcours de Hiba', ar: 'اكتشف مسار هبة', en: 'Explore Hiba’s journey' });
-  const places = support.filter((place) => terms(`${place.city} ${place.nameFr} ${place.nameAr} ${place.regionFr ?? ''}`).includes(terms(placeQuery)));
+  const places = searchPlaces(support, placeQuery);
   const supportPreview = ['coaph', 'ofppt', 'handicap_assoc'].flatMap((category) => {
     const place = places.find((item) => item.category === category);
     return place ? [place] : [];
