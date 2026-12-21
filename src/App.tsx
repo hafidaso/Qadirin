@@ -352,7 +352,7 @@ export default function App() {
   const isDemo = !inOrganisation && (user?.role !== 'jeune' || isYouthDemo);
   const accountName = inOrganisation
     ? account.org_name
-    : user?.role === 'jeune' && !isYouthDemo ? myPassport?.candidateDisplayName ?? t(lang, UI.roles.jeune.title) : user?.name;
+    : user?.role === 'jeune' && !isYouthDemo ? myPassport?.candidateDisplayName ?? t(lang, UI.mySpace) : user?.name;
 
   const accountStatus =
     session.loadState === 'error' ? (

@@ -1,4 +1,4 @@
-import type { AccountRole, Lang, StructureCategory } from './types';
+import type { Lang, StructureCategory } from './types';
 
 export interface TrText {
   fr: string;
@@ -36,38 +36,5 @@ export const UI = {
     hospital: { fr: 'Hôpitaux publics (184)', ar: 'المستشفيات العمومية (184)', en: 'Public hospitals (184)' },
     bts: { fr: 'Centres BTS 2026 (50)', ar: 'مؤسسات BTS 2026 (50)', en: 'BTS colleges 2026 (50)' },
   } as Record<StructureCategory, TrText>,
-  roles: {
-    jeune: {
-      title: { fr: 'Mon espace', ar: 'فضائي الشخصي', en: 'My space' },
-      desc: {
-        fr: 'Droits, lieux proches, assistant vocal, profil professionnel et signalement en 5 questions.',
-        ar: 'الحقوق، الأماكن القريبة، المساعد الصوتي، الملف المهني والتبليغ في 5 أسئلة.',
-        en: 'Rights, nearby support, voice assistant, professional profile, and 5-question reporting.',
-      },
-    },
-    employer: {
-      title: { fr: 'Entreprise', ar: 'الشركة', en: 'Company' },
-      desc: {
-        fr: 'Lire les profils reçus, adapter un poste (Loi 10-03), publier une offre accessible.',
-        ar: 'قراءة الملفات الواردة، تكييف المناصب (قانون 10-03)، ونشر عرض شغل ولوج.',
-        en: 'Review received profiles, adapt jobs (Law 10-03), and post accessible roles.',
-      },
-    },
-    association: {
-      title: { fr: 'Association ou centre COAPH', ar: 'جمعية أو مركز COAPH', en: 'Association or COAPH center' },
-      desc: {
-        fr: 'Vérifier sur le terrain les signalements d’accessibilité.',
-        ar: 'التحقق ميدانيًا من التبليغات حول الولوجيات.',
-        en: 'Check accessibility reports on site.',
-      },
-    },
-    decider: {
-      title: { fr: 'Ministère ou décideur public', ar: 'الوزارة أو صانع القرار', en: 'Ministry or policymaker' },
-      desc: {
-        fr: 'Suivre les besoins par région et prioriser les projets.',
-        ar: 'تتبع الحاجيات حسب الجهات وتحديد أولويات المشاريع.',
-        en: 'Track needs by region and prioritise projects.',
-      },
-    },
-  } as Record<AccountRole, { title: TrText; desc: TrText }>,
+  mySpace: { fr: 'Mon espace', ar: 'فضائي الشخصي', en: 'My space' },
 };
