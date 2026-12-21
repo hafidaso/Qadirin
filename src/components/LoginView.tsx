@@ -43,6 +43,16 @@ export default function LoginView({ lang, forEmployer, hasProfile, accountEmail,
 
   return (
     <main id="main-content" tabIndex={-1} className="public-wrap login-wrap">
+      <section className="login-top" aria-labelledby="login-demo">
+        <h2 id="login-demo">{t(lang, { fr: 'Essayer avec des données d’exemple', ar: 'تجربة ببيانات غير حقيقية', en: 'Try with sample data' })}</h2>
+        <div className="login-demos">
+          {DEMOS.map(({ role, icon: Icon, label }) => (
+            <button key={role} type="button" className="btn-secondary" onClick={() => onEnter(role, true)}>
+              <Icon size={18} aria-hidden="true" />{t(lang, label)}
+            </button>
+          ))}
+        </div>
+      </section>
       {supabase && !accountEmail ? (
         <AuthForm lang={lang} forEmployer={forEmployer} onDone={onAccount} />
       ) : (
@@ -63,14 +73,6 @@ export default function LoginView({ lang, forEmployer, hasProfile, accountEmail,
             t(lang, { fr: 'Vos réponses restent sur cet appareil.', ar: 'تبقى أجوبتك على هذا الجهاز.', en: 'Your answers stay on this device.' }),
             () => onEnter('jeune', false)
           )}
-        </div>
-        <h3 id="login-demo">{t(lang, { fr: 'Essayer avec des données d’exemple', ar: 'تجربة ببيانات غير حقيقية', en: 'Try with sample data' })}</h3>
-        <div className="login-demos" role="group" aria-labelledby="login-demo">
-          {DEMOS.map(({ role, icon: Icon, label }) => (
-            <button key={role} type="button" className="btn-secondary" onClick={() => onEnter(role, true)}>
-              <Icon size={18} aria-hidden="true" />{t(lang, label)}
-            </button>
-          ))}
         </div>
       </section>
     </main>
