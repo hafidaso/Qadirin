@@ -110,12 +110,16 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
                   <strong>{t(lang, { fr: 'Dépôt :', ar: 'مكان الإيداع:', en: 'Submit at:' })}</strong> {item.deposit}
                 </p>
               )}
+              {!item.isFree && (
+                <p className="rights-meta">
+                  <strong>{t(lang, { fr: 'Frais :', ar: 'الرسوم:', en: 'Fees:' })}</strong>{' '}
+                  {item.fee === 'Non précisé' ? t(lang, { fr: 'non précisés dans le fichier public', ar: 'غير محددة في الملف العمومي', en: 'not stated in the public file' }) : <bdi>{item.fee}</bdi>}
+                </p>
+              )}
               <p className="rights-meta">{item.source}</p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem' }}>
-              <span className={`status-cell ${item.isFree ? 'status-ok' : 'status-warn'}`}>
-                {item.isFree ? t(lang, { fr: 'Gratuit', ar: 'مجانا', en: 'Free' }) : item.fee}
-              </span>
+              {item.isFree && <span className="status-cell status-ok">{t(lang, { fr: 'Gratuit', ar: 'مجانا', en: 'Free' })}</span>}
               <button
                 type="button"
                 className="btn-secondary"

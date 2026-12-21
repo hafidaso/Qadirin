@@ -532,6 +532,22 @@ def extract_concours():
         "reservedRows": sorted(reserved_rows, key=lambda x: (-x["year"], -x["posts"])),
     }
 
+CONVENTION_COUNTRIES = {
+    "البرتغالية": "Portugal",
+    "الللوكسمبورغية": "Luxembourg",
+    "الهولندية": "Pays-Bas",
+    "الكبيكية": "Québec",
+    "الكندية": "Canada",
+    "الليبية": "Libye",
+    "الدانماركية": "Danemark",
+    "السويدية": "Suède",
+    "البلحيكبة": "Belgique",
+    "الفرنسية": "France",
+    "الاسبانية": "Espagne",
+    "الالمانية": "Allemagne",
+    "التونسية": "Tunisie"
+}
+
 def extract_demarches():
     items = []
     # 1. Idarati 2025 (AR)
@@ -547,13 +563,20 @@ def extract_demarches():
         delivery = clean_str(r[4])
         if "راتب العجز" in title:
             cat = "social_cnss"
-            title_fr = title.replace("طلب راتب العجز في اطار الاتفاقية المغربية", "Pension d'invalidité (convention Maroc -") + ")"
+            title_fr = f"Pension d'invalidité (convention Maroc - {CONVENTION_COUNTRIES[title.split()[-1]]})"
         elif "مرافق" in title:
             cat = "education"
             title_fr = f"Autorisation d'accompagnant universitaire ({org})"
         elif "السيارات" in title or "المركبات" in title or "الجمركية" in title:
             cat = "mobility_tax"
-            title_fr = "Exonération douanière / homologation de véhicule aménagé" if "السيارات" in title or "المركبات" in title else "Exonération douanière pour dons aux associations PSH"
+            if "المركبات" in title:
+                title_fr = "Homologation individuelle d’un véhicule aménagé"
+            elif "الهبة" in title:
+                title_fr = "Exonération douanière pour les dons à l’État et aux associations d’utilité publique (dont véhicules utilitaires)"
+            elif "الكراسي" in title:
+                title_fr = "Exonération douanière pour l’importation de fauteuils destinés aux personnes en situation de handicap"
+            else:
+                title_fr = "Exonération douanière pour un véhicule aménagé"
         elif "CNOPS" in title:
             cat = "health_amo"
             title_fr = "Prolongation AMO CNOPS pour enfants en situation de handicap" if "تمديد الحق" in title else "Exonération ticket modérateur (ALD / invalidité) CNOPS"
@@ -562,7 +585,7 @@ def extract_demarches():
             title_fr = "Certificat médical attestant la situation de handicap"
         elif "حوادث الشغل" in title or "عجز جزئي دائم" in title:
             cat = "social_cnss"
-            title_fr = "Rente / capital accident du travail (incapacité ≥ 10 %)" if "حوادث" in title or "الرأسمال" in title else title
+            title_fr = "Capital accident du travail (incapacité < 10 %)" if "الرأسمال" in title else "Rente accident du travail (incapacité ≥ 10 %)"
         elif "التعويضات العائلية" in title:
             cat = "social_cnss"
             title_fr = "Allocations familiales CNSS (incapacité permanente > 70 %)"
