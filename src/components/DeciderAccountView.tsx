@@ -4,6 +4,7 @@ import { allStructures, qadirinSummary } from '../data/qadirinData';
 import type { Lang } from '../types';
 import { UI, t } from '../i18n';
 import { CENSUS_REPORT, regionGaps } from '../utils/coverage';
+import MinistryDashboard from './MinistryDashboard';
 
 interface MinisterialProject {
   id: string;
@@ -164,6 +165,7 @@ interface DeciderAccountViewProps {
 }
 
 export default function DeciderAccountView({ lang, onSpeak, children }: DeciderAccountViewProps) {
+  const [tab, setTab] = useState<'decide' | 'explore'>('decide');
   const [regionCode, setRegionCode] = useState(REGIONS[0].code);
   const number = new Intl.NumberFormat(lang === 'ar' ? 'ar-MA' : lang);
   const { rgph2024 } = qadirinSummary;
@@ -205,6 +207,24 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
       en: `${number.format(p.budgetMinMd)} to ${number.format(p.budgetMaxMd)} million MAD`,
     });
 
+  const exploreTitle = t(lang, { fr: 'Explorer les données', ar: 'استكشاف البيانات', en: 'Explore the data' });
+  const tabs = (
+    <div className="seg-group-light dash-tabs" role="group" aria-label={t(lang, { fr: 'Affichage', ar: 'طريقة العرض', en: 'View' })}>
+      <button type="button" className="seg-btn" aria-pressed={tab === 'decide'} onClick={() => setTab('decide')}>{heading}</button>
+      <button type="button" className="seg-btn" aria-pressed={tab === 'explore'} onClick={() => setTab('explore')}>{exploreTitle}</button>
+    </div>
+  );
+
+  if (tab === 'explore') {
+    return (
+      <section aria-labelledby="dec-heading">
+        <div className="view-head"><h1 id="dec-heading">{exploreTitle}</h1></div>
+        {tabs}
+        <MinistryDashboard lang={lang} />
+      </section>
+    );
+  }
+
   return (
     <section aria-labelledby="dec-heading">
       <div className="view-head">
@@ -214,6 +234,7 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
           {t(lang, UI.readAloud)}
         </button>
       </div>
+      {tabs}
 
       <section className="panel decision decision-main" aria-labelledby="dec-main">
         <h2 id="dec-main">{t(lang, { fr: 'Décision proposée', ar: 'القرار المقترح', en: 'Proposed decision' })}</h2>

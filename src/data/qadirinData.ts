@@ -8,6 +8,7 @@ import concoursRaw from './concours.json';
 import cnssPrestationsRaw from './cnss_prestations.json';
 import demarchesRaw from './demarches.json';
 import metadataRaw from './metadata.json';
+import { provinceOf } from './provinces';
 import type {
   CnssPrestation,
   ConcoursData,
@@ -24,7 +25,12 @@ export const allStructures: Structure[] = [
   ...(hopitauxRaw as Structure[]),
   ...(btsRaw as Structure[]),
   // The source file rounded some numbers (212536000000) or kept only the country code: nobody can call those.
-].map((s) => (/^212(\d{3}0{6})?$/.test(s.phone) ? { ...s, phone: '' } : s));
+].map((s) => ({
+  ...s,
+  phone: /^212(\d{3}0{6})?$/.test(s.phone) ? '' : s.phone,
+  // The 2022 file still files some provinces under their region from before 2015 (Essaouira, Ouarzazate, Midelt…).
+  regionCode: provinceOf(s)?.regionCode ?? s.regionCode,
+}));
 
 export const qadirinSummary = summaryRaw as QadirinSummary;
 export const regionalStats = regionalStatsRaw as RegionalStatsData;

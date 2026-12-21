@@ -1,12 +1,9 @@
 import { skillLabel } from '../data/adaptationCatalog';
 import { regionalStats } from '../data/qadirinData';
 import type { Lang, PublishedOffer } from '../types';
+import { terms } from './terms';
 
-export function terms(value: string) {
-  return value.normalize('NFKD').replace(/[\p{M}ـ]/gu, '').toLowerCase()
-    .replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[گڭ]/g, 'ك')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-}
+export { terms };
 
 const SMALL_WORDS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'a', 'en', 'et', 'in', 'the', 'of', 'at', 'في', 'من', 'علي', 'الي', 'و']);
 const bare = (word: string) => word.replace(/^(?:[وبفك]?ال|لل)(?=.{3})/, '');
