@@ -31,6 +31,7 @@ import { decodePassport } from './utils/passportLink';
 import LandingView, { LANDING_LINKS, type LandingSection } from './components/LandingView';
 import LoginView from './components/LoginView';
 import OrganisationView from './components/OrganisationView';
+import ContactRequests from './components/ContactRequests';
 import DeleteAccount from './components/DeleteAccount';
 import JeuneHomeView from './components/JeuneHomeView';
 import QadirinMap from './components/QadirinMap';
@@ -512,6 +513,9 @@ export default function App() {
                 {t(lang, { fr: 'C’est le mien, le déplacer', ar: 'هذا ملفي، انقله', en: 'It is mine, move it' })}
               </button>
             </div>
+          )}
+          {user.role === 'jeune' && jeuneTab === 'home' && inAccount && account && (
+            <ContactRequests lang={lang} phone={profileOf(session.passport).phone.trim()} />
           )}
           {user.role === 'jeune' && jeuneTab === 'home' && (
             <JeuneHomeView

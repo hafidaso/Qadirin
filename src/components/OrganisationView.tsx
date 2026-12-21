@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ALL_SKILLS, NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog';
 import { EDUCATION_LEVELS, LANGUAGES, WORK_MODES } from '../data/profileOptions';
 import { regionalStats } from '../data/qadirinData';
+import ContactCandidate from './ContactCandidate';
 import { supabase } from '../utils/supabase';
 import { t, type TrText } from '../i18n';
 import type { Account, Lang } from '../types';
@@ -11,7 +12,7 @@ const SOURCES = { employer: 'company_candidates', association: 'association_peop
 const TITLES: Record<keyof typeof SOURCES, { title: TrText; intro: TrText; empty: TrText }> = {
   employer: {
     title: { fr: 'Profils de candidats', ar: 'ملفات المترشحين', en: 'Candidate profiles' },
-    intro: { fr: 'Des personnes qui acceptent d’être vues par les entreprises. Leur nom et leur téléphone ne sont pas affichés.', ar: 'أشخاص وافقوا على أن تراهم الشركات. لا يظهر اسمهم ولا هاتفهم.', en: 'People who agreed to be seen by companies. Their name and phone are not shown.' },
+    intro: { fr: 'Des personnes qui acceptent d’être vues par les entreprises. Leur nom et leur téléphone s’affichent seulement si elles acceptent votre demande.', ar: 'أشخاص وافقوا على أن تراهم الشركات. لا يظهر الاسم والهاتف إلا إذا قبلوا طلبكم.', en: 'People who agreed to be seen by companies. Their name and phone appear only if they accept your request.' },
     empty: { fr: 'Aucun profil partagé avec les entreprises pour le moment.', ar: 'لا يوجد حاليًا أي ملف مشارَك مع الشركات.', en: 'No profiles are shared with companies yet.' },
   },
   association: {
@@ -134,10 +135,10 @@ export default function OrganisationView({ lang, account }: { lang: Lang; accoun
       ) : (
         <div className="panel">
           {rows.map((r, i) => (
-            <article key={i} className="org-row">
+            <article key={text(r.ref) || i} className="org-row">
               {role === 'employer' ? (
                 <>
-                  <h2 className="section-title">{t(lang, { fr: 'Profil', ar: 'ملف', en: 'Profile' })} <span dir="ltr">{text(r.ref)}</span></h2>
+                  <h2 className="section-title">{text(r.name) || <>{t(lang, { fr: 'Profil', ar: 'ملف', en: 'Profile' })} <span dir="ltr">{text(r.ref).slice(0, 6)}</span></>}</h2>
                   <p className="rights-meta">{[regionName(r.region_code), option(EDUCATION_LEVELS, r.education), option(WORK_MODES, r.work_mode)].filter(Boolean).join(' · ')}</p>
                   {line(jobLabel, text(r.target_job))}
                   {line({ fr: 'Compétences :', ar: 'المهارات:', en: 'Skills:' }, ALL_SKILLS.filter((s) => has(r.skills, s)).map((s) => skillLabel(lang, s)).join(' · '))}
@@ -152,6 +153,7 @@ export default function OrganisationView({ lang, account }: { lang: Lang; accoun
                 </>
               )}
               {line(needLabel, needs(r.needs))}
+              {role === 'employer' && <ContactCandidate lang={lang} candidate={text(r.ref)} status={text(r.request_status)} phone={text(r.phone)} />}
             </article>
           ))}
         </div>
