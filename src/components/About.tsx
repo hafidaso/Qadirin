@@ -5,15 +5,22 @@ import { copyFor, t, type TrText } from '../i18n';
 
 type Member = {
   name: string;
-  role: TrText;
-  expertise: TrText;
-  contribution: TrText;
-  photo: string;
-  statement: TrText;
+  role?: TrText;
+  expertise?: TrText;
+  contribution?: TrText;
+  photo?: string;
+  statement?: TrText;
   link?: string;
 };
-// Populate only with approved bios and portraits.
-const team: Member[] = [];
+// Names given by the team. Add the other fields only with approved bios and portraits.
+const team: Member[] = [
+  { name: 'Yasmine FIHRI' },
+  { name: 'Abdel Hay LOUHI' },
+  { name: 'Oumaima IDAMER' },
+  { name: 'Ghanem MERYEM' },
+  { name: 'Chris KONATE' },
+  { name: 'Hafida BELAYD' },
+];
 
 export default function About({ lang }: { lang: Lang }) {
   const l = copyFor(lang);
@@ -163,19 +170,21 @@ export default function About({ lang }: { lang: Lang }) {
             'We are team 11 of the third Open Data Hackathon. Our prototype connects Moroccan public data to everyday tasks.',
           )}
         </p>
-        <div className="team ed-grid">
+        <ul className="team">
           {team.map((m) => (
-            <article key={m.name}>
-              <img loading="lazy" src={m.photo} alt="" />
-              <h3>{m.link ? <a href={m.link}>{m.name}</a> : m.name}</h3>
-              <p>
-                {t(lang, m.role)} · {t(lang, m.expertise)}
-              </p>
-              <p>{t(lang, m.contribution)}</p>
-              <blockquote>{t(lang, m.statement)}</blockquote>
-            </article>
+            <li key={m.name}>
+              {m.photo && <img loading="lazy" src={m.photo} alt="" />}
+              <h3>
+                <bdi lang="fr">{m.link ? <a href={m.link}>{m.name}</a> : m.name}</bdi>
+              </h3>
+              {(m.role || m.expertise) && (
+                <p>{[m.role, m.expertise].flatMap((x) => (x ? [t(lang, x)] : [])).join(' · ')}</p>
+              )}
+              {m.contribution && <p>{t(lang, m.contribution)}</p>}
+              {m.statement && <blockquote>{t(lang, m.statement)}</blockquote>}
+            </li>
           ))}
-        </div>
+        </ul>
         <p>
           {l(
             'Les images sont illustratives. Les offres de démonstration et les simulations sont fictives. Le profil sans compte est enregistré sur cet appareil. Consultez nos engagements avant de partager des informations ou d’utiliser Claude.',

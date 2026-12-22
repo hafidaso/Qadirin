@@ -201,8 +201,20 @@
   text-decoration: underline 0.24em var(--solar);
   text-underline-offset: 0.25em;
 }
-.team:empty {
-  display: none;
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0 var(--gap);
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+.team li {
+  border-top: 2px solid var(--accent);
+  padding-block: 1rem 1.5rem;
+}
+.team h3 {
+  margin: 0;
 }
 @media (max-width: 800px) {
   .ed-grid {

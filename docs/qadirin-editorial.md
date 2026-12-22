@@ -6,7 +6,7 @@
 
 | Page | Résultat |
 | --- | --- |
-| À propos | Le mot قادرين, le seuil du bureau, quatre scènes de Hiba et une entrée dans la simulation. L’équipe 11 de la troisième édition est la seule identité collective présentée. La configuration des portraits reste vide. |
+| À propos | Le mot قادرين, le seuil du bureau, quatre scènes de Hiba et une entrée dans la simulation. Les six membres de l’équipe 11 (troisième édition) sont cités par leur nom. Rôles, portraits et citations restent à fournir. |
 | Données ouvertes | Un point par fiche de lieu, cinq regroupements et tableau équivalent. Indicateurs dépliables, relations sans pondération, correction documentée de l’agence de Sefrou et catalogue filtrable. |
 | Comment ça marche | Maquette isométrique illustrée avec quatre zones actives, commandes textuelles et aperçus du produit. Cette scène 2D évite un troisième moteur WebGL. |
 | Pour qui | Quatre portraits de situation avec aperçu au focus, au toucher ou au survol et accès aux services. Les actions de modération sont présentées en démo. |
