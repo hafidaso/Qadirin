@@ -19,7 +19,7 @@ test('the five example offers fill the whole sheet with values from the lists', 
 });
 
 test('offers are found by type of disability', () => {
-  expect(DEMO_OFFERS.filter((offer) => matchesSearch(offerText(offer), 'إعاقة بصرية')).map((offer) => offer.id)).toEqual(['off-4']);
+  expect(DEMO_OFFERS.filter((offer) => matchesSearch(offerText(offer), 'احتياجات بصرية')).map((offer) => offer.id)).toEqual(['off-4']);
 });
 
 test('an offer published with the earlier form is kept, old examples are replaced', () => {

@@ -231,7 +231,7 @@ export default function EmployerAccountView({
                 </div>
                 <div>
                   <label className="field-label" htmlFor="emp-reply">{t(lang, { fr: 'Message pour le candidat', ar: 'رسالة للمترشح(ة)', en: 'Message to candidate' })}</label>
-                  {empStatus === 'not_selected' && <p id="emp-why" className="rights-meta">{t(lang, { fr: 'Expliquez votre choix avec respect : un motif lié au poste, jamais au handicap.', ar: 'اشرح قرارك باحترام: سبب يتعلق بالمنصب، وليس بالإعاقة أبدًا.', en: 'Explain your choice with respect: a reason about the job, never about disability.' })}</p>}
+                  {empStatus === 'not_selected' && <p id="emp-why" className="rights-meta">{t(lang, { fr: 'Expliquez votre choix avec respect : un motif lié au poste, jamais à la mobilité réduite.', ar: 'اشرح قرارك باحترام: سبب يتعلق بالمنصب، وليس بالاحتياجات الخاصة أبدًا.', en: 'Explain your choice with respect: a reason about the job, never about disability.' })}</p>}
                   <textarea id="emp-reply" className="input-text" rows={2} required={empStatus === 'not_selected'} aria-describedby={empStatus === 'not_selected' ? 'emp-why' : undefined} value={replyText} placeholder={t(lang, { fr: 'Ex. Entretien possible au rez-de-chaussée ou en visio avec sous-titrage.', ar: 'مثال: المقابلة ممكنة في الطابق الأرضي أو عن بُعد مع ترجمة نصية.', en: 'e.g. Interview possible on the ground floor or by captioned video call.' })} onChange={(e) => setReplyText(e.target.value)} />
                 </div>
                 <button type="submit" className="btn-primary">

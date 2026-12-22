@@ -34,7 +34,7 @@
   "Examinez les signalements et consignez vos observations. Les validations de démonstration se reflètent dans la carte de l’espace candidat sur cet appareil.",
   "Où ouvrir le prochain point d’accueil ?",
   "Décider en 3 questions",
-  "Ouvrir un point d’orientation COAPH dans les 10 provinces qui n’en ont pas, en commençant par Tanger-Tétouan-Al Hoceïma. 6 de ces provinces sont dans cette région. Des maisons de jeunes ouvertes peuvent accueillir le service, sans attendre un nouveau bâtiment. 1,73 million de personnes en situation de handicap vivent au Maroc.",
+  "Ouvrir un point d’orientation COAPH dans les 10 provinces qui n’en ont pas, en commençant par Tanger-Tétouan-Al Hoceïma. 6 de ces provinces sont dans cette région. Des maisons de jeunes ouvertes peuvent accueillir le service, sans attendre un nouveau bâtiment. 1,73 million de personnes à mobilité réduite vivent au Maroc.",
   "Explorer les données",
   "Bonjour Hiba",
   "Continuons votre recherche à Ouarzazate.",
@@ -51,7 +51,9 @@
   "Personnes à accompagner",
   "Des personnes de votre région qui ont demandé à être contactées par une association.",
   "Chiffres des personnes inscrites",
-  "Totaux des personnes qui ont accepté les statistiques. Les groupes de moins de 5 personnes sont masqués."
+  "Totaux des personnes qui ont accepté les statistiques. Les groupes de moins de 5 personnes sont masqués.",
+  "Faire une réclamation",
+  "Un centre vous a mal reçu, ou vous n’avez pas pu y entrer ? Dites-le ici et suivez la réponse."
  ],
  "ar": [
   "الموهبة في كل مكان. والولوجية يجب أن تكون كذلك.",
@@ -87,7 +89,7 @@
   "راجع التبليغات وسجّل ملاحظاتك. تظهر نتائج التحقق التجريبية في خريطة فضاء المرشح على هذا الجهاز.",
   "أين نفتح الشباك القادم؟",
   "القرار في 3 أسئلة",
-  "فتح شباك توجيه COAPH في الأقاليم الـ10 التي لا تتوفر عليه، بدءًا بجهة طنجة-تطوان-الحسيمة. 6 من هذه الأقاليم توجد في هذه الجهة. ويمكن لدور الشباب المفتوحة أن تستضيف الخدمة دون انتظار بناية جديدة. يعيش في المغرب 1,73 مليون شخص في وضعية إعاقة.",
+  "فتح شباك توجيه COAPH في الأقاليم الـ10 التي لا تتوفر عليه، بدءًا بجهة طنجة-تطوان-الحسيمة. 6 من هذه الأقاليم توجد في هذه الجهة. ويمكن لدور الشباب المفتوحة أن تستضيف الخدمة دون انتظار بناية جديدة. يعيش في المغرب 1,73 مليون شخص من ذوي الاحتياجات الخاصة.",
   "استكشاف البيانات",
   "مرحبًا Hiba",
   "تابع البحث عن عمل في Ouarzazate.",
@@ -104,7 +106,9 @@
   "أشخاص يحتاجون إلى المواكبة",
   "أشخاص من جهتكم طلبوا أن تتواصل معهم جمعية.",
   "أرقام الأشخاص المسجلين",
-  "مجموع الأشخاص الذين وافقوا على الإحصائيات. لا تظهر المجموعات التي تضم أقل من 5 أشخاص."
+  "مجموع الأشخاص الذين وافقوا على الإحصائيات. لا تظهر المجموعات التي تضم أقل من 5 أشخاص.",
+  "تقديم شكاية",
+  "هل واجهت مشكلًا في أحد المراكز، أو لم تتمكن من دخوله؟ أخبرنا هنا وتابع الجواب."
  ],
  "en": [
   "Talent is everywhere. Accessibility should be too.",
@@ -157,6 +161,8 @@
   "People asking for support",
   "People in your region who asked to be contacted by an association.",
   "Figures on registered people",
-  "Totals for people who agreed to statistics. Groups of fewer than 5 people are hidden."
+  "Totals for people who agreed to statistics. Groups of fewer than 5 people are hidden.",
+  "Make a complaint",
+  "Did a centre treat you badly, or could you not get in? Tell us here and follow the answer."
  ]
 }

@@ -21,8 +21,8 @@ export function mapTour(regions: RegionGap[]): { region: string; plan?: boolean;
     {
       region: worst.code,
       text: {
-        fr: `Le plus grand manque est ici : ${worst.nameFr}. ${worst.coaphCount} centres pour environ ${people} personnes en situation de handicap, soit près de ${before} personnes par centre.`,
-        ar: `أكبر نقص يوجد هنا: جهة ${worst.nameAr}. عدد المراكز ${worst.coaphCount} فقط، لحوالي ${people} شخص في وضعية إعاقة، أي حوالي ${before} شخص لكل مركز.`,
+        fr: `Le plus grand manque est ici : ${worst.nameFr}. ${worst.coaphCount} centres pour environ ${people} personnes à mobilité réduite, soit près de ${before} personnes par centre.`,
+        ar: `أكبر نقص يوجد هنا: جهة ${worst.nameAr}. عدد المراكز ${worst.coaphCount} فقط، لحوالي ${people} شخص من ذوي الاحتياجات الخاصة، أي حوالي ${before} شخص لكل مركز.`,
         en: `The biggest gap is here: ${worst.nameFr}. ${worst.coaphCount} centres for about ${people} people with disabilities, close to ${before} people per centre.`,
       },
     },

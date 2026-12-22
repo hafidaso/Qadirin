@@ -26,6 +26,7 @@ export const NAV_MENUS: { id: 'decouvrir' | 'opportunites' | 'ressources'; label
     label: { fr: 'Ressources', ar: 'الموارد', en: 'Resources' },
     links: [
       { href: '#/droits', label: { fr: 'Droits, aides et démarches', ar: 'الحقوق والمساعدات والإجراءات', en: 'Rights, support and procedures' } },
+      { href: '#/reclamations', label: { fr: 'Faire une réclamation', ar: 'تقديم شكاية', en: 'Make a complaint' } },
       { href: '#/amenagement', label: { fr: 'Aménagement des postes', ar: 'تهيئة مناصب العمل', en: 'Workplace adjustments' } },
       { href: '#/sources', label: { fr: 'Données ouvertes', ar: 'البيانات المفتوحة', en: 'Open data' } },
     ],

@@ -52,8 +52,8 @@ const PROFILES: { role: SignupRole; icon: typeof Building2; label: TrText; desc:
     icon: HeartHandshake,
     label: { fr: 'Association ou centre COAPH', ar: 'جمعية أو مركز COAPH', en: 'Association or COAPH centre' },
     desc: {
-      fr: 'J’accompagne des personnes en situation de handicap.',
-      ar: 'أواكب الأشخاص في وضعية إعاقة.',
+      fr: 'J’accompagne des personnes à mobilité réduite.',
+      ar: 'أواكب الأشخاص من ذوي الاحتياجات الخاصة.',
       en: 'I support people with disabilities.',
     },
   },

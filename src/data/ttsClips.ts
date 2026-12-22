@@ -76,8 +76,8 @@ export const TTS_CLIPS: Record<string, TtsClipDef> = {
   faq_carte: {
     id: 'faq_carte',
     texts: {
-      fr: 'La carte de personne handicapée est gratuite et valable 7 ans. Elle n’est pas encore ouverte à tous : demandez d’abord au COAPH le plus proche.',
-      ar: 'بطاقة الشخص في وضعية إعاقة مجانية وصالحة 7 سنوات. لم تُفتح للجميع بعد: اسأل أولًا أقرب مركز COAPH.',
+      fr: 'La carte de personne à mobilité réduite est gratuite et valable 7 ans. Elle n’est pas encore ouverte à tous : demandez d’abord au COAPH le plus proche.',
+      ar: 'بطاقة الشخص من ذوي الاحتياجات الخاصة مجانية وصالحة 7 سنوات. لم تُفتح للجميع بعد: اسأل أولًا أقرب مركز COAPH.',
       en: 'The disability card is free and valid for 7 years. It is not open to everyone yet: ask your nearest COAPH center first.',
     },
   },
@@ -92,8 +92,8 @@ export const TTS_CLIPS: Record<string, TtsClipDef> = {
   faq_default: {
     id: 'faq_default',
     texts: {
-      fr: 'Posez une question sur Ouarzazate, Midelt, les concours réservés, ou la carte de handicap. Je réponds uniquement avec les données officielles data.gov.ma.',
-      ar: 'اسألني عن ورزازات، ميدلت، المباريات المخصصة، أو بطاقة الإعاقة. أجيب فقط من بيانات data.gov.ma الرسمية.',
+      fr: 'Posez une question sur Ouarzazate, Midelt, les concours réservés, ou la carte de personne à mobilité réduite. Je réponds uniquement avec les données officielles data.gov.ma.',
+      ar: 'اسألني عن ورزازات، ميدلت، المباريات المخصصة، أو بطاقة ذوي الاحتياجات الخاصة. أجيب فقط من بيانات data.gov.ma الرسمية.',
       en: 'Ask about Ouarzazate, Midelt, reserved public exams, or the disability card. Every answer comes strictly from official data.gov.ma datasets.',
     },
   },

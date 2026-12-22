@@ -225,16 +225,16 @@ export default function MinistryMap3D({ lang }: { lang: Lang }) {
           </select>
           {region && (
             <p aria-live="polite">{t(lang, {
-              fr: `Environ ${number.format(Math.round(region.people / 1000) * 1000)} personnes en situation de handicap. Centres COAPH aujourd’hui : ${region.coaphCount}. Personnes par centre : ${hundreds(region.peoplePerCentre)} aujourd’hui, ${hundreds(loadAfter(region, opened))} avec votre plan.`,
-              ar: `حوالي ${number.format(Math.round(region.people / 1000) * 1000)} شخص في وضعية إعاقة. مراكز COAPH اليوم: ${region.coaphCount}. الأشخاص لكل مركز: ${hundreds(region.peoplePerCentre)} اليوم، و${hundreds(loadAfter(region, opened))} مع خطتك.`,
+              fr: `Environ ${number.format(Math.round(region.people / 1000) * 1000)} personnes à mobilité réduite. Centres COAPH aujourd’hui : ${region.coaphCount}. Personnes par centre : ${hundreds(region.peoplePerCentre)} aujourd’hui, ${hundreds(loadAfter(region, opened))} avec votre plan.`,
+              ar: `حوالي ${number.format(Math.round(region.people / 1000) * 1000)} شخص من ذوي الاحتياجات الخاصة. مراكز COAPH اليوم: ${region.coaphCount}. الأشخاص لكل مركز: ${hundreds(region.peoplePerCentre)} اليوم، و${hundreds(loadAfter(region, opened))} مع خطتك.`,
               en: `About ${number.format(Math.round(region.people / 1000) * 1000)} people with disabilities. COAPH centres today: ${region.coaphCount}. People per centre: ${hundreds(region.peoplePerCentre)} today, ${hundreds(loadAfter(region, opened))} with your plan.`,
             })}</p>
           )}
         </div>
 
         <p className="rights-meta">{t(lang, {
-          fr: 'Estimation : population × taux de handicap de la région (recensement 2024), centres COAPH et maisons de jeunes (data.gov.ma, 2024). Le calcul compte un point d’accueil comme un centre ; il ne tient pas compte du personnel ni des distances. Limites : OpenStreetMap (ODbL), geoBoundaries.',
-          ar: 'تقدير: سكان الجهة × نسبة الإعاقة فيها (إحصاء 2024)، ومراكز COAPH ودور الشباب (data.gov.ma، 2024). يعتبر الحساب كل شباك مركزًا، ولا يأخذ في الاعتبار عدد الموظفين ولا المسافات. الحدود: OpenStreetMap ‏(ODbL)، geoBoundaries.',
+          fr: 'Estimation : population × taux de mobilité réduite de la région (recensement 2024), centres COAPH et maisons de jeunes (data.gov.ma, 2024). Le calcul compte un point d’accueil comme un centre ; il ne tient pas compte du personnel ni des distances. Limites : OpenStreetMap (ODbL), geoBoundaries.',
+          ar: 'تقدير: سكان الجهة × نسبة ذوي الاحتياجات الخاصة فيها (إحصاء 2024)، ومراكز COAPH ودور الشباب (data.gov.ma، 2024). يعتبر الحساب كل شباك مركزًا، ولا يأخذ في الاعتبار عدد الموظفين ولا المسافات. الحدود: OpenStreetMap ‏(ODbL)، geoBoundaries.',
           en: 'Estimate: population × disability rate of the region (2024 census), COAPH and youth centres (data.gov.ma, 2024). A desk counts as one centre; staff and distances are not included. Boundaries: OpenStreetMap (ODbL), geoBoundaries.',
         })} <a href="#/sources">{t(lang, { fr: 'Nos sources', ar: 'مصادرنا', en: 'Our sources' })}</a></p>
       </div>

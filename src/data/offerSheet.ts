@@ -6,12 +6,12 @@ import type { PublishedOffer } from '../types';
  * so offers from different companies can be counted and compared.
  */
 export const DISABILITIES: Record<PublishedOffer['disabilities'][number], TrText> = {
-  motor: { fr: 'Handicap moteur', ar: 'إعاقة حركية', en: 'Physical disability' },
-  visual: { fr: 'Handicap visuel', ar: 'إعاقة بصرية', en: 'Visual disability' },
-  hearing: { fr: 'Handicap auditif', ar: 'إعاقة سمعية', en: 'Hearing disability' },
+  motor: { fr: 'Mobilité réduite', ar: 'احتياجات حركية', en: 'Physical disability' },
+  visual: { fr: 'Déficience visuelle', ar: 'احتياجات بصرية', en: 'Visual disability' },
+  hearing: { fr: 'Déficience auditive', ar: 'احتياجات سمعية', en: 'Hearing disability' },
   speech: { fr: 'Trouble de la parole', ar: 'صعوبة في النطق', en: 'Speech disability' },
-  intellectual: { fr: 'Handicap intellectuel', ar: 'إعاقة ذهنية', en: 'Intellectual disability' },
-  psychosocial: { fr: 'Handicap psychique', ar: 'إعاقة نفسية', en: 'Psychosocial disability' },
+  intellectual: { fr: 'Déficience intellectuelle', ar: 'احتياجات ذهنية', en: 'Intellectual disability' },
+  psychosocial: { fr: 'Trouble psychique', ar: 'احتياجات نفسية', en: 'Psychosocial disability' },
 };
 
 export const CONTRACTS: Record<PublishedOffer['contract'], TrText> = {

@@ -395,8 +395,8 @@ export default function SourcesView({ lang }: { lang: Lang }) {
       </p>
       <p>
         {l(
-          'Une zone sans centre répertorié peut avoir d’autres services. Les annonces de démonstration sont fictives et les concours archivés sont clos. Les estimations régionales utilisent la population et les taux de handicap du',
-          'غياب مركز في الملف لا يعني غياب كل الخدمات. العروض التجريبية خيالية والمباريات المؤرشفة منتهية. تعتمد التقديرات الجهوية على السكان ونسب الإعاقة من',
+          'Une zone sans centre répertorié peut avoir d’autres services. Les annonces de démonstration sont fictives et les concours archivés sont clos. Les estimations régionales utilisent la population et les taux de mobilité réduite du',
+          'غياب مركز في الملف لا يعني غياب كل الخدمات. العروض التجريبية خيالية والمباريات المؤرشفة منتهية. تعتمد التقديرات الجهوية على السكان ونسب ذوي الاحتياجات الخاصة من',
           'Unlisted areas may still have services. Demo jobs are fictional and archived competitions are closed. Regional estimates use population and disability rates from',
         )}{' '}
         <a href={CENSUS_REPORT}>HCP · RGPH 2024</a>.

@@ -65,7 +65,8 @@ export function offerText(offer: PublishedOffer) {
     const { title, tasks } = offerLabel(offer, lang);
     return [title, tasks, offerTerms(offer, lang), ...offer.skills.map((skill) => skillLabel(lang, skill)), ...offer.disabilities.map((key) => DISABILITIES[key][lang])];
   });
-  return [offer.company, offerLocation(offer), ...texts].join(' ');
+  // People also search with the older words.
+  return [offer.company, offerLocation(offer), ...texts, offer.disabilities.length ? 'handicap إعاقة' : ''].join(' ');
 }
 
 export function offerLocation(offer: PublishedOffer) {

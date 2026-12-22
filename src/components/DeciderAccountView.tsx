@@ -29,8 +29,8 @@ const MINISTERIAL_PROJECTS: MinisterialProject[] = [
     },
     lead: { fr: 'MSISF · MJCC · Région TTA', ar: 'التضامن · الشباب · جهة طنجة-تطوان', en: 'MSISF · MJCC · Region TTA' },
     trigger: {
-      fr: '6 provinces sur 8 sans COAPH ; 2 COAPH pour environ 197\u00A0000 personnes en situation de handicap + 25/92 MJCC signalées arrêtées/non ouvertes (27 %).',
-      ar: '6 أقاليم من 8 بلا مركز COAPH؛ مركزان فقط لحوالي \u2066197\u00A0000\u2069 شخص في وضعية إعاقة + \u206625/92\u2069 دار شباب متوقفة أو غير مفتوحة (\u206627%\u2069).',
+      fr: '6 provinces sur 8 sans COAPH ; 2 COAPH pour environ 197\u00A0000 personnes à mobilité réduite + 25/92 MJCC signalées arrêtées/non ouvertes (27 %).',
+      ar: '6 أقاليم من 8 بلا مركز COAPH؛ مركزان فقط لحوالي \u2066197\u00A0000\u2069 شخص من ذوي الاحتياجات الخاصة + \u206625/92\u2069 دار شباب متوقفة أو غير مفتوحة (\u206627%\u2069).',
       en: '6 of 8 provinces have no COAPH; only 2 COAPH for about 197,000 people with disabilities + 25/92 MJCC flagged inactive (27%).',
     },
     action: {
@@ -73,7 +73,7 @@ const MINISTERIAL_PROJECTS: MinisterialProject[] = [
     },
     lead: { fr: 'MIEPEEC · OFPPT · ANAPEC · Patronat', ar: 'التشغيل · OFPPT · أنابيك · المقاولات', en: 'MIEPEEC · OFPPT · ANAPEC' },
     trigger: {
-      fr: '67,7 % des PSH sans niveau scolaire (RGPH 2024) et 0 % de concours réservés sans diplôme (data.gov.ma).',
+      fr: '67,7 % des PMR sans niveau scolaire (RGPH 2024) et 0 % de concours réservés sans diplôme (data.gov.ma).',
       ar: '67.7% بدون مستوى دراسي (إحصاء 2024) و0% مباريات عمومية مخصصة بدون شهادة.',
       en: '67.7% have no formal schooling (Census 2024) and 0% of reserved public exams accept no degree.',
     },
@@ -100,7 +100,7 @@ const MINISTERIAL_PROJECTS: MinisterialProject[] = [
       en: '0 tagged reserved exams across Public Agencies (259,239 seats) and Municipalities (9,167 seats).',
     },
     action: {
-      fr: 'Ajouter une colonne obligatoire « postes réservés PSH » et « pourvus » dans tous les exports Open Data des ministères et établissements.',
+      fr: 'Ajouter une colonne obligatoire « postes réservés PMR » et « pourvus » dans tous les exports Open Data des ministères et établissements.',
       ar: 'إضافة عمود إلزامي لعدد المناصب المخصصة والمشغولة فعليًا في جميع ملفات data.gov.ma.',
       en: 'Add mandatory "reserved seats" and "seats filled" columns to all ministry and agency open-data exports.',
     },
@@ -139,7 +139,7 @@ const MINISTERIAL_PROJECTS: MinisterialProject[] = [
     },
     lead: { fr: 'MTNRA · MSISF · OFPPT', ar: 'الانتقال الرقمي · التضامن · OFPPT', en: 'MTNRA · MSISF · OFPPT' },
     trigger: {
-      fr: 'DRT et BMK affichent 0 association PSH géolocalisée dans l’export 05/2022 (angle mort Open Data).',
+      fr: 'DRT et BMK affichent 0 association PMR géolocalisée dans l’export 05/2022 (angle mort Open Data).',
       ar: 'تُظهر بيانات 05/2022 فراغًا جغرافيًا (0 جمعية مرصودة) في درعة-تافيلالت وبني ملال-خنيفرة.',
       en: 'The 05/2022 geodata export lists 0 mapped disability associations in DRT and BMK (open data blind spot).',
     },
@@ -197,8 +197,8 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
     { value: number.format(HOSTS), label: t(lang, { fr: 'maisons de jeunes ouvertes dans ces provinces', ar: 'دار شباب مفتوحة في هذه الأقاليم', en: 'open youth centres in these provinces' }) },
   ];
   const howMany = t(lang, {
-    fr: `${millions} million de personnes en situation de handicap vivent au Maroc.`,
-    ar: `يعيش في المغرب ${millions} مليون شخص في وضعية إعاقة.`,
+    fr: `${millions} million de personnes à mobilité réduite vivent au Maroc.`,
+    ar: `يعيش في المغرب ${millions} مليون شخص من ذوي الاحتياجات الخاصة.`,
     en: `${millions} million people with disabilities live in Morocco.`,
   });
   const budget = (p: MinisterialProject) =>
@@ -267,8 +267,8 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
       <section className="panel decision" aria-labelledby="q-where">
         <h2 id="q-where">{t(lang, { fr: '1. Où sont les manques ?', ar: '1. أين النقص؟', en: '1. Where are the gaps?' })}</h2>
         <p>{t(lang, {
-          fr: 'Personnes en situation de handicap pour un centre COAPH (estimation). Plus la barre est longue, plus le manque est grand. Choisissez une région pour voir ses provinces.',
-          ar: 'عدد الأشخاص في وضعية إعاقة لكل مركز COAPH (تقدير). كلما طال الشريط، زاد النقص. اختر جهة لترى أقاليمها.',
+          fr: 'Personnes à mobilité réduite pour un centre COAPH (estimation). Plus la barre est longue, plus le manque est grand. Choisissez une région pour voir ses provinces.',
+          ar: 'عدد الأشخاص من ذوي الاحتياجات الخاصة لكل مركز COAPH (تقدير). كلما طال الشريط، زاد النقص. اختر جهة لترى أقاليمها.',
           en: 'People with disabilities per COAPH centre (estimate). The longer the bar, the bigger the gap. Choose a region to see its provinces.',
         })}</p>
         <div className="region-bars" role="group" aria-label={t(lang, { fr: 'Régions', ar: 'الجهات', en: 'Regions' })}>
@@ -291,8 +291,8 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
           {desks > 0 ? (
             <>
               <p>{t(lang, {
-                fr: `Environ ${people(region)} personnes en situation de handicap. Centres COAPH : ${region.coaphCount} aujourd’hui, ${region.coaphCount + desks} avec un point dans chaque province. Personnes par centre : ${perCentre(region)} aujourd’hui, ${perCentre(region, region.coaphCount + desks)} après.`,
-                ar: `حوالي ${people(region)} شخص في وضعية إعاقة. عدد المراكز: ${region.coaphCount} اليوم، و${region.coaphCount + desks} بعد فتح شباك في كل إقليم. عدد الأشخاص لكل مركز: ${perCentre(region)} اليوم، و${perCentre(region, region.coaphCount + desks)} بعد ذلك.`,
+                fr: `Environ ${people(region)} personnes à mobilité réduite. Centres COAPH : ${region.coaphCount} aujourd’hui, ${region.coaphCount + desks} avec un point dans chaque province. Personnes par centre : ${perCentre(region)} aujourd’hui, ${perCentre(region, region.coaphCount + desks)} après.`,
+                ar: `حوالي ${people(region)} شخص من ذوي الاحتياجات الخاصة. عدد المراكز: ${region.coaphCount} اليوم، و${region.coaphCount + desks} بعد فتح شباك في كل إقليم. عدد الأشخاص لكل مركز: ${perCentre(region)} اليوم، و${perCentre(region, region.coaphCount + desks)} بعد ذلك.`,
                 en: `About ${people(region)} people with disabilities. COAPH centres: ${region.coaphCount} today, ${region.coaphCount + desks} with a desk in every province. People per centre: ${perCentre(region)} today, ${perCentre(region, region.coaphCount + desks)} after.`,
               })}</p>
               <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Provinces sans centre', ar: 'أقاليم بلا مركز', en: 'Provinces without a centre' })}>
@@ -332,8 +332,8 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
           )}
         </div>
         <p className="rights-meta">{t(lang, {
-          fr: 'Sources : COAPH et maisons de jeunes (data.gov.ma, 2024), recensement 2024 (HCP). Estimation : population de la région × taux de handicap de la région.',
-          ar: 'المصادر: مراكز COAPH ودور الشباب (data.gov.ma، 2024) وإحصاء 2024 (المندوبية السامية للتخطيط). طريقة التقدير: سكان الجهة × نسبة الإعاقة في الجهة.',
+          fr: 'Sources : COAPH et maisons de jeunes (data.gov.ma, 2024), recensement 2024 (HCP). Estimation : population de la région × taux de mobilité réduite de la région.',
+          ar: 'المصادر: مراكز COAPH ودور الشباب (data.gov.ma، 2024) وإحصاء 2024 (المندوبية السامية للتخطيط). طريقة التقدير: سكان الجهة × نسبة ذوي الاحتياجات الخاصة في الجهة.',
           en: 'Sources: COAPH and youth centres (data.gov.ma, 2024), 2024 census (HCP). Estimate: population of the region × disability rate of the region.',
         })}</p>
       </section>

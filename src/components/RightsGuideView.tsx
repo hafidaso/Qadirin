@@ -289,7 +289,7 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
         return false;
       const label = Object.values(CAT_LABELS[d.id === 'sp-625' ? 'aid' : d.category]).join(' ');
       return matchesSearch(
-        `${procedureTitle(d, lang)} ${d.titleFr} ${d.titleAr} ${d.org} ${d.deposit} ${label} ${EVERYDAY_WORDS[d.category]}`,
+        `${procedureTitle(d, lang)} ${d.titleFr} ${d.titleAr} ${d.org} ${d.deposit} ${label} ${EVERYDAY_WORDS[d.category]} handicap إعاقة`,
         search,
       );
     });

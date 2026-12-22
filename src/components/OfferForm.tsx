@@ -98,7 +98,7 @@ export default function OfferForm({ lang, company, online, onPublish }: {
         <textarea id="off-tasks" className="input-text" rows={3} required maxLength={400} value={draft.tasks} onChange={(e) => patch({ tasks: e.target.value })} />
       </div>
       <fieldset className="plain-fieldset">
-        <legend className="field-label">{t(lang, { fr: 'Pour quels types de handicap le poste est-il prêt ?', ar: 'ما أنواع الإعاقة التي هُيّئ لها المنصب؟', en: 'Which types of disability is the job ready for?' })}</legend>
+        <legend className="field-label">{t(lang, { fr: 'Pour quels types de besoins le poste est-il prêt ?', ar: 'ما أنواع الاحتياجات التي هُيّئ لها المنصب؟', en: 'Which types of disability is the job ready for?' })}</legend>
         <p className="rights-meta">{t(lang, {
           fr: 'Ce choix aide à trouver l’offre. Il ne sert pas à refuser les autres candidats.',
           ar: 'يساعد هذا الاختيار على إيجاد العرض، ولا يُستعمل لرفض باقي المترشحين.',
@@ -140,8 +140,8 @@ export default function OfferForm({ lang, company, online, onPublish }: {
         {t(lang, { fr: 'Publier pour les candidats', ar: 'نشر العرض للمترشحين', en: 'Publish for candidates' })}
       </button>
       {status === 'incomplete' && <p role="alert" className="caveat-note warn" style={{ margin: 0 }}>{t(lang, {
-        fr: 'Il manque une réponse : écrivez le titre et les tâches, puis cochez au moins un type de handicap et une compétence.',
-        ar: 'تنقص إجابة: اكتب العنوان والمهام، ثم اختر نوع إعاقة واحدًا ومهارة واحدة على الأقل.',
+        fr: 'Il manque une réponse : écrivez le titre et les tâches, puis cochez au moins un type de besoin et une compétence.',
+        ar: 'تنقص إجابة: اكتب العنوان والمهام، ثم اختر نوع احتياج واحدًا ومهارة واحدة على الأقل.',
         en: 'An answer is missing: write the title and tasks, then tick at least one type of disability and one skill.',
       })}</p>}
       {status === 'failed' && <p role="alert" className="caveat-note warn" style={{ margin: 0 }}>{t(lang, {

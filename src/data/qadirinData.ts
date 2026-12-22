@@ -117,8 +117,8 @@ export function getAssistantAnswer(query: string): AssistantFaq {
     return {
       id: 'carte',
       keywords: ['carte', 'card', 'بطاقة'],
-      questionFr: 'Comment obtenir la carte de personne en situation de handicap ?',
-      questionAr: 'كيف أحصل على بطاقة الشخص في وضعية إعاقة؟',
+      questionFr: 'Comment obtenir la carte de personne à mobilité réduite ?',
+      questionAr: 'كيف أحصل على بطاقة الشخص من ذوي الاحتياجات الخاصة؟',
       questionEn: 'How do I obtain the disability card?',
       answerFr:
         'La carte est gratuite et valable 7 ans (décret 2.22.1075). Elle n’est pas encore ouverte à tous : un essai est annoncé à Rabat (presse, 11 décembre 2026). Préparez votre certificat médical et demandez d’abord au centre COAPH le plus proche.',
@@ -154,9 +154,9 @@ export function getAssistantAnswer(query: string): AssistantFaq {
     questionAr: 'كيف يمكن لمنصة قادرين مساعدتي؟',
     questionEn: 'What can Qadirin do for me?',
     answerFr:
-      'Posez une question sur : « COAPH Ouarzazate », « Midelt », « concours 2025 / quota 7 % », « carte de handicap » ou « Tanger-Tétouan ». Toutes les réponses proviennent strictement des données officielles data.gov.ma chargées dans l’application.',
+      'Posez une question sur : « COAPH Ouarzazate », « Midelt », « concours 2025 / quota 7 % », « carte de personne à mobilité réduite » ou « Tanger-Tétouan ». Toutes les réponses proviennent strictement des données officielles data.gov.ma chargées dans l’application.',
     answerAr:
-      'اسألني عن: «COAPH ورزازات»، «ميدلت»، «مباريات 2025 / 7%»، «بطاقة الإعاقة»، أو «طنجة-تطوان». جميع الأجوبة مستخرجة حصريًا من بيانات data.gov.ma داخل التطبيق.',
+      'اسألني عن: «COAPH ورزازات»، «ميدلت»، «مباريات 2025 / 7%»، «بطاقة ذوي الاحتياجات الخاصة»، أو «طنجة-تطوان». جميع الأجوبة مستخرجة حصريًا من بيانات data.gov.ma داخل التطبيق.',
     answerEn:
       'Ask about "COAPH Ouarzazate", "Midelt", "2025 exams / 7% quota", "disability card", or "Tangier-Tetouan". Every answer comes strictly from official data.gov.ma files embedded in the app.',
     source: 'Base locale Qadirin · data.gov.ma (0 hallucination)',
@@ -184,9 +184,9 @@ export const QUICK_QUESTIONS: { fr: string; ar: string; en: string; query: strin
   },
   {
     fr: 'Comment obtenir la carte ?',
-    ar: 'كيف أحصل على بطاقة الإعاقة؟',
+    ar: 'كيف أحصل على بطاقة ذوي الاحتياجات الخاصة؟',
     en: 'How to get the disability card?',
-    query: 'carte handicap',
+    query: 'carte mobilité réduite',
   },
   {
     fr: 'Quelle région manque de COAPH ?',

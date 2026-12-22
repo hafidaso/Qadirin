@@ -173,7 +173,7 @@ export const ADAPTATION_RULES: AdaptationRule[] = [
     initialFr: 'Sanitaires standards sans espace de transfert',
     initialAr: 'مرافق صحية عادية دون مساحة للكرسي',
     initialEn: 'Standard restroom with no transfer space',
-    adaptedFr: 'Sanitaire PSH : porte 0,90 m, cercle Ø 1,50 m, barre d’appui 0,70-0,80 m, lavabo 0,85 m (libre dessous 0,70 m)',
+    adaptedFr: 'Sanitaire PMR : porte 0,90 m, cercle Ø 1,50 m, barre d’appui 0,70-0,80 m, lavabo 0,85 m (libre dessous 0,70 m)',
     adaptedAr: 'مرحاض مهيأ : باب 0.90 م، دوران 1.50 م، قضيب دعم 0.70-0.80 م، مغسل 0.85 م',
     adaptedEn: 'Accessible restroom: 0.90 m door, Ø 1.50 m circle, grab bar 0.70-0.80 m, sink 0.85 m',
     costTier: 'structural',

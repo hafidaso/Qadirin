@@ -25,7 +25,9 @@ function entry(s: Structure) {
     const cities = spellings([s.city, s.province]);
     const label = Object.values(UI.categories[s.category]).join(' ').replace(/\(\d+\)/g, '');
     const region = regionalStats.regions.find((r) => r.code === s.regionCode);
-    const place = `${s.nameFr} ${s.nameAr} ${label} ${cities.join(' ')}`;
+    // People also search with the older words.
+    const older = s.category === 'handicap_assoc' ? 'handicap إعاقة' : '';
+    const place = `${s.nameFr} ${s.nameAr} ${label} ${older} ${cities.join(' ')}`;
     const address = `${place} ${s.addressFr} ${s.addressAr}`;
     found = { cities, texts: [place, address, `${address} ${region?.nameFr ?? ''} ${region?.nameAr ?? ''}`].map(searchWords) };
     index.set(s, found);

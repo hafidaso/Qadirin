@@ -694,6 +694,10 @@ export default function QadirinMap({
           </div>
         </div>
 
+        <a className="btn-secondary" href={`#/reclamations?lieu=${item.id}`} style={{ marginTop: '0.75rem', width: '100%', justifyContent: 'center' }}>
+          {t(lang, { fr: 'Faire une réclamation sur ce lieu', ar: 'تقديم شكاية حول هذا المكان', en: 'Make a complaint about this place' })}
+        </a>
+
         <div className="divider-top">
           {reportSaved && (
             <div className="feedback-banner" role="status" style={{ marginBottom: '0.65rem' }}>
