@@ -16,6 +16,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { MOROCCO_BOUNDS, addMoroccoBase, cityNames } from '../utils/moroccoBase';
 import { preAuditAccessibilityPhoto } from '../utils/claudeClient';
 import {
   MOROCCO_CITY_PRESETS,
@@ -334,11 +335,8 @@ export default function QadirinMap({
   // Mount / tear down Leaflet map
   useEffect(() => {
     if (viewMode !== 'map' || !mapElRef.current || mapRef.current) return;
-    const map = L.map(mapElRef.current, { center: [31.35, -5.55], zoom: 7, scrollWheelZoom: true });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap · data.gov.ma (ODbL)',
-      maxZoom: 18,
-    }).addTo(map);
+    const map = L.map(mapElRef.current, { minZoom: 4, maxZoom: 18, zoomSnap: 0.25, scrollWheelZoom: true }).fitBounds(MOROCCO_BOUNDS, { padding: [30, 8] });
+    addMoroccoBase(map);
     overlayLayerRef.current = L.layerGroup().addTo(map);
     layerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
@@ -349,6 +347,12 @@ export default function QadirinMap({
       overlayLayerRef.current = null;
     };
   }, [viewMode]);
+
+  useEffect(() => {
+    if (viewMode !== 'map' || !mapRef.current) return;
+    const names = cityNames(lang).addTo(mapRef.current);
+    return () => { names.remove(); };
+  }, [viewMode, lang]);
 
   // Draw structure markers
   useEffect(() => {
@@ -485,7 +489,7 @@ export default function QadirinMap({
     else if (regionFilter !== 'ALL') {
       const reg = regions.find((r) => r.code === regionFilter);
       if (reg) map.setView([reg.lat, reg.lon], 8, { animate: true });
-    } else map.setView([31.7, -7.2], 5, { animate: true });
+    } else map.fitBounds(MOROCCO_BOUNDS, { padding: [30, 8], animate: true });
   }, [viewMode, scope, regionFilter, regions, gpsPos, radiusKm, selected, activeRoute, filtered.length]);
 
   const handleSaveReport = (e: React.FormEvent) => {

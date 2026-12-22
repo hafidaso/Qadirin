@@ -783,6 +783,22 @@ a:hover {
   z-index: 1;
 }
 
+.morocco-outline { stroke: #0b6b5d; }
+.morocco-land { fill: #f8f5ea; stroke: #cfd8cf; }
+.city-name span {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  font: 700 12px/1 var(--font-latin);
+  color: #14251f;
+  white-space: nowrap;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff;
+}
+.city-name span[lang='ar'] { font-family: var(--font-ar); }
+.city-l span { right: 9px; }
+.city-r span { left: 9px; }
+.north-named .city-north, .south-named .city-south { display: none; }
+
 .map-inspector {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1246,7 +1262,7 @@ html[dir='rtl'] .flip-rtl {
 }
 
 /* Leaflet high-contrast filter tweak */
-:root[data-contrast='high'] .leaflet-tile-pane {
+:root[data-contrast='high'] :is(.leaflet-tile-pane, .leaflet-morocco-pane, .leaflet-cities-pane) {
   filter: invert(92%) hue-rotate(180deg) contrast(1.1);
 }
 
