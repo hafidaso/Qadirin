@@ -1,4 +1,4 @@
-/* Qadirin · the Vite build inserts the hashed entry points and static imports. */
+/* Qadirin · the Vite build inserts the hashed files of every page. */
 const CACHE_NAME = 'qadirin-offline-v2';
 const APP_SHELL = ['/index.html', '/manifest.webmanifest', ...['__BUILD_ASSETS__']];
 self.addEventListener('install', (event) => {

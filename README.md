@@ -27,7 +27,7 @@ Plateforme inclusive d'insertion professionnelle pour les personnes à mobilité
 
 - **Trilingue** : **Français (`FR`) · العربية (`RTL`) · English (`EN`)**
 - **WCAG 2.2 AA** : police `Atkinson Hyperlegible` + `IBM Plex Sans Arabic`, taille de texte (`A / A+ / A++`), mode contraste élevé (`AAA`), barre mobile basse (`52px`), `prefers-reduced-motion`
-- **Hors ligne (Offline-First)** : sauvegarde automatique des données dans `localStorage` dès la première visite + `Service Worker` (`public/sw.js`) et `manifest.webmanifest`
+- **Hors ligne (Offline-First)** : sauvegarde automatique des données dans `localStorage` dès la première visite + `Service Worker` (`public/sw.js`), qui enregistre toutes les pages, et `manifest.webmanifest`. Le fond de carte, les vidéos et les réponses de l’IA demandent une connexion
 - **Voix naturelle** : textes fixes enregistrés avec les voix neuronales Microsoft (edge-tts, `ar-MA-MounaNeural` en arabe) par `bun scripts/make_audio.ts` ; les textes d’en-tête des pages sont dans `src/data/page_speech.json`. Les textes variables (réponses de l’assistant, profils) passent par `/api/tts` avec les mêmes voix (Azure Speech) : ajouter `AZURE_SPEECH_KEY` et `AZURE_SPEECH_REGION` dans Vercel ou `.env.local`. La voix robotique du navigateur n’est jamais utilisée
 
 ## Lancer en local

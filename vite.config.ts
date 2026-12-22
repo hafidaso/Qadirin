@@ -11,24 +11,13 @@ export default defineConfig({
       apply: 'build',
       enforce: 'post',
       generateBundle(_, bundle) {
-        // Only static dependencies. The office WebGL renderer remains on demand.
-        const files = new Set<string>();
-        const include = (name: string) => {
-          if (files.has(name)) return;
-          files.add(name);
-          const part = bundle[name];
-          if (part?.type === 'chunk') part.imports.forEach(include);
-        };
-        for (const [name, part] of Object.entries(bundle)) {
-          if (part.type === 'chunk' && (part.isEntry || ['RightsGuideView', 'JobAdapterView'].includes(part.name)))
-            include(name);
-          if (name.endsWith('.css')) include(name);
-        }
+        // Every page, about 660 KB compressed, so each one opens offline even if it was never visited.
+        const files = Object.keys(bundle).filter((name) => /\.(js|css)$/.test(name));
         const worker = readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8');
         this.emitFile({
           type: 'asset',
           fileName: 'sw.js',
-          source: worker.replace("'__BUILD_ASSETS__'", Array.from(files, (f) => JSON.stringify('/' + f)).join(',')),
+          source: worker.replace("'__BUILD_ASSETS__'", files.map((f) => JSON.stringify('/' + f)).join(',')),
         });
       },
     },
