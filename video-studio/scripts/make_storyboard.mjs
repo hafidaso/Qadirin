@@ -13,9 +13,9 @@ const rows = scenes.map((s, i) => {
 mkdirSync("../docs", { recursive: true });
 writeFileSync("../docs/storyboard-demo.md", `# Storyboard de la vidéo de démonstration
 
-Durée : ${clock(at)}. Format : 1920 × 1080, 30 images par seconde. Voix et sous-titres en français.
+Durée : ${clock(at)}. Format : 1920 × 1080, 30 images par seconde. Voix en français, sans sous-titres.
 
-Fil de l’histoire : Hiba trouve un poste, mais trois marches la bloquent. Chaque acteur lève ensuite une partie de l’obstacle.
+Fil de l’histoire : présentation de Qadirin, puis le parcours de Hiba. L’entreprise, l’association et le ministère lèvent ensuite chacun une partie des obstacles.
 
 | N° | Début | Profil | À l’image | Voix |
 |---|---|---|---|---|
