@@ -284,6 +284,14 @@ summary:hover { color: var(--accent); }
   .talent-header .brand-mark { width: 34px; height: 34px; }
   .talent-header .brand-name { font-size: 1.08rem; }
 }
+/* A signed-in person also has the bell: without the arrows the header stays on one line. */
+@media (max-width: 480px) {
+  .talent-header-controls .lucide-chevron-down { display: none; }
+}
+@media (max-width: 374px) {
+  .talent-header .header-inner { padding-inline: .6rem; gap: .3rem; }
+  .talent-header-controls .header-control { min-width: 38px; padding-inline: .3rem; }
+}
 
 .source-list { list-style: none; margin: 2rem 0; padding: 0; }
 .source-list li { padding-block: 1.1rem; border-block-start: 1px solid var(--border); }

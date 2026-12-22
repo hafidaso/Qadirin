@@ -320,10 +320,14 @@
   padding-block: 1rem;
 }
 .facts strong {
-  display: block;
   font-size: 3rem;
   color: var(--accent);
   line-height: 1.4;
+}
+/* The arrow stays beside the number, the label goes under it. */
+.facts strong::after {
+  content: '\A';
+  white-space: pre;
 }
 .facts summary::marker {
   color: var(--accent);
