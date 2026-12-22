@@ -1654,6 +1654,53 @@ a.btn-primary:hover {
   padding: 0.25rem 0 0.75rem;
 }
 
+.ask-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.ask-form input {
+  flex: 1 1 15rem;
+}
+
+.ask-form .btn-primary {
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
+.voice-state {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.voice-state:empty {
+  margin: 0;
+}
+
+.mic-on {
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+.rec-dot {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #b3261e;
+  animation: rec-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes rec-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
 .quick-chips {
   display: flex;
   flex-wrap: wrap;
