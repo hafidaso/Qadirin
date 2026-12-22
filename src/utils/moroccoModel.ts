@@ -174,6 +174,11 @@ export function createMoroccoModel(
   const drawLabels = () => {
     const { clientWidth: w, clientHeight: h } = stage;
     const taken: [number, number, number, number][] = [];
+    const tools = stage.querySelector<HTMLElement>('.model-tools');
+    if (tools) {
+      const x = tools.offsetLeft, y = tools.offsetTop;
+      taken.push([x - 4, y - 4, x + tools.offsetWidth + 4, y + tools.offsetHeight + 4]);
+    }
     const v = new THREE.Vector3();
     [...anchors]
       .sort((a, b) => Number(b.code === focused) - Number(a.code === focused) || b.block.height - a.block.height)

@@ -76,7 +76,6 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
     <main id="main-content" tabIndex={-1} className="public-wrap talent-home">
       <section className="talent-hero" aria-labelledby="talent-title">
         <div className="talent-copy">
-          <p className="talent-kicker"><span aria-hidden="true" />{t(lang, { fr: 'L’emploi inclusif au Maroc', ar: 'التشغيل الدامج في المغرب', en: 'Inclusive employment in Morocco' })}</p>
           <h1 id="talent-title">{heading.map((line, index) => <span key={line.fr} className={index === 2 ? 'talent-highlight' : undefined}>{t(lang, line)}</span>)}</h1>
           <p className="talent-intro">{intro}</p>
           <div className="talent-cta">
@@ -84,7 +83,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
             <a className="btn-secondary" href="#/projet">{t(lang, { fr: 'Découvrir la plateforme', ar: 'اكتشف المنصة', en: 'Discover the platform' })}</a>
           </div>
           <div className="talent-actions">
-            <button type="button" onClick={() => onSpeak(`${heading.map((line) => t(lang, line)).join(' ')} ${intro} ${SERVICE_LINKS.map((service) => t(lang, service.label)).join('. ')}.`)}><Volume2 size={17} aria-hidden="true" />{t(lang, { fr: 'Écouter cette page', ar: 'الاستماع إلى الصفحة', en: 'Listen to this page' })}</button>
+            <button type="button" onClick={() => onSpeak(`${heading.map((line) => t(lang, line)).join(' ')}\n${intro}\n${SERVICE_LINKS.map((service) => t(lang, service.label)).join('. ')}.`)}><Volume2 size={17} aria-hidden="true" />{t(lang, { fr: 'Écouter cette page', ar: 'الاستماع إلى الصفحة', en: 'Listen to this page' })}</button>
             <a href="#/amenagement"><Accessibility size={17} aria-hidden="true" />{t(lang, { fr: 'Adapter un bureau en 3D', ar: 'هيّئ مكتبًا ثلاثي الأبعاد', en: 'Adapt an office in 3D' })}</a>
           </div>
         </div>
@@ -156,7 +155,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
         <div>{actionStories.map(([route,label],i)=><a key={route} href={'#/'+route}><img loading="lazy" alt="" width="480" height="310" src={storyPreview(route,lang)}/><span>0{i+1}</span><strong>{label}</strong><ArrowUpRight className="flip-rtl" aria-hidden/></a>)}</div>
       </section>
       <section className="talent-section talent-journey" aria-labelledby="journey-title">
-        <div><p className="talent-kicker">{t(lang, { fr: 'Profil de démonstration', ar: 'ملف تجريبي', en: 'Demo profile' })}</p><h2 id="journey-title">{hiba}.</h2><p dir="auto">{t(lang, { fr: DEMO_PASSPORT.profile?.targetJob ?? '', ar: 'مساعدة إدارية · ورزازات', en: 'Administrative assistant' })}{lang !== 'ar' && <> · {DEMO_PASSPORT.city}</>}</p><button type="button" className="btn-primary" onClick={onDemo}>{t(lang, { fr: 'Ouvrir la démo de Hiba', ar: 'فتح حساب هبة التجريبي', en: 'Open Hiba’s demo' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></button><p><a href="#/a-propos">{l('Lire l’histoire de Hiba','اقرأ قصة هبة','Read Hiba’s story')}</a></p></div>
+        <div><h2 id="journey-title">{hiba}.</h2><p className="talent-kicker">{t(lang, { fr: 'Profil de démonstration', ar: 'ملف تجريبي', en: 'Demo profile' })}</p><p dir="auto">{t(lang, { fr: DEMO_PASSPORT.profile?.targetJob ?? '', ar: 'مساعدة إدارية · ورزازات', en: 'Administrative assistant' })}{lang !== 'ar' && <> · {DEMO_PASSPORT.city}</>}</p><button type="button" className="btn-primary" onClick={onDemo}>{t(lang, { fr: 'Ouvrir la démo de Hiba', ar: 'فتح حساب هبة التجريبي', en: 'Open Hiba’s demo' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></button><p><a href="#/a-propos">{l('Lire l’histoire de Hiba','اقرأ قصة هبة','Read Hiba’s story')}</a></p></div>
         <ol>{journey.map((step, index) => <li key={step.fr}><details><summary>{t(lang, step)}</summary><p>{t(lang, journeyDetails[index])}</p></details></li>)}</ol>
       </section>
 

@@ -5,7 +5,7 @@ import type { Demarche, Lang } from '../types';
 import { UI, t, copyFor } from '../i18n';
 import { matchesSearch } from '../utils/discovery';
 import details from '../data/demarche_details.json';
-import { guideFor, guideSpeech } from '../data/rightsGuides';
+import { guideFor, guideSpeech, titleSpeech } from '../data/rightsGuides';
 
 type Official = { page: string; days: number | null; docs: string[]; laws: string[] };
 const OFFICIAL = details.items as Record<string, Official>;
@@ -125,7 +125,7 @@ function RightDetails({ item, lang }: { item: Demarche; lang: Lang }) {
         <>
           <h4>{t(lang, { fr: 'Documents à préparer', ar: 'الوثائق المطلوبة', en: 'Documents to prepare' })}</h4>
           <p role="status">
-            {checked.length} / {groups.reduce((n, g) => n + g.docs.length, 0)} ·{' '}
+            <bdi dir="ltr">{checked.length} / {groups.reduce((n, g) => n + g.docs.length, 0)}</bdi> ·{' '}
             {saved
               ? l(
                   'Progression enregistrée sur cet appareil',
@@ -315,7 +315,7 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
           <h1 id="rights-heading">{heading}</h1>
           <p>{subtitle}</p>
         </div>
-        <button type="button" className="btn-secondary" onClick={() => onSpeak(`${heading}. ${subtitle}`)}>
+        <button type="button" className="btn-secondary" onClick={() => onSpeak(`${heading}\n${subtitle}`)}>
           <Volume2 size={16} aria-hidden="true" />
           {t(lang, UI.readAloud)}
         </button>
@@ -446,7 +446,7 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
                   type="button"
                   className="btn-secondary"
                   onClick={() =>
-                    onSpeak([procedureTitle(item, lang), ...(guide ? [guideSpeech(guide, lang)] : [])].join('\n'))
+                    onSpeak([titleSpeech(item, lang), ...(guide ? [guideSpeech(guide, lang)] : [])].join('\n'))
                   }
                 >
                   <Volume2 size={14} aria-hidden="true" />

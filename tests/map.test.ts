@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import pageSpeech from '../src/data/page_speech.json';
 import recorded from '../src/data/audio_clips.json';
 import demarches from '../src/data/demarches.json';
 import shapes from '../src/data/province_shapes.json';
@@ -31,6 +32,7 @@ test('every fixed text has its recording: otherwise run bun scripts/make_audio.t
       ...mapTour(regions).map((s) => s.text[lang]),
       ...Object.values(RIGHTS_GUIDES).map((g) => guideSpeech(g, lang)),
       ...(demarches as Demarche[]).map((d) => titleSpeech(d, lang)),
+      ...pageSpeech[lang],
     ];
     for (const text of texts) {
       const key = audioKey(text, lang);

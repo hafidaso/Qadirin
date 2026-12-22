@@ -3,105 +3,50 @@ import { TTS_CLIPS } from '../data/ttsClips';
 import type { Lang } from '../types';
 import { audioKey } from './audioKey';
 
-export type TtsEngineStatus = 'idle' | 'studio_mp3' | 'local_neural' | 'browser';
+export type TtsEngineStatus = 'idle' | 'playing' | 'unavailable';
 
-const LOCAL_TTS_URL = (import.meta.env.VITE_LOCAL_TTS_URL as string | undefined) || '';
+/** Voice for texts without a recording: the site's own route, or a local neural server (tts/README_TTS.md). */
+const VOICE_URL = (import.meta.env.VITE_LOCAL_TTS_URL as string | undefined) || '/api/tts';
 const RECORDED = new Set<string>(clipList);
+const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 
-let currentAudio: HTMLAudioElement | null = null;
-let lastAudioUrl: string | null = null;
+let player: HTMLAudioElement | null = null;
+let reading = 0;
 
 export function stopAllSpeech() {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
-    currentAudio = null;
-  }
-  if (lastAudioUrl) {
-    URL.revokeObjectURL(lastAudioUrl);
-    lastAudioUrl = null;
-  }
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  reading++;
+  player?.pause();
 }
 
-function pickBestBrowserVoice(lang: Lang): SpeechSynthesisVoice | null {
-  if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices();
-  if (!voices.length) return null;
-
-  const targetPrefixes =
-    lang === 'fr'
-      ? ['fr-fr', 'fr-ca', 'fr']
-      : lang === 'en'
-      ? ['en-gb', 'en-us', 'en']
-      : ['ar-ma', 'ar-dz', 'ar-tn', 'ar-sa', 'ar'];
-  for (const prefix of targetPrefixes) {
-    const matches = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
-    if (matches.length) {
-      // Prefer neural/natural/enhanced/Google browser voices over basic legacy voices
-      const preferred = matches.find((v) =>
-        /natural|neural|google|enhanced|premium|siri|salma|laila|thomas|amelie/i.test(v.name)
-      );
-      return preferred ?? matches[0];
-    }
-  }
-  return null;
-}
-
-async function tryPlayAudioUrl(url: string, onEnd: () => void): Promise<boolean> {
+/** True when read to the end, false when this file cannot be played. A reading that is stopped never answers. */
+function playUrl(audio: HTMLAudioElement, url: string): Promise<boolean> {
   return new Promise((resolve) => {
-    const audio = new Audio(url);
-    currentAudio = audio;
-    audio.onended = () => {
-      currentAudio = null;
-      onEnd();
-    };
-    audio.onerror = () => {
-      currentAudio = null;
-      resolve(false);
-    };
-    audio
-      .play()
-      .then(() => resolve(true))
-      .catch(() => {
-        currentAudio = null;
-        resolve(false);
-      });
+    audio.onended = () => resolve(true);
+    audio.onerror = () => resolve(false);
+    audio.src = url;
+    audio.play().catch((err) => err?.name !== 'AbortError' && resolve(false));
   });
 }
 
-async function tryLocalNeuralTts(text: string, lang: Lang, onEnd: () => void): Promise<boolean> {
-  if (!LOCAL_TTS_URL) return false;
+async function fetchVoice(text: string, lang: Lang): Promise<string | null> {
   try {
-    const res = await fetch(LOCAL_TTS_URL, {
+    const res = await fetch(VOICE_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text, lang }),
+      signal: AbortSignal.timeout(25_000),
     });
-    if (!res.ok) return false;
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    lastAudioUrl = url;
-    const ok = await tryPlayAudioUrl(url, () => {
-      if (lastAudioUrl === url) {
-        URL.revokeObjectURL(url);
-        lastAudioUrl = null;
-      }
-      onEnd();
-    });
-    return ok;
+    return res.ok ? URL.createObjectURL(await res.blob()) : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
 /**
- * Reads a text aloud, first way that works:
- * 1) recorded natural voice (scripts/make_audio.ts), one file per line of text
- * 2) local neural voice server, when VITE_LOCAL_TTS_URL is set
- * 3) the best voice of the browser
+ * Reads a text aloud, only ever with a natural voice. Each line of the text is either
+ * 1) recorded (scripts/make_audio.ts), or
+ * 2) spoken by the same voice through /api/tts.
+ * The robotic voice of the browser is never used: the status becomes 'unavailable' instead.
  */
 export async function playNaturalTts(opts: {
   text: string;
@@ -111,46 +56,32 @@ export async function playNaturalTts(opts: {
 }): Promise<void> {
   const { text, lang, clipId, onStatus } = opts;
   stopAllSpeech();
+  const id = reading;
+  const audio = (player ??= new Audio());
+  onStatus('playing');
 
-  const resolvedText = clipId && TTS_CLIPS[clipId] ? TTS_CLIPS[clipId].texts[lang] : text;
-  const finish = () => onStatus('idle');
+  // Neighbouring lines without a recording are requested together.
+  const parts: { text: string; recorded: boolean }[] = [];
+  for (const line of ((clipId && TTS_CLIPS[clipId]?.texts[lang]) || text).split('\n').filter((l) => l.trim())) {
+    const recorded = RECORDED.has(audioKey(line, lang));
+    const last = parts[parts.length - 1];
+    if (last && !last.recorded && !recorded) last.text += `\n${line}`;
+    else parts.push({ text: line, recorded });
+  }
 
-  // 1. Recorded natural voice. A text that has changed since the recording is not in the list, so it is never misread.
-  const recorded = resolvedText.split('\n').map((part) => audioKey(part, lang));
-  if (recorded.every((key) => RECORDED.has(key))) {
-    const playFrom = (i: number): Promise<boolean> =>
-      tryPlayAudioUrl(`/audio/${recorded[i]}.mp3`, () => (i + 1 < recorded.length ? void playFrom(i + 1).then((ok) => ok || finish()) : finish()));
-    if (await playFrom(0)) {
-      onStatus('studio_mp3');
-      return;
+  let complete = true;
+  for (const part of parts) {
+    let url: string | null = `/audio/${audioKey(part.text, lang)}.mp3`;
+    if (!part.recorded) {
+      // Safari only lets a sound start after the wait if this element already played during the click.
+      if (part === parts[0]) void playUrl(audio, SILENCE);
+      url = await fetchVoice(part.text, lang);
     }
+    if (id !== reading) return;
+    const played = url !== null && (await playUrl(audio, url));
+    if (url?.startsWith('blob:')) URL.revokeObjectURL(url);
+    if (id !== reading) return;
+    complete &&= played;
   }
-
-  // 2. Local open-source neural TTS server (NeuTTS-Air Darija / Kokoro FR)
-  if (LOCAL_TTS_URL) {
-    const played = await tryLocalNeuralTts(resolvedText, lang, finish);
-    if (played) {
-      onStatus('local_neural');
-      return;
-    }
-  }
-
-  // 3. Browser speechSynthesis fallback (picks best natural/enhanced voice available)
-  if (!('speechSynthesis' in window)) {
-    finish();
-    return;
-  }
-  const utter = new SpeechSynthesisUtterance(resolvedText);
-  const voice = pickBestBrowserVoice(lang);
-  if (voice) {
-    utter.voice = voice;
-    utter.lang = voice.lang;
-  } else {
-    utter.lang = lang === 'fr' ? 'fr-FR' : lang === 'en' ? 'en-US' : 'ar-MA';
-  }
-  utter.rate = 0.94;
-  utter.onend = finish;
-  utter.onerror = finish;
-  onStatus('browser');
-  window.speechSynthesis.speak(utter);
+  onStatus(complete ? 'idle' : 'unavailable');
 }

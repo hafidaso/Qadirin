@@ -116,6 +116,39 @@ export async function handleApplication(bodyObj, origin) {
   return { status: 502, json: { error: 'E-mail not sent' } };
 }
 
+// Same voices as scripts/make_audio.ts, so recorded and live texts sound alike.
+const VOICES = { ar: 'ar-MA-MounaNeural', fr: 'fr-FR-YvetteNeural', en: 'en-GB-HollieNeural' };
+const MAX_SPEECH = 3000;
+
+/** Reads any text with Azure Speech. Answers { status, audio } or { status, json }. */
+export async function handleSpeech({ text, lang } = {}) {
+  loadLocalEnv();
+  const { AZURE_SPEECH_KEY: key, AZURE_SPEECH_REGION: region } = process.env;
+  if (typeof text !== 'string' || !text.trim() || text.length > MAX_SPEECH || !Object.hasOwn(VOICES, lang)) return { status: 400, json: { error: 'Invalid text' } };
+  if (!key || !region) return { status: 503, json: { error: 'Voice not configured' } };
+  const voice = VOICES[lang];
+  // Quotation marks, direction marks and control characters have no sound.
+  const spoken = text.replace(/[«»\u2066\u2069]/g, '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  try {
+    const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': key,
+        'Content-Type': 'application/ssml+xml',
+        'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+        'User-Agent': 'Qadirin',
+      },
+      body: `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${voice.slice(0, 5)}"><voice name="${voice}"><prosody rate="-6%">${spoken}</prosody></voice></speak>`,
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (res.ok) return { status: 200, audio: Buffer.from(await res.arrayBuffer()) };
+    console.error('Voice refused:', res.status);
+  } catch (err) {
+    console.error('Voice failed:', err instanceof Error ? err.message : err);
+  }
+  return { status: 502, json: { error: 'Voice unavailable' } };
+}
+
 export function createClaudeMiddleware() {
   return async (req, res, next) => {
     const url = req.url || '';
@@ -126,8 +159,9 @@ export function createClaudeMiddleware() {
       return;
     }
     const isApplication = url === '/api/application';
-    if ((isApplication || url.startsWith('/api/claude')) && req.method === 'POST') {
-      const refused = refuseCall({ origin: req.headers.origin, host: req.headers.host, ip: req.socket.remoteAddress });
+    const isSpeech = url === '/api/tts';
+    if ((isApplication || isSpeech || url.startsWith('/api/claude')) && req.method === 'POST') {
+      const refused = refuseCall({ origin: req.headers.origin, host: req.headers.host, ip: (isSpeech ? 'tts ' : '') + req.socket.remoteAddress });
       if (refused) {
         res.statusCode = refused.status;
         res.setHeader('Content-Type', 'application/json');
@@ -142,10 +176,10 @@ export function createClaudeMiddleware() {
       req.on('end', async () => {
         try {
           const parsed = raw ? JSON.parse(raw) : {};
-          const out = isApplication ? await handleApplication(parsed, req.headers.origin) : await handleClaudeRequest(parsed);
+          const out = isSpeech ? await handleSpeech(parsed) : isApplication ? await handleApplication(parsed, req.headers.origin) : await handleClaudeRequest(parsed);
           res.statusCode = out.status;
-          res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify(out.json));
+          res.setHeader('Content-Type', out.audio ? 'audio/mpeg' : 'application/json');
+          res.end(out.audio ?? JSON.stringify(out.json));
         } catch {
           res.statusCode = 400;
           res.setHeader('Content-Type', 'application/json');

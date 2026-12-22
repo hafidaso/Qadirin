@@ -385,7 +385,7 @@ export default function SourcesView({ lang }: { lang: Lang }) {
         )}
       </h2>
       <p>
-        {allStructures.length - exact.length} / {allStructures.length}{' '}
+        <bdi dir="ltr">{allStructures.length - exact.length} / {allStructures.length}</bdi>{' '}
         {l(
           'positions approximatives. Une adresse ne confirme ni une entrée accessible ni une ouverture actuelle. Des contacts manquent et des doublons sont possibles. Ces copies ne se mettent pas à jour seules.',
           'موقعًا تقريبيًا. لا يضمن العنوان سهولة الدخول أو استمرار الخدمة. قد تغيب أرقام الاتصال وتتكرر السجلات. النسخ لا تتحدث تلقائيًا.',
@@ -432,7 +432,7 @@ export default function SourcesView({ lang }: { lang: Lang }) {
           ))}
         </div>
         <p role="status">
-          {found.length} / {datasets.length}
+          <bdi dir="ltr">{found.length} / {datasets.length}</bdi>
         </p>
         {found.map((d) => (
           <details className="catalog" key={d.id}>

@@ -103,7 +103,7 @@ export default function JobAdapterView({ lang, onSpeak }: JobAdapterViewProps) {
         <button
           type="button"
           className="btn-secondary"
-          onClick={() => onSpeak(`${heading}. ${subtitle}`)}
+          onClick={() => onSpeak(`${heading}\n${subtitle}`)}
         >
           <Volume2 size={16} aria-hidden="true" />
           {t(lang, UI.readAloud)}

@@ -107,7 +107,7 @@ export default function OffersAndConcoursView({
           <h1 id="offers-heading">{heading}</h1>
           <p>{subtitle}</p>
         </div>
-        <button type="button" className="btn-secondary" onClick={() => onSpeak(`${heading}. ${subtitle}`)}>
+        <button type="button" className="btn-secondary" onClick={() => onSpeak(`${heading}\n${subtitle}`)}>
           <Volume2 size={16} aria-hidden="true" />
           {t(lang, UI.readAloud)}
         </button>

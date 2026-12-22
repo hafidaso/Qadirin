@@ -147,7 +147,7 @@ export default function EmployerAccountView({
                   <h2 className="section-title" style={{ margin: 0 }}>{active.candidateDisplayName}</h2>
                   <p className="rights-meta">{[active.diplomaLabel, active.city].filter(Boolean).join(' · ')}</p>
                 </div>
-                <button type="button" className="btn-secondary" onClick={() => onSpeak(`${active.candidateDisplayName}. ${active.skills.join(', ')}.`)}>
+                <button type="button" className="btn-secondary" onClick={() => onSpeak(`${active.candidateDisplayName}\n${active.skills.join(', ')}.`)}>
                   <Volume2 size={15} aria-hidden="true" />
                   {t(lang, UI.readAloud)}
                 </button>

@@ -4,6 +4,7 @@
  * Only new texts are recorded; recordings no longer used are removed.
  */
 import { mkdir, readdir, rm } from 'node:fs/promises';
+import pageSpeech from '../src/data/page_speech.json';
 import demarches from '../src/data/demarches.json';
 import { RIGHTS_GUIDES, guideSpeech, titleSpeech } from '../src/data/rightsGuides';
 import { TTS_CLIPS } from '../src/data/ttsClips';
@@ -22,6 +23,8 @@ for (const lang of Object.keys(VOICES) as Lang[]) {
   mapTour(regionGaps()).forEach((s) => add(lang, s.text[lang]));
   Object.values(RIGHTS_GUIDES).forEach((g) => add(lang, guideSpeech(g, lang)));
   (demarches as Demarche[]).forEach((d) => add(lang, titleSpeech(d, lang)));
+  // Headings, introductions and demo profiles of the pages, one entry per line read aloud.
+  pageSpeech[lang].forEach((text) => add(lang, text));
   await mkdir(`${DIR}/${lang}`, { recursive: true });
 }
 

@@ -34,6 +34,7 @@
 summary { cursor: pointer; padding-block: .7rem; }
 summary:hover { color: var(--accent); }
 .offline-note { margin: 0; background: var(--warn-bg); color: var(--warn-fg); display: flex; gap: .5rem; justify-content: center; padding: .5rem; }
+.voice-note { position: sticky; top: 0; z-index: 920; }
 
 .talent-header { position: relative; z-index: 910; }
 .talent-header .header-inner { position: relative; padding: .75rem var(--shell-padding); min-height: 75px; gap: .6rem; }
@@ -436,3 +437,15 @@ a.login-entry { color: inherit; text-decoration: none; }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .guide .view-head h1{text-wrap:balance;max-width:24ch}
 .guide .view-head h1,.marketplace .view-head h1{color:var(--accent)}
+/* The footer should stay below the fold while Suspense loads a route. */
+main[data-loading]{min-height:100vh}
+@media(max-width:500px){
+  .talent-services{grid-template-columns:minmax(0,1fr)}
+  .talent-services a{grid-template-columns:auto minmax(0,1fr) auto;gap:.25rem .8rem;align-items:center}
+  .talent-services h3{margin:0}
+  .talent-services p{grid-column:2;margin:0}
+  .talent-services svg:last-child{grid-column:3;grid-row:1/3}
+}
+@media(max-width:800px){
+  .model:not(.office) .model-tools{grid-auto-flow:column;inset-block-start:.5rem;inset-inline-end:.5rem}
+}

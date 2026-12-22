@@ -83,7 +83,7 @@ export default function MinistryMap3D({ lang }: { lang: Lang }) {
       // Without sound, the caption still stays long enough to be read.
       await Promise.all([
         wait(text.length * 55),
-        new Promise<void>((done) => void playNaturalTts({ text, lang, onStatus: (s) => s === 'idle' && done() })),
+        new Promise<void>((done) => void playNaturalTts({ text, lang, onStatus: (s) => s !== 'playing' && done() })),
       ]);
     }
     if (run.current === id) stop();

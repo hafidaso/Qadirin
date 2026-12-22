@@ -24,6 +24,11 @@ export const UI = {
   },
   readAloud: { fr: 'Lire à voix haute', ar: 'قراءة صوتية', en: 'Read aloud' },
   aiNotice: { fr: 'Votre texte est envoyé à un service d’IA (Claude). N’écrivez ni nom, ni téléphone, ni information médicale.', ar: 'يُرسل نصك إلى خدمة ذكاء اصطناعي (Claude). لا تكتب اسمك أو هاتفك أو أي معلومة طبية.', en: 'Your text is sent to an AI service (Claude). Do not include names, phone numbers or medical information.' },
+  voiceUnavailable: {
+    fr: 'La voix n’est pas disponible pour une partie de ce texte. Réessayez plus tard.',
+    ar: 'الصوت غير متاح لجزء من هذا النص. حاول لاحقًا.',
+    en: 'The voice is not available for part of this text. Try again later.',
+  },
   stopReading: { fr: 'Arrêter', ar: 'إيقاف', en: 'Stop' },
   contrast: { fr: 'Contraste élevé', ar: 'تباين عالٍ', en: 'High contrast' },
   textSize: { fr: 'Taille du texte', ar: 'حجم الخط', en: 'Text size' },

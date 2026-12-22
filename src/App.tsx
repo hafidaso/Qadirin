@@ -204,7 +204,7 @@ export default function App() {
   }, [linkedPassport, importPassport]);
 
   const [ttsStatus, setTtsStatus] = useState<TtsEngineStatus>('idle');
-  const isSpeaking = ttsStatus !== 'idle';
+  const isSpeaking = ttsStatus === 'playing';
   const [isOnline, setIsOnline] = useState<boolean>(() => navigator.onLine);
   const [publicRoute, setPublicRoute] = useState(initialRoute);
   const [openMenu, setOpenMenu] = useState<'access' | 'navigation' | 'account' | (typeof NAV_MENUS)[number]['id'] | null>(null);
@@ -480,6 +480,7 @@ export default function App() {
       </a>
 
       {!isOnline && <p className="offline-note" role="status"><WifiOff size={16} aria-hidden="true" />{t(lang, { fr: 'Mode hors ligne', ar: 'وضع دون إنترنت', en: 'Offline mode' })}</p>}
+      {ttsStatus === 'unavailable' && <p className="offline-note voice-note" role="status"><VolumeX size={16} aria-hidden="true" />{t(lang, UI.voiceUnavailable)}</p>}
 
       <header className="site-header talent-header" onKeyDown={(event) => {
         if (event.key !== 'Escape' || !openMenu) return;
@@ -538,9 +539,10 @@ export default function App() {
             </div>
             <button type="button" className="btn-secondary" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)}><Contrast size={17} aria-hidden="true" />{t(lang, UI.contrast)}</button>
             <button type="button" className="btn-secondary" onClick={() => {
-              const content = document.querySelector('main h1');
-              const intro = document.querySelector('main .talent-intro, main .view-head p');
-              speak([content?.textContent, intro?.textContent].filter(Boolean).join(' '));
+              const content = document.querySelector<HTMLElement>('main h1');
+              const intro = document.querySelector<HTMLElement>('main .talent-intro, main .view-head p');
+              // One line per element: each one is recorded separately.
+              speak([content, intro].flatMap((el) => (el ? [el.innerText.replace(/\s+/g, ' ').trim()] : [])).join('\n'));
             }}><Volume2 size={17} aria-hidden="true" />{t(lang, UI.readAloud)}</button>
           </div>
           {spaceHome && (

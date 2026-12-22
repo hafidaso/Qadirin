@@ -110,7 +110,7 @@ export default function DarijaAssistantView({ lang, onSpeakClip }: DarijaAssista
                     <Sparkles size={13} aria-hidden="true" />
                     {m.source}
                   </span>
-                  <button type="button" className="btn-secondary" style={{ padding: '0.25rem 0.6rem' }} onClick={() => onSpeakClip(m.clipId || 'faq_default', m.text)}>
+                  <button type="button" className="btn-secondary" style={{ padding: '0.25rem 0.6rem' }} onClick={() => onSpeakClip(m.clipId ?? '', m.text)}>
                     <Volume2 size={14} aria-hidden="true" />
                     {t(lang, UI.readAloud)}
                   </button>

@@ -243,7 +243,7 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
     <section aria-labelledby="dec-heading">
       <div className="view-head">
         <h1 id="dec-heading">{heading}</h1>
-        <button type="button" className="btn-secondary" onClick={() => onSpeak(`${heading}. ${decision} ${why} ${howMany}`)}>
+        <button type="button" className="btn-secondary" onClick={() => onSpeak(`${heading}\n${decision} ${why} ${howMany}`)}>
           <Volume2 size={16} aria-hidden="true" />
           {t(lang, UI.readAloud)}
         </button>

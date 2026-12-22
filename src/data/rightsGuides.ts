@@ -1,3 +1,4 @@
+import { procedureTitle } from './guideLabels';
 import type { Demarche, Lang } from '../types';
 
 type Text = Record<Lang, string>;
@@ -239,5 +240,5 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
 export const guideFor = (id: string) => Object.values(RIGHTS_GUIDES).find((g) => g.ids.includes(id));
 
 /** What the Listen button reads: the title, then the guide, as two recordings. */
-export const titleSpeech = (d: Demarche, lang: Lang) => (lang === 'ar' ? d.titleAr : d.titleFr).replace(/\s*\([^)]*khadamaty[^)]*\)/, '');
+export const titleSpeech = (d: Demarche, lang: Lang) => procedureTitle(d, lang).replace(/\s*\([^)]*khadamaty[^)]*\)/, '');
 export const guideSpeech = (g: RightsGuide, lang: Lang) => [g.notice, g.gives, g.who, ...g.steps].flatMap((x) => (x ? [x[lang]] : [])).join(' ');

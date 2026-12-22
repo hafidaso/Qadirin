@@ -138,7 +138,7 @@ export default function Commitments({ lang }: { lang: Lang }) {
             <h3>{l('Voici ce que l’entreprise peut voir.', 'ما تراه الشركة.', 'What the employer can see.')}</h3>
             <div role="status" aria-atomic="true">
               <b>
-                {shared.filter(Boolean).length} / {fields.length}
+                <bdi dir="ltr">{shared.filter(Boolean).length} / {fields.length}</bdi>
               </b>
               <ul>
                 {fields.map(
@@ -190,6 +190,13 @@ export default function Commitments({ lang }: { lang: Lang }) {
             'Les comptes utilisent Supabase. Vérifiez la visibilité de votre profil et le contenu du CV ou du lien avant tout partage.',
             'تستعمل الحسابات Supabase. تحقّق من ظهور ملفك ومحتوى السيرة أو الرابط قبل المشاركة.',
             'Accounts use Supabase. Check profile visibility and the contents of a CV or link before sharing.',
+          )}
+        </p>
+        <p>
+          {l(
+            'Pour la lecture à voix haute, les passages sans enregistrement peuvent être transmis au service vocal configuré, notamment Microsoft Azure Speech via le serveur de Qadirin.',
+            'عند طلب القراءة الصوتية، قد تُرسل المقاطع التي لا يتوفر لها تسجيل إلى خدمة الصوت المُعدّة، ومنها Microsoft Azure Speech عبر خادم قادرين.',
+            'When you request read-aloud, passages without a recording may be sent to the configured speech service, including Microsoft Azure Speech through the Qadirin server.',
           )}
         </p>
       </section>
