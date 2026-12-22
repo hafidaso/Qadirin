@@ -602,7 +602,7 @@ export default function QadirinMap({
               <Navigation size={15} aria-hidden="true" />
               {t(lang, { fr: 'Comment y arriver ?', ar: 'كيف أصل إلى هنا؟', en: 'How to get there?' })}
             </strong>
-            <div className="seg-group-light" role="group" aria-label="Travel mode">
+            <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Moyen de transport', ar: 'وسيلة التنقل', en: 'Travel mode' })}>
               <button type="button" className="seg-btn" aria-pressed={routeProfile === 'driving'} onClick={() => setRouteProfile('driving')}>
                 <Car size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginInlineEnd: 3 }} />
                 {t(lang, { fr: 'Voiture', ar: 'سيارة', en: 'Drive' })}
@@ -702,7 +702,7 @@ export default function QadirinMap({
           {t(lang, { fr: 'Faire une réclamation sur ce lieu', ar: 'تقديم شكاية حول هذا المكان', en: 'Make a complaint about this place' })}
         </a>
 
-        <div className="divider-top">
+        {onSubmitReport && <div className="divider-top">
           {reportSaved && (
             <div className="feedback-banner" role="status" style={{ marginBottom: '0.65rem' }}>
               <CheckCircle2 size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginInlineEnd: 4 }} />
@@ -713,7 +713,7 @@ export default function QadirinMap({
               })}
             </div>
           )}
-          {onSubmitReport && (!showReportForm ? (
+          {!showReportForm ? (
             <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={openReportForm}>
               {t(lang, { fr: 'Signaler ce lieu (5 questions)', ar: 'بلّغ عن هذا المكان (5 أسئلة)', en: 'Report accessibility (5 questions)' })}
             </button>
@@ -739,8 +739,8 @@ export default function QadirinMap({
                 <button type="button" className="btn-secondary" onClick={() => setShowReportForm(false)}>{t(lang, { fr: 'Annuler', ar: 'إلغاء', en: 'Cancel' })}</button>
               </div>
             </form>
-          ))}
-        </div>
+          )}
+        </div>}
       </div>
     );
   };
@@ -1035,7 +1035,7 @@ export default function QadirinMap({
           <div className="panel-flush">
             <div ref={mapElRef} className="leaflet-shell" role="application" aria-label="Interactive Qadirin map" />
           </div>
-          <aside className="map-inspector" aria-live="polite">
+          <aside className={`map-inspector${selected ? ' is-place' : ''}`} aria-live="polite">
             {selected ? renderDetail(selected) : (
               <div>
                 <h2 className="section-title">

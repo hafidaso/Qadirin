@@ -347,24 +347,26 @@ export default function DeciderAccountView({ lang, onSpeak, children }: DeciderA
         </ul>
         <details>
           <summary>{t(lang, { fr: 'Voir les 12 régions', ar: 'عرض الجهات الـ12', en: 'See the 12 regions' })}</summary>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>{t(lang, { fr: 'Région', ar: 'الجهة', en: 'Region' })}</th>
-                <th>{t(lang, { fr: 'Personnes (estimation)', ar: 'عدد الأشخاص (تقدير)', en: 'People (estimate)' })}</th>
-                <th>{t(lang, { fr: 'Part des habitants', ar: 'النسبة من السكان', en: 'Share of residents' })}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...REGIONS].sort((x, y) => y.people - x.people).map((r) => (
-                <tr key={r.code}>
-                  <th scope="row">{name(r)}</th>
-                  <td className="tabular">{people(r)}</td>
-                  <td className="tabular">{number.format(r.prevalence)}%</td>
+          <div className="data-table-wrap" tabIndex={0} role="region" aria-label={t(lang, { fr: 'Les 12 régions', ar: 'الجهات الـ12', en: 'The 12 regions' })}>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>{t(lang, { fr: 'Région', ar: 'الجهة', en: 'Region' })}</th>
+                  <th>{t(lang, { fr: 'Personnes (estimation)', ar: 'عدد الأشخاص (تقدير)', en: 'People (estimate)' })}</th>
+                  <th>{t(lang, { fr: 'Part des habitants', ar: 'النسبة من السكان', en: 'Share of residents' })}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {[...REGIONS].sort((x, y) => y.people - x.people).map((r) => (
+                  <tr key={r.code}>
+                    <th scope="row">{name(r)}</th>
+                    <td className="tabular">{people(r)}</td>
+                    <td className="tabular">{number.format(r.prevalence)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </details>
         <p className="rights-meta">{t(lang, {
           fr: 'Source : recensement 2024. Les taux par région sont officiels ; le nombre de personnes par région est notre calcul.',

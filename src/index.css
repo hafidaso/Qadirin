@@ -523,6 +523,8 @@ a:hover {
   color: var(--ink-muted);
 }
 
+h1, h2 { text-wrap: balance; }
+
 /* Buttons */
 .btn-primary {
   appearance: none;
@@ -687,8 +689,15 @@ a:hover {
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   display: grid;
-  gap: 0.55rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
 }
+
+.route-box .btn-primary { white-space: normal; }
+.route-box .btn-secondary { padding-inline: 0.5rem; white-space: nowrap; }
+.route-box :is(.btn-primary, .btn-secondary) svg { flex-shrink: 0; }
+.route-box .seg-group-light { flex: 1 1 auto; }
+.route-box .seg-btn { flex: 1 1 auto; white-space: nowrap; }
 
 .route-summary {
   display: flex;
@@ -1293,6 +1302,9 @@ html[dir='rtl'] .flip-rtl {
   }
 }
 
+/* An open place shows in full: its buttons must not hide in a scrolling box. */
+.map-inspector.is-place { max-height: none; }
+
 @media (max-width: 720px) {
   .header-inner {
     gap: 0.5rem;
@@ -1787,6 +1799,10 @@ a.btn-primary:hover {
   gap: 0.35rem;
   padding-bottom: 0.85rem;
   border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 480px) {
+  .wizard-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .wizard-step-btn {
