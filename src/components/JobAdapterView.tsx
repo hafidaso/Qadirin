@@ -121,7 +121,7 @@ export default function JobAdapterView({ lang, onSpeak }: JobAdapterViewProps) {
             <select id="job-select" className="input-select" value={jobId} onChange={(e) => handleJobChange(e.target.value)}>
               {JOB_TEMPLATES.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {t(lang, item.title)} ({item.city})
+                  {t(lang, item.title)} · {item.city}
                 </option>
               ))}
             </select>

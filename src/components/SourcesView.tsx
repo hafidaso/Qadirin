@@ -30,6 +30,7 @@ const original = raw.find((x) => x.id === 'anapec-1179')!;
 const corrected = allStructures.find((x) => x.id === original.id)!;
 export default function SourcesView({ lang }: { lang: Lang }) {
   const l = copyFor(lang);
+  const number = new Intl.NumberFormat(lang === 'ar' ? 'ar-MA' : lang);
   const [query, search] = useState('');
   const [org, filterOrg] = useState('');
   const [cat, filterCat] = useState('');
@@ -296,7 +297,7 @@ export default function SourcesView({ lang }: { lang: Lang }) {
           {stats.map(([value, title, method, key], i) => (
             <details key={i}>
               <summary>
-                <strong>{value.toLocaleString(lang)}</strong> {title}
+                <strong>{number.format(value)}</strong> {title}
               </summary>
               <p>{method}</p>
               {(key ? [meta(key)] : datasets.filter((d) => !i || categories[d.id][0] === locations)).map((d) => (
@@ -385,7 +386,7 @@ export default function SourcesView({ lang }: { lang: Lang }) {
         )}
       </h2>
       <p>
-        <bdi dir="ltr">{allStructures.length - exact.length} / {allStructures.length}</bdi>{' '}
+        <bdi dir="ltr">{number.format(allStructures.length - exact.length)} / {number.format(allStructures.length)}</bdi>{' '}
         {l(
           'positions approximatives. Une adresse ne confirme ni une entrée accessible ni une ouverture actuelle. Des contacts manquent et des doublons sont possibles. Ces copies ne se mettent pas à jour seules.',
           'موقعًا تقريبيًا. لا يضمن العنوان سهولة الدخول أو استمرار الخدمة. قد تغيب أرقام الاتصال وتتكرر السجلات. النسخ لا تتحدث تلقائيًا.',

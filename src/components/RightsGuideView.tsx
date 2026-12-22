@@ -339,7 +339,7 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
               onChange={(e) => setSearch(e.target.value)}
               placeholder={
                 lang === 'ar'
-                  ? 'مثال: بطاقة، CNOPS، جامعة، سيارة، عجز…'
+                  ? 'مثال: بطاقة، جامعة، سيارة…'
                   : lang === 'fr'
                     ? 'Ex. carte, CNOPS, université, CNSS…'
                     : 'e.g. card, CNOPS, university, CNSS…'

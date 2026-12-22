@@ -24,6 +24,7 @@ const regions = new Map(regionalStats.regions.map((r) => [r.code, r]));
 // Every dot keeps its record id when the grouping changes. Area follows group size.
 export default memo(function Constellation({ lang }: { lang: Lang }) {
   const l = copyFor(lang);
+  const number = new Intl.NumberFormat(lang === 'ar' ? 'ar-MA' : lang);
   const [mode, setMode] = useState(0);
   const options = [
     l('Ensemble', 'الكل', 'All'),
@@ -103,7 +104,7 @@ export default memo(function Constellation({ lang }: { lang: Lang }) {
         </svg>
         <div>
           <strong role="status">
-            {options[mode]} · {allStructures.length}
+            {options[mode]} · {number.format(allStructures.length)}
           </strong>
           <table>
             <caption>
@@ -120,7 +121,7 @@ export default memo(function Constellation({ lang }: { lang: Lang }) {
                     )}
                     <bdi lang={mode === 1 ? 'fr' : undefined}>{name}</bdi>
                   </th>
-                  <td>{groups.get(name)}</td>
+                  <td>{number.format(groups.get(name)!)}</td>
                 </tr>
               ))}
             </tbody>

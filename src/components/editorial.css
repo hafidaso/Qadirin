@@ -428,9 +428,14 @@
   margin-top: 1.2rem;
 }
 .actor-info img {
-  height: 11rem;
-  object-fit: contain;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  object-position: top;
   background: #d4e5df;
+}
+.actor-info img[src*='/assoc'] {
+  object-fit: contain;
+  object-position: center;
 }
 .actor-info figcaption {
   margin: 0.3rem 0 1rem;

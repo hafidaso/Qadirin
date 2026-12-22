@@ -1088,13 +1088,14 @@ a:hover {
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
-  padding: 1.5rem 1.25rem;
+  padding-block: 1.5rem;
   font-size: var(--text-sm);
   color: var(--ink-muted);
 }
 
 .footer-inner {
   max-width: var(--container-max);
+  padding-inline: var(--shell-padding);
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
