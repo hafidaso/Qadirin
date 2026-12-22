@@ -21,3 +21,16 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>
 );
+
+// A stale tab may still reference chunks removed by a deployment. Retry only
+// public entry routes once, never a dashboard with unsaved account changes.
+window.addEventListener('vite:preloadError', (event) => {
+  if (!navigator.onLine || !/^#\/(droits|amenagement)(\?|$)/.test(location.hash)) return;
+  const key = 'qadirin-retry-' + location.hash.split('?')[0];
+  try {
+    if (Date.now() - Number(sessionStorage.getItem(key)) < 60000) return;
+    sessionStorage.setItem(key, String(Date.now()));
+  } catch { return; }
+  event.preventDefault();
+  location.reload();
+});

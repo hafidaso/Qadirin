@@ -22,6 +22,9 @@ export default function OfferSheet({ lang, offer }: { lang: Lang; offer: Publish
   ];
   return (
     <>
+      <dl className="offer-sheet">
+        {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd><bdi>{value || missing}</bdi></dd></div>)}
+      </dl>
       <div className="offer-disabilities">
         <strong>{t(lang, { fr: 'Poste préparé pour :', ar: 'المنصب مهيأ لـ:', en: 'Job prepared for:' })}</strong>
         {offer.disabilities.length
@@ -33,9 +36,6 @@ export default function OfferSheet({ lang, offer }: { lang: Lang; offer: Publish
           en: 'Everyone else can also apply and ask for an adjustment.',
         })}</small>
       </div>
-      <dl className="offer-sheet">
-        {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd><bdi>{value || missing}</bdi></dd></div>)}
-      </dl>
     </>
   );
 }

@@ -9,7 +9,7 @@ import ConcoursCoachPanel from './ConcoursCoachPanel';
 import { AdReader, OpportunityPlan } from './OpportunityPlan';
 import { fromOffer } from '../utils/opportunity';
 import type { ConcoursData, Lang, PublishedOffer, SharedPassport } from '../types';
-import { UI, t } from '../i18n';
+import { UI, t, copyFor } from '../i18n';
 
 interface OffersAndConcoursViewProps {
   lang: Lang;
@@ -39,12 +39,20 @@ export default function OffersAndConcoursView({
   const params = new URLSearchParams(query);
   const [selectedOffer, setSelectedOffer] = useState(params.get('offre') ?? '');
   const [city, setCity] = useState(params.get('lieu') ?? '');
-  const [section, setSection] = useState<'partners' | 'adapt' | 'concours'>(params.has('adapter') ? 'adapt' : 'partners');
+  const [section, setSection] = useState<'partners' | 'adapt' | 'concours'>(params.has('adapter') ? 'adapt' : params.has('archives')?'concours':'partners');
   const [search, setSearch] = useState(params.get('q') ?? '');
-  const [onlyRamp, setOnlyRamp] = useState(false);
-  const [onlyWritten, setOnlyWritten] = useState(false);
-  const [onlyRemote, setOnlyRemote] = useState(false);
-  const [onlyNoDiploma, setOnlyNoDiploma] = useState(false);
+  const l=copyFor(lang)
+  const options={
+    accessRamp:l('Accès sans marche','دخول دون درج','Step-free entry'),
+    accessWritten:l('Communication écrite','تواصل كتابي','Written communication'),
+    accessRemote:l('Télétravail ou hybride','عمل عن بعد أو هجين','Remote or hybrid'),
+    accessScreen:l('Lecteur d’écran et zoom','قارئ الشاشة والتكبير','Screen reader and zoom'),
+    accessSanitary:l('Sanitaires adaptés','مرافق صحية مهيأة','Accessible toilets'),
+    accessOnboarding:l('Consignes simples et tuteur','تعليمات مبسطة ومرافق','Simple instructions and a tutor'),
+    diploma:l('Sans diplôme','بدون دبلوم','No degree required')
+  }
+  type Filter=keyof typeof options
+  const [filters,setFilters]=useState<Filter[]>([])
   const [disability, setDisability] = useState('');
   const [contract, setContract] = useState(params.get('contrat') ?? '');
   const [gradeFilter, setGradeFilter] = useState('ALL');
@@ -59,10 +67,7 @@ export default function OffersAndConcoursView({
         if (!matchesSearch(offerLocation(o), city)) return false;
         if (contract && o.contract !== contract) return false;
         if (disability && !o.disabilities.some((key) => key === disability)) return false;
-        if (onlyRamp && o.accessRamp !== 'confirmed') return false;
-        if (onlyWritten && o.accessWritten !== 'confirmed') return false;
-        if (onlyRemote && o.accessRemote !== 'confirmed') return false;
-        if (onlyNoDiploma && o.diploma !== 'none') return false;
+        if (!filters.every(key=>key==='diploma'?o.diploma==='none':o[key]==='confirmed'))return false
         return matchesSearch(offerText(o), search);
       })
       .map((offer) => {
@@ -71,7 +76,7 @@ export default function OffersAndConcoursView({
         return { offer, matchPct };
       })
       .sort((a, b) => b.matchPct - a.matchPct);
-  }, [offers, selectedOffer, city, search, disability, contract, onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma, activeSkills]);
+  }, [offers, selectedOffer, city, search, disability, contract, filters, activeSkills]);
 
   const filteredConcours = useMemo(() => {
     return concours.reservedRows.filter((row) => {
@@ -125,12 +130,6 @@ export default function OffersAndConcoursView({
             />
           </div>}
           {section === 'partners' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Ville ou région', ar: 'المدينة أو الجهة', en: 'City or region' })}</span><input className="input-text" type="search" value={city} onChange={(event) => {setSelectedOffer(''); setCity(event.target.value);}} /></label>}
-          {section === 'partners' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Type de handicap', ar: 'نوع الإعاقة', en: 'Type of disability' })}</span>
-            <select className="input-select" value={disability} onChange={(event) => { setSelectedOffer(''); setDisability(event.target.value); }}>
-              <option value="">{t(lang, { fr: 'Tous', ar: 'الكل', en: 'All' })}</option>
-              {Object.entries(DISABILITIES).map(([key, label]) => <option key={key} value={key}>{t(lang, label)}</option>)}
-            </select>
-          </label>}
           {section === 'partners' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Contrat', ar: 'نوع العقد', en: 'Contract' })}</span>
             <select className="input-select" value={contract} onChange={(event) => { setSelectedOffer(''); setContract(event.target.value); }}>
               <option value="">{t(lang, { fr: 'Tous', ar: 'الكل', en: 'All' })}</option>
@@ -139,7 +138,7 @@ export default function OffersAndConcoursView({
           </label>}
           <div className="seg-group-light" role="group" aria-label={t(lang, { fr: 'Offres ou archives', ar: 'العروض أو الأرشيف', en: 'Jobs or archive' })}>
             <button type="button" className="seg-btn" aria-pressed={section === 'partners'} onClick={() => { setSection('partners'); setSearch(''); }}>
-              {t(lang, { fr: `Offres (${offers.length})`, ar: `العروض (${offers.length})`, en: `Jobs (${offers.length})` })}
+              {t(lang, { fr: `Offres (${filteredOffers.length})`, ar: `العروض (${filteredOffers.length})`, en: `Jobs (${filteredOffers.length})` })}
             </button>
             <button type="button" className="seg-btn" aria-pressed={section === 'adapt'} onClick={() => setSection('adapt')}>
               {t(lang, { fr: 'Adapter une annonce', ar: 'تكييف إعلان', en: 'Adapt an ad' })}
@@ -151,27 +150,21 @@ export default function OffersAndConcoursView({
         </div>
 
         {section === 'partners' && (
-          <details className="market-filters">
-            <summary>{t(lang, { fr: 'Filtres', ar: 'المرشحات', en: 'Filters' })} ({[onlyRamp, onlyWritten, onlyRemote, onlyNoDiploma].filter(Boolean).length})</summary>
-          <div className="cat-filters" style={{ margin: 0, padding: '0.65rem 0 0', borderBottom: 0 }}>
-            <label className="cat-check">
-              <input type="checkbox" checked={onlyRamp} onChange={() => setOnlyRamp((v) => !v)} />
-              <span>{t(lang, { fr: 'Accès plain-pied confirmé', ar: 'دخول بدون درج مؤكد', en: 'Step-free confirmed' })}</span>
-            </label>
-            <label className="cat-check">
-              <input type="checkbox" checked={onlyWritten} onChange={() => setOnlyWritten((v) => !v)} />
-              <span>{t(lang, { fr: 'Canal écrit / chat', ar: 'تواصل كتابي / شات', en: 'Written / chat' })}</span>
-            </label>
-            <label className="cat-check">
-              <input type="checkbox" checked={onlyRemote} onChange={() => setOnlyRemote((v) => !v)} />
-              <span>{t(lang, { fr: 'Télétravail / hybride', ar: 'عمل عن بُعد', en: 'Remote / hybrid' })}</span>
-            </label>
-            <label className="cat-check">
-              <input type="checkbox" checked={onlyNoDiploma} onChange={() => setOnlyNoDiploma((v) => !v)} />
-              <span>{t(lang, { fr: 'Sans diplôme', ar: 'بدون دبلوم', en: 'No degree required' })}</span>
-            </label>
+          <div className="market-filters">
+            <strong>{l('Conditions de travail','ظروف العمل','Work conditions')}</strong>
+            <p className="rights-meta">{l('Sans sélection, les offres à vérifier restent visibles. Chaque condition cochée doit être indiquée comme confirmée.','دون اختيار تبقى العروض قيد التحقق ظاهرة. يجب تأكيد كل شرط محدد.','Unconfirmed listings stay visible by default. Each selected condition must be marked confirmed.')}</p>
+            <div className="condition-list">{(Object.keys(options) as Filter[]).map(key=><label key={key}><input type="checkbox" checked={filters.includes(key)} onChange={e=>{setSelectedOffer('');setFilters(e.target.checked?[...filters,key]:filters.filter(x=>x!==key))}}/>{options[key]}</label>)}</div>
+            <details><summary>{l('Autre critère','معيار آخر','More criteria')}{disability&&' · '+t(lang,DISABILITIES[disability as keyof typeof DISABILITIES])}</summary>
+          {section === 'partners' && <label className="market-city"><span className="field-label">{t(lang, { fr: 'Type de handicap indiqué (facultatif)', ar: 'نوع الإعاقة', en: 'Type of disability' })}</span>
+            <select className="input-select" value={disability} onChange={(event) => { setSelectedOffer(''); setDisability(event.target.value); }}>
+              <option value="">{t(lang, { fr: 'Tous', ar: 'الكل', en: 'All' })}</option>
+              {Object.entries(DISABILITIES).map(([key, label]) => <option key={key} value={key}>{t(lang, label)}</option>)}
+            </select>
+          </label>}
+</details>
+            <div className="filter-total"><span role="status">{l('Filtres actifs','الفلاتر النشطة','Active filters')} ({filters.length+[city.trim(),search.trim(),contract,disability,selectedOffer].filter(Boolean).length})</span>
+            <button type="button" className="btn-secondary" onClick={()=>{setFilters([]);setCity('');setSearch('');setContract('');setDisability('');setSelectedOffer('')}}>{l('Réinitialiser','إعادة ضبط','Reset')}</button></div>
           </div>
-          </details>
         )}
       </div>
 
@@ -209,6 +202,7 @@ export default function OffersAndConcoursView({
                   </p>
                   <OfferSheet lang={lang} offer={offer} />
                   <WorkplaceAccessibility lang={lang} offer={offer} />
+                  {['off-1','off-2'].includes(offer.id)&&offer.isDemo&&<a className="simulation-link" href={offer.id==='off-1'?'#/amenagement':'#/amenagement?poste=client-agent'}>{l('Visualiser mon environnement de travail (simulation fictive)','عرض بيئة العمل (محاكاة خيالية)','View my work environment (fictional simulation)')}</a>}
                   <details className="workplace-access">
                     <summary>{t(lang, { fr: 'Mon plan pour ce poste', ar: 'خطتي لهذا المنصب', en: 'My plan for this job' })}</summary>
                     <OpportunityPlan lang={lang} job={fromOffer(offer, offerLabel(offer, lang).title)} passport={myPassport} />

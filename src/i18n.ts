@@ -39,3 +39,6 @@ export const UI = {
   } as Record<StructureCategory, TrText>,
   mySpace: { fr: 'Mon espace', ar: 'فضائي الشخصي', en: 'My space' },
 };
+
+// Short form for inline editorial copy. All three translations are required.
+export const copyFor = (lang: Lang) => (fr: string, ar: string, en: string) => t(lang,{fr,ar,en});

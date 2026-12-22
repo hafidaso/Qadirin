@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, ExternalLink, Volume2 } from 'lucide-react';
 import type { Demarche, Lang } from '../types';
-import { UI, t } from '../i18n';
+import { UI, t, copyFor } from '../i18n';
 import { matchesSearch } from '../utils/discovery';
 import details from '../data/demarche_details.json';
 import { guideFor, guideSpeech, titleSpeech } from '../data/rightsGuides';
@@ -17,15 +17,16 @@ interface RightsGuideViewProps {
   onSpeak: (text: string) => void;
 }
 
-type CatFilter = 'all' | Demarche['category'];
+type CatFilter = 'all' | 'aid' | Demarche['category'];
 
 const CAT_LABELS: Record<CatFilter, { fr: string; ar: string; en: string }> = {
-  all: { fr: 'Toutes (38)', ar: 'الكل (38)', en: 'All (38)' },
-  card_rights: { fr: 'Carte & certificat', ar: 'البطاقة والشهادة', en: 'Card & certificate' },
-  health_amo: { fr: 'AMO & santé (CNOPS)', ar: 'التغطية الصحية CNOPS', en: 'Health & CNOPS' },
-  education: { fr: 'Accompagnant universitaire', ar: 'مرافق بالجامعة', en: 'University assistant' },
-  mobility_tax: { fr: 'Véhicule & douanes', ar: 'السيارة والجمارك', en: 'Vehicle & customs' },
-  social_cnss: { fr: 'CNSS & AT/MP', ar: 'CNSS وحوادث الشغل', en: 'CNSS & pensions' },
+  all: { fr: 'Toutes', ar: 'الكل', en: 'All' },
+  aid: {fr:'Trouver une aide',ar:'طلب مساعدة',en:'Find assistance'},
+  card_rights: { fr: 'Obtenir une carte ou un certificat', ar: 'البطاقة والشهادة', en: 'Card & certificate' },
+  health_amo: { fr: 'Accéder aux soins', ar: 'التغطية الصحية CNOPS', en: 'Health & CNOPS' },
+  education: { fr: 'Poursuivre mes études', ar: 'مرافق بالجامعة', en: 'University assistant' },
+  mobility_tax: { fr: 'Adapter mes déplacements', ar: 'السيارة والجمارك', en: 'Vehicle & customs' },
+  social_cnss: { fr: 'Accidents du travail et CNSS', ar: 'CNSS وحوادث الشغل', en: 'CNSS & pensions' },
 };
 
 // Everyday words that the official titles do not use.
@@ -40,6 +41,16 @@ const EVERYDAY_WORDS: Record<Demarche['category'], string> = {
 function RightDetails({ item, lang }: { item: Demarche; lang: Lang }) {
   const guide = guideFor(item.id);
   const official = OFFICIAL[item.id];
+  const l=copyFor(lang)
+  const key='qadirin-check-'+details.checkedOn+'-'+item.id
+  const [saved,save]=useState(true)
+  const [checked,set]=useState<string[]>(()=>{
+    try {const ids=JSON.parse(localStorage.getItem(key)??'[]');return Array.isArray(ids)?ids:[]}catch{return []}
+  })
+  function store(ids:string[]){
+    set(ids)
+    try {if(ids.length)localStorage.setItem(key,JSON.stringify(ids));else localStorage.removeItem(key);save(true)}catch{save(false)}
+  }
   if (!guide) return null;
   const docs = guide.docs?.map((d) => t(lang, d))
     ?? official?.docs.map((ar) => (lang === 'ar' ? ar : DOC_WORDING[ar]?.[lang === 'fr' ? 0 : 1] ?? ar.replace('استمارة رقم', lang === 'fr' ? 'Formulaire' : 'Form')))
@@ -50,6 +61,7 @@ function RightDetails({ item, lang }: { item: Demarche; lang: Lang }) {
 
   return (
     <div className="rights-details" id={`details-${item.id}`}>
+      <button className="btn-secondary no-print" onClick={()=>window.print()}>{l('Imprimer la fiche','طباعة الدليل','Print procedure')}</button>
       {guide.notice && <p className="rights-notice"><strong>{t(lang, { fr: 'À savoir :', ar: 'انتبه:', en: 'Please note:' })}</strong> {t(lang, guide.notice)}</p>}
       {guide.video && (
         <figure>
@@ -66,6 +78,24 @@ function RightDetails({ item, lang }: { item: Demarche; lang: Lang }) {
       <p>{t(lang, guide.gives)}</p>
       <h4>{t(lang, { fr: 'Pour qui ?', ar: 'لمن هذا الحق؟', en: 'Who it is for' })}</h4>
       <p>{t(lang, guide.who)}</p>
+      {docs.length > 0 ? (
+        <>
+          <h4>{t(lang, { fr: 'Documents à préparer', ar: 'الوثائق المطلوبة', en: 'Documents to prepare' })}</h4>
+          <p role="status">{checked.length} / {groups.reduce((n,g)=>n+g.docs.length,0)} · {saved?l('Progression enregistrée sur cet appareil','التقدم محفوظ على الجهاز','Progress saved on this device'):l('Enregistrement impossible','تعذر الحفظ','Unable to save')}</p>
+          {groups.filter((g) => g.docs.length).map((g,group) => (
+            <div key={group}>
+              {g.title && <p><strong>{g.title}</strong></p>}
+              {g.docs.map((d,i)=>{const id=group+'-'+i;return <label className="doc-check" key={i}><input type="checkbox" checked={checked.includes(id)} onChange={e=>store(e.target.checked?[...checked,id]:checked.filter(x=>x!==id))}/><bdi>{d}</bdi></label>})}
+            </div>
+          ))}
+          <div className="check-tools no-print">
+          <a className="btn-secondary" download={item.id+'.txt'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent([titleSpeech(item,lang),item.source,details.checkedOn,...groups.filter(g=>g.docs.length).flatMap((g,j)=>[g.title,...g.docs.map((d,i)=>(checked.includes(j+'-'+i)?'[x] ':'[ ] ')+d)])].join('\n'))}>{l('Télécharger la liste','تحميل القائمة','Download checklist')}</a>
+          <button className="btn-secondary" onClick={()=>store([])}>{l('Effacer ma progression','مسح التقدم','Clear progress')}</button>
+          </div>
+        </>
+      ) : <p>{l('Vérifiez les pièces à fournir auprès de l’organisme.','تأكد من الوثائق لدى الإدارة.','Check required documents with the agency.')}</p>}
+      <h4>{l('Où déposer la demande ?','أين يودع الطلب؟','Where to apply')}</h4>
+      <p dir="auto">{guide.deposit?t(lang,guide.deposit):item.deposit||item.org}</p>
       <h4>{t(lang, { fr: 'Les étapes', ar: 'الخطوات', en: 'Steps' })}</h4>
       <ol>{guide.steps.map((s) => <li key={s.fr}>{t(lang, s)}</li>)}</ol>
       {official?.days && (
@@ -74,24 +104,13 @@ function RightDetails({ item, lang }: { item: Demarche; lang: Lang }) {
           <p>{t(lang, { fr: `${official.days} jours`, ar: `${official.days} ${official.days <= 10 ? 'أيام' : 'يومًا'}`, en: `${official.days} days` })}</p>
         </>
       )}
-      {docs.length > 0 && (
-        <>
-          <h4>{t(lang, { fr: 'Documents à préparer', ar: 'الوثائق المطلوبة', en: 'Documents to prepare' })}</h4>
-          {groups.filter((g) => g.docs.length).map((g) => (
-            <div key={g.title}>
-              {g.title && <p><strong>{g.title}</strong></p>}
-              <ul>{g.docs.map((d, i) => <li key={i}>{d}</li>)}</ul>
-            </div>
-          ))}
-        </>
-      )}
       {guide.tip && (
         <>
           <h4>{t(lang, { fr: 'Conseil', ar: 'نصيحة', en: 'Tip' })}</h4>
           <p>{t(lang, guide.tip)}</p>
         </>
       )}
-      <h4>{t(lang, { fr: 'Sources', ar: 'المصادر', en: 'Sources' })}</h4>
+      <h4>{t(lang, { fr: 'Sources officielles', ar: 'المصادر', en: 'Sources' })}</h4>
       <ul>
         {official && (
           <li>
@@ -127,26 +146,23 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
 
   const filtered = useMemo(() => {
     return demarches.filter((d) => {
-      if (cat !== 'all' && d.category !== cat) return false;
-      const label = d.category === 'card_rights' ? '' : Object.values(CAT_LABELS[d.category]).join(' ');
+      if (cat==='aid'?d.id!=='sp-625':cat !== 'all' && d.category !== cat) return false;
+      const label = Object.values(CAT_LABELS[d.category]).join(' ');
       return matchesSearch(`${d.titleFr} ${d.titleAr} ${d.org} ${d.deposit} ${label} ${EVERYDAY_WORDS[d.category]}`, search);
     });
   }, [demarches, cat, search]);
 
-  const heading = t(lang, {
-    fr: 'Droits et démarches administratives officielles',
-    ar: 'الحقوق والمساطر الإدارية الرسمية',
-    en: 'Official disability rights and procedures',
-  });
-
-  const subtitle = t(lang, {
+  const l=copyFor(lang)
+  const heading=l('De quoi avez-vous besoin aujourd’hui ?','ماذا تحتاج اليوم؟','What do you need today?')
+  const subtitle=l('Trouvez les démarches, les documents et les organismes qui peuvent vous aider.','اعثر على المساطر والوثائق والجهات التي تساعدك.','Find procedures, documents and agencies that can help.')
+  const provenance = t(lang, {
     fr: 'Répertoire nettoyé depuis idarati.gov.ma (10/2025) et service-public.ma (2021) sur data.gov.ma. Ouvrez une démarche pour voir les étapes et les documents.',
     ar: 'لائحة منقاة من البوابة الوطنية idarati.gov.ma (10/2025) وservice-public.ma (2021) على data.gov.ma. افتح أي خدمة لترى الخطوات والوثائق.',
     en: 'Cleaned official catalog from idarati.gov.ma (10/2025) and service-public.ma (2021) on data.gov.ma. Open a procedure to see its steps and documents.',
   });
 
   return (
-    <section aria-labelledby="rights-heading">
+    <section aria-labelledby="rights-heading" className="guide">
       <div className="view-head">
         <div>
           <h1 id="rights-heading">{heading}</h1>
@@ -170,7 +186,7 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
               className="input-text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={lang === 'ar' ? 'مثال: بطاقة، CNOPS، جامعة، سيارة، عجز…' : 'e.g. carte, CNOPS, university, CNSS…'}
+              placeholder={lang === 'ar' ? 'مثال: بطاقة، CNOPS، جامعة، سيارة، عجز…' : lang==='fr'?'Ex. carte, CNOPS, université, CNSS…':'e.g. card, CNOPS, university, CNSS…'}
             />
           </div>
           <a href="https://khadamaty.social.gov.ma" target="_blank" rel="noreferrer" className="btn-primary" style={{ textDecoration: 'none' }}>
@@ -178,7 +194,7 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
           </a>
         </div>
 
-        <div className="seg-group-light" role="group" aria-label="Filter procedures" style={{ flexWrap: 'wrap' }}>
+        <div className="guide-needs" role="group" aria-label={l('Filtrer les démarches','تصفية المساطر','Filter procedures')} style={{ flexWrap: 'wrap' }}>
           {(Object.keys(CAT_LABELS) as CatFilter[]).map((key) => (
             <button key={key} type="button" className="seg-btn" aria-pressed={cat === key} onClick={() => setCat(key)}>
               {t(lang, CAT_LABELS[key])}
@@ -187,6 +203,8 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
         </div>
       </div>
 
+      <details className="no-print"><summary>{l('Origine des informations','مصدر المعلومات','Data sources')}</summary><p>{provenance}</p><a href="#/sources">{l('Données ouvertes','البيانات المفتوحة','Open data')}</a></details>
+      <h2 className="section-title" aria-live="polite">{l('Démarches','المساطر','Procedures')} ({filtered.length})</h2>
       <div className="panel-flush">
         {filtered.map((item) => {
           const guide = guideFor(item.id);
@@ -194,9 +212,9 @@ export default function RightsGuideView({ lang, demarches, onSpeak }: RightsGuid
           const deposit = guide?.deposit ? t(lang, guide.deposit) : item.deposit;
           const open = openId === item.id;
           return (
-          <article key={item.id} className="rights-row">
+          <article key={item.id} className="rights-row" data-open={open}>
             <div>
-              <h3>{lang === 'ar' ? item.titleAr : item.titleFr}</h3>
+              <h3 lang={lang==='ar'?'ar':'fr'}>{lang === 'ar' ? item.titleAr : item.titleFr}</h3>
               <p className="rights-meta">{lang === 'ar' ? item.titleFr : item.titleAr}</p>
               <p className="rights-meta">
                 <strong>{t(lang, { fr: 'Organisme :', ar: 'الإدارة:', en: 'Agency:' })}</strong> {item.org}

@@ -4,7 +4,7 @@ import { allStructures, metadata } from '../data/qadirinData';
 import { DEMO_PASSPORT } from '../store/useQadirinStore';
 import { DISABILITIES } from '../data/offerSheet';
 import { skillLabel } from '../data/adaptationCatalog';
-import { t } from '../i18n';
+import { t, copyFor } from '../i18n';
 import type { Lang, PublishedOffer } from '../types';
 import WorkplaceAccessibility from './WorkplaceAccessibility';
 import { offerLabel, offersLink, offerTerms } from '../utils/discovery';
@@ -58,6 +58,12 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
   });
   const demoLabel = t(lang, { fr: 'Offre de démonstration', ar: 'عرض تجريبي', en: 'Demo opportunity' });
   const action = t(lang, { fr: 'Rechercher', ar: 'بحث', en: 'Search' });
+  const l=copyFor(lang)
+  const actionStories=[
+    ['amenagement',l('Adapter un environnement de travail.','تهيئة بيئة العمل.','Adapt a workplace.')],
+    ['decideur',l('Comprendre les besoins du territoire.','فهم احتياجات الجهات.','Understand regional needs.')],
+    ['sources',l('Suivre le voyage d’une donnée.','تتبّع رحلة البيانات.','Follow a record’s journey.')]
+  ]
   const hiba = t(lang, { fr: 'Découvrir le parcours de Hiba', ar: 'اكتشف مسار هبة', en: 'Explore Hiba’s journey' });
   const places = searchPlaces(support, placeQuery);
   const supportPreview = ['coaph', 'ofppt', 'handicap_assoc'].flatMap((category) => {
@@ -144,8 +150,12 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
         </div>
       </section>
 
+      <section className="talent-section action-stories" aria-labelledby="action-title">
+        <h2 id="action-title">{l('Découvrez Qadirin en action.','اكتشف قادرين عن قرب.','See Qadirin in action.')}</h2>
+        <div>{actionStories.map(([route,label],i)=><a key={route} href={'#/'+route}><img loading="lazy" alt="" width="480" height="310" src={'/media/story/'+route+'.webp'}/><span>0{i+1}</span><strong>{label}</strong><ArrowUpRight className="flip-rtl" aria-hidden/></a>)}</div>
+      </section>
       <section className="talent-section talent-journey" aria-labelledby="journey-title">
-        <div><p className="talent-kicker">{t(lang, { fr: 'Profil de démonstration', ar: 'ملف تجريبي', en: 'Demo profile' })}</p><h2 id="journey-title">{hiba}.</h2><p dir="auto">{t(lang, { fr: DEMO_PASSPORT.profile?.targetJob ?? '', ar: 'مساعدة إدارية · ورزازات', en: 'Administrative assistant' })}{lang !== 'ar' && <> · {DEMO_PASSPORT.city}</>}</p><button type="button" className="btn-primary" onClick={onDemo}>{t(lang, { fr: 'Ouvrir la démo de Hiba', ar: 'فتح حساب هبة التجريبي', en: 'Open Hiba’s demo' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></button></div>
+        <div><p className="talent-kicker">{t(lang, { fr: 'Profil de démonstration', ar: 'ملف تجريبي', en: 'Demo profile' })}</p><h2 id="journey-title">{hiba}.</h2><p dir="auto">{t(lang, { fr: DEMO_PASSPORT.profile?.targetJob ?? '', ar: 'مساعدة إدارية · ورزازات', en: 'Administrative assistant' })}{lang !== 'ar' && <> · {DEMO_PASSPORT.city}</>}</p><button type="button" className="btn-primary" onClick={onDemo}>{t(lang, { fr: 'Ouvrir la démo de Hiba', ar: 'فتح حساب هبة التجريبي', en: 'Open Hiba’s demo' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></button><p><a href="#/a-propos">{l('Lire l’histoire de Hiba','اقرأ قصة هبة','Read Hiba’s story')}</a></p></div>
         <ol>{journey.map((step, index) => <li key={step.fr}><details><summary>{t(lang, step)}</summary><p>{t(lang, journeyDetails[index])}</p></details></li>)}</ol>
       </section>
 

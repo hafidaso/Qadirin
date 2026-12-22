@@ -18,7 +18,7 @@ interface JobAdapterViewProps {
 }
 
 export default function JobAdapterView({ lang, onSpeak }: JobAdapterViewProps) {
-  const [jobId, setJobId] = useState('admin-assistant');
+  const [jobId, setJobId] = useState(()=>new URLSearchParams(window.location.hash.split('?')[1]).get('poste')==='client-agent'?'client-agent':'admin-assistant');
   const job = useMemo(
     () => JOB_TEMPLATES.find((j) => j.id === jobId) ?? JOB_TEMPLATES[0],
     [jobId]

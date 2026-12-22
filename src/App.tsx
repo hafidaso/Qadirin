@@ -34,7 +34,7 @@ import { playNaturalTts, stopAllSpeech, type TtsEngineStatus } from './utils/tts
 import { decodePassport } from './utils/passportLink';
 import { notifyDemoCompany, toggleApplication } from './utils/application';
 import LandingView from './components/LandingView';
-import { LANDING_LINKS, ProjectView, type LandingSection } from './components/ProjectView';
+import { LANDING_LINKS, type LandingSection } from './data/navigation';
 import LoginView from './components/LoginView';
 import WorkspaceBoundary from './components/WorkspaceBoundary';
 import OrganisationView from './components/OrganisationView';
@@ -42,6 +42,7 @@ import ContactRequests from './components/ContactRequests';
 import DeleteAccount from './components/DeleteAccount';
 import JeuneHomeView from './components/JeuneHomeView';
 
+const ProjectView = lazy(() => import('./components/ProjectView'));
 const QadirinMap = lazy(() => import('./components/QadirinMap'));
 
 const CvView = lazy(() => import('./components/CvView'));
@@ -266,7 +267,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (publicRoute !== initialRoute) document.getElementById('main-content')?.focus({ preventScroll: true });
+    if (publicRoute === initialRoute) return;
+    // Suspense can commit its loading landmark before the destination exists.
+    const focusDestination = () => {
+      const main = document.querySelector<HTMLElement>('main#main-content:not([data-loading])');
+      if (!main || main.style.display === 'none') return false;
+      if (!main.contains(document.activeElement)) main.focus({preventScroll:true});
+      return true;
+    };
+    if (focusDestination()) return;
+    const observer = new MutationObserver(() => { if (focusDestination()) observer.disconnect(); });
+    observer.observe(document.getElementById('root')!,{childList:true,subtree:true});
+    return () => observer.disconnect();
   }, [initialRoute, publicRoute]);
 
   useEffect(() => {
@@ -593,7 +605,7 @@ export default function App() {
       </header>
 
       <WorkspaceBoundary lang={lang} route={window.location.hash}>
-        <Suspense fallback={<main id="main-content" tabIndex={-1} className="workspace"><p role="status">{t(lang, { fr: 'Chargement…', ar: 'جارٍ التحميل…', en: 'Loading…' })}</p></main>}>
+        <Suspense fallback={<main data-loading id="main-content" tabIndex={-1} className="workspace"><p role="status">{t(lang, { fr: 'Chargement…', ar: 'جارٍ التحميل…', en: 'Loading…' })}</p></main>}>
         {!user ? (
           inOrganisation ? (
             <main id="main-content" tabIndex={-1} className="workspace">
@@ -618,7 +630,7 @@ export default function App() {
             <main id="main-content" tabIndex={-1} className="workspace discovery-workspace">
               {publicRoute.discovery === 'offers' && <OffersAndConcoursView key={publicRoute.query} lang={lang} offers={offers} offersFailed={online.failed} concours={concours} query={publicRoute.query} onSpeak={speak} />}
               {publicRoute.discovery === 'rights' && <RightsGuideView lang={lang} demarches={demarches} onSpeak={speak} />}
-              {publicRoute.discovery === 'adapt' && <JobAdapterView lang={lang} onSpeak={speak} />}
+              {publicRoute.discovery === 'adapt' && <JobAdapterView key={publicRoute.query} lang={lang} onSpeak={speak} />}
               {publicRoute.discovery === 'map' && <QadirinMap key={publicRoute.query} lang={lang} structures={allStructures} regions={regionalStats.regions} reports={PUBLIC_REPORTS} initialQuery={routeQuery.get('q') ?? ''} initialCats={routeQuery.get('type')?.split(',')} initialView={routeQuery.get('vue') === 'carte' ? 'map' : 'list'} onSpeakClip={speakClip} />}
             </main>
           ) : publicRoute.section ? (

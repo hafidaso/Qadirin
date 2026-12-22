@@ -33,3 +33,14 @@ export const NAV_MENUS: { id: 'decouvrir' | 'opportunites' | 'ressources'; label
 ];
 
 export const MAP_LINK = { href: '#/lieux?vue=carte', label: { fr: 'Carte interactive', ar: 'الخريطة التفاعلية', en: 'Interactive map' } };
+
+export type LandingSection = 'projet' | 'engagements' | 'comptes' | 'sources' | 'a-propos';
+
+export const LANDING_LINKS: { id: LandingSection; label: { fr: string; ar: string; en: string } }[] = [
+  { id: 'projet', label: { fr: 'Comment ça marche ?', ar: 'كيف تعمل المنصة؟', en: 'How does it work?' } },
+  { id: 'engagements', label: { fr: 'Nos engagements', ar: 'التزاماتنا', en: 'Our commitments' } },
+  { id: 'comptes', label: { fr: 'Pour qui ?', ar: 'لمن؟', en: 'Who is it for?' } },
+  { id: 'sources', label: { fr: 'Données ouvertes', ar: 'البيانات المفتوحة', en: 'Open data' } },
+  { id: 'a-propos', label: { fr: 'À propos de Qadirin', ar: 'عن قادرين', en: 'About Qadirin' } },
+];
+

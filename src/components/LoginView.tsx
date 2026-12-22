@@ -1,7 +1,7 @@
 import { ArrowRight, Building2, FileText, HeartHandshake, Landmark, UserRound } from 'lucide-react';
 import { supabase } from '../utils/supabase';
 import AuthForm, { type SignupRole } from './AuthForm';
-import { t, type TrText } from '../i18n';
+import { copyFor, t, type TrText } from '../i18n';
 import type { AccountRole, Lang } from '../types';
 
 interface LoginViewProps {
@@ -49,10 +49,20 @@ export default function LoginView({ lang, signup, signupAs, hasProfile, accountE
     );
   }
 
+  const l=copyFor(lang)
+  const visuals={
+    person:['qadirin-hero',l('Votre parcours commence ici.','مسارك يبدأ هنا.','Your journey starts here.')],
+    association:['story/association',l('Votre connaissance du terrain fait la différence.','معرفتك بالميدان تصنع الفرق.','Your local knowledge makes a difference.')],
+    employer:['qadirin-employers',l('Ouvrez votre recrutement à davantage de talents.','افتح باب التوظيف لمزيد من الكفاءات.','Open recruitment to more talent.')],
+    decider:['story/decider',l('Chaque territoire mérite d’être visible.','كل منطقة تستحق أن تُرى.','Every region deserves to be seen.')],
+    welcome:['story/studio',l('Le talent est partout.','الموهبة في كل مكان.','Talent is everywhere.')]
+  }
+  const [image,message]=visuals[(signup&&PROFILES.find(p=>p.role===signupAs)?.role)||'welcome']
+  const illustration=<div className="auth-visual"><img src={'/media/'+image+'.webp'} alt=""/><p>{message}</p></div>
   if (signup && supabase && !accountEmail) {
     const chosen = PROFILES.find(({ role }) => role === signupAs);
     return (
-      <main id="main-content" tabIndex={-1} className="public-wrap login-wrap">
+      <main id="main-content" tabIndex={-1} className="public-wrap login-wrap auth-spread">{illustration}<div className="auth-content">
         {chosen ? (
           <AuthForm lang={lang} signupAs={chosen} onDone={onAccount} />
         ) : (
@@ -72,22 +82,12 @@ export default function LoginView({ lang, signup, signupAs, hasProfile, accountE
             <div className="login-links"><a href="#/connexion">{t(lang, { fr: 'J’ai déjà un compte', ar: 'لدي حساب', en: 'I already have an account' })}</a></div>
           </>
         )}
-      </main>
+      </div></main>
     );
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="public-wrap login-wrap">
-      <section className="login-top" aria-labelledby="login-demo">
-        <h2 id="login-demo">{t(lang, { fr: 'Essayer avec des données d’exemple', ar: 'تجربة ببيانات غير حقيقية', en: 'Try with sample data' })}</h2>
-        <div className="login-demos">
-          {DEMOS.map(({ role, icon: Icon, label }) => (
-            <button key={role} type="button" className="btn-secondary" onClick={() => onEnter(role, true)}>
-              <Icon size={18} aria-hidden="true" />{t(lang, label)}
-            </button>
-          ))}
-        </div>
-      </section>
+    <main id="main-content" tabIndex={-1} className="public-wrap login-wrap auth-spread">{illustration}<div className="auth-content">
       {supabase && !accountEmail ? (
         <AuthForm lang={lang} onDone={onAccount} />
       ) : (
@@ -99,6 +99,17 @@ export default function LoginView({ lang, signup, signupAs, hasProfile, accountE
         </div>
       )}
 
+      <details className="login-top" open={new URLSearchParams(window.location.hash.split('?')[1]).has('demo')}>
+        <summary>{l('Explorer une démonstration','استكشف تجربة','Explore a demo')}</summary>
+        <h2 id="login-demo">{t(lang, { fr: 'Essayer avec des données d’exemple', ar: 'تجربة ببيانات غير حقيقية', en: 'Try with sample data' })}</h2>
+        <div className="login-demos">
+          {DEMOS.map(({ role, icon: Icon, label }) => (
+            <button key={role} type="button" className="btn-secondary" onClick={() => onEnter(role, true)}>
+              <Icon size={18} aria-hidden="true" />{t(lang, label)}
+            </button>
+          ))}
+        </div>
+      </details>
       <section className="login-other" aria-labelledby="login-free">
         <h2 id="login-free">{t(lang, { fr: 'Sans compte', ar: 'بدون حساب', en: 'Without an account' })}</h2>
         <div className="login-list">
@@ -110,6 +121,6 @@ export default function LoginView({ lang, signup, signupAs, hasProfile, accountE
           )}
         </div>
       </section>
-    </main>
+    </div></main>
   );
 }

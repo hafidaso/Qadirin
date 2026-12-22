@@ -3,8 +3,8 @@ import { t } from '../i18n';
 import type { Lang, PublishedOffer } from '../types';
 
 const statuses = {
-  confirmed: { icon: CircleCheck, style: 'ok', label: { fr: 'Confirmé', ar: 'مؤكد', en: 'Confirmed' } },
-  to_verify: { icon: CircleHelp, style: 'warn', label: { fr: 'À vérifier', ar: 'يتطلب التحقق', en: 'To verify' } },
+  confirmed: { icon: CircleCheck, style: 'ok', label: { fr: 'Confirmé par l’employeur', ar: 'أكده المشغّل', en: 'Employer-confirmed' } },
+  to_verify: { icon: CircleHelp, style: 'warn', label: { fr: 'Aménagement à étudier', ar: 'تهيئة للدراسة', en: 'Adjustment to discuss' } },
   unavailable: { icon: CircleX, style: 'alert', label: { fr: 'Indisponible', ar: 'غير متاح', en: 'Unavailable' } },
 };
 
@@ -39,7 +39,7 @@ export default function WorkplaceAccessibility({ lang, offer }: { lang: Lang; of
     })}</p>
     <dl>{groups.map(({ label, items }) => <div key={label.fr}><dt>{t(lang, label)}</dt>
       {items.map((item) => {
-        const status = statuses[item.value];
+        const status = statuses[item.value]??{icon:CircleHelp,style:'miss',label:{fr:'Information non disponible',ar:'معلومة غير متوفرة',en:'Information unavailable'}};
         const Icon = status.icon;
         return <dd key={item.label.fr}><span>{t(lang, item.label)}</span><span className={`status-cell status-${status.style}`}><Icon size={15} aria-hidden="true" />{t(lang, status.label)}</span></dd>;
       })}
