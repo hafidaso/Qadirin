@@ -45,8 +45,8 @@ export default function Commitments({ lang }: { lang: Lang }) {
     [
       l('À tester', 'للتجربة', 'To test'),
       l(
-        'Utilisation avec des personnes en situation de handicap',
-        'سهولة الاستعمال مع أشخاص في وضعية إعاقة',
+        'Utilisation avec des personnes à mobilité réduite',
+        'سهولة الاستعمال مع أشخاص من ذوي الاحتياجات الخاصة',
         'Usability with people with disabilities',
       ),
     ],
@@ -171,8 +171,8 @@ export default function Commitments({ lang }: { lang: Lang }) {
             <h3>{l('L’IA ne doit pas', 'لا يجوز له', 'AI must never')}</h3>
             <p>
               {l(
-                'Décider seule d’un recrutement, diagnostiquer un handicap, attribuer une valeur humaine ou exclure automatiquement une personne.',
-                'الانفراد بقرار التوظيف أو تشخيص الإعاقة أو تقييم قيمة الإنسان أو إقصائه تلقائيًا.',
+                'Décider seule d’un recrutement, poser un diagnostic médical, attribuer une valeur humaine ou exclure automatiquement une personne.',
+                'الانفراد بقرار التوظيف أو التشخيص الطبي أو تقييم قيمة الإنسان أو إقصائه تلقائيًا.',
                 'Hire on its own, diagnose disability, assign human worth or automatically exclude someone.',
               )}
             </p>

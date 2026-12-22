@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,836
+Le ministère voit où sont les manques.
+
+2
+00:00:02,786 --> 00:00:06,497
+Dans les données, dix provinces n’ont aucun centre.
+
+3
+00:00:06,497 --> 00:00:11,679
+Il teste un plan, province par province, et il voit l’effet tout de suite.
+

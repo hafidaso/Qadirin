@@ -3,6 +3,7 @@ import { ALL_SKILLS, NEED_OPTIONS, skillLabel } from '../data/adaptationCatalog'
 import { EDUCATION_LEVELS, LANGUAGES, WORK_MODES } from '../data/profileOptions';
 import { regionalStats } from '../data/qadirinData';
 import CompanyOffers from './CompanyOffers';
+import ComplaintsInbox from './ComplaintsInbox';
 import ContactCandidate from './ContactCandidate';
 import { supabase } from '../utils/supabase';
 import { t, type TrText } from '../i18n';
@@ -156,11 +157,14 @@ export default function OrganisationView({ lang, account, onOffersChanged, onSpe
 
   if (role === 'decider') {
     return (
-      <DeciderAccountView lang={lang} onSpeak={onSpeak}>
-        <h3>{t(lang, title)}</h3>
-        <p className="rights-meta">{t(lang, intro)}</p>
-        {content}
-      </DeciderAccountView>
+      <>
+        <DeciderAccountView lang={lang} onSpeak={onSpeak}>
+          <h3>{t(lang, title)}</h3>
+          <p className="rights-meta">{t(lang, intro)}</p>
+          {content}
+        </DeciderAccountView>
+        <ComplaintsInbox lang={lang} />
+      </>
     );
   }
 

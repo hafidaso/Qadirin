@@ -3,7 +3,7 @@
     "id": "idarati-2033",
     "category": "card_rights",
     "titleAr": "شهادة طبية تثبت الإعاقة",
-    "titleFr": "Certificat médical attestant la situation de handicap",
+    "titleFr": "Certificat médical attestant la situation de mobilité réduite",
     "org": "وزارة الصحة والحماية الاجتماعية",
     "fee": "بالمجان",
     "deposit": "المستشفيات والمراكز الاستشفائية الجهوية والإقليمية",
@@ -14,8 +14,8 @@
   {
     "id": "sp-626",
     "category": "card_rights",
-    "titleAr": "الحصول على بطاقة الشخص في وضعية إعاقة (مجانا · راجع أيضًا منصة khadamaty.social.gov.ma)",
-    "titleFr": "Octroi de la carte pour une personne handicapée",
+    "titleAr": "الحصول على بطاقة الشخص من ذوي الاحتياجات الخاصة (مجانا · راجع أيضًا منصة khadamaty.social.gov.ma)",
+    "titleFr": "Octroi de la carte pour une personne à mobilité réduite",
     "org": "Ministère de la solidarité, de la femme, de la famille et du développement social.",
     "fee": "Gratuitement",
     "deposit": "Le Secrétariat d'Etat auprès du Ministre du Développement Social, de la Famille et de la Solidarité Sociale, chargé de la Famille et des Personnes Handicapées",
@@ -26,7 +26,7 @@
   {
     "id": "sp-625",
     "category": "card_rights",
-    "titleAr": "الاستفادة من المساعدات المقدمة للأشخاص في وضعية إعاقة (وزارة التضامن)",
+    "titleAr": "الاستفادة من المساعدات المقدمة للأشخاص من ذوي الاحتياجات الخاصة (وزارة التضامن)",
     "titleFr": "Bénéficier de l'aide offerte par le Secrétariat d'Etat auprès du Ministre du Développement Social, de la Famille et de la Solidarité Sociale chargé de la Famille et des Personnes Handicapées",
     "org": "Ministère de la solidarité, de la femme, de la famille et du développement social.",
     "fee": "Les cotisations des intéressés varient selon les cas",
@@ -38,8 +38,8 @@
   {
     "id": "idarati-808",
     "category": "health_amo",
-    "titleAr": "تمديد الحق في الاستفادة من الخدمات المضمونة برسم نظام التأمين الإجباري الأساسي عن المرض لفائدة الأطفال في وضعية إعاقة CNOPS",
-    "titleFr": "Prolongation AMO CNOPS pour enfants en situation de handicap",
+    "titleAr": "تمديد الحق في الاستفادة من الخدمات المضمونة برسم نظام التأمين الإجباري الأساسي عن المرض لفائدة الأطفال من ذوي الاحتياجات الخاصة CNOPS",
+    "titleFr": "Prolongation AMO CNOPS pour enfants à mobilité réduite",
     "org": "الصندوق الوطني لمنظمات الاحتياط الاجتماعي",
     "fee": "بالمجان",
     "deposit": "المندوبيات الجهوية التابعة للصندوق و. م. ح. ج.",
@@ -122,7 +122,7 @@
   {
     "id": "idarati-628",
     "category": "education",
-    "titleAr": "الترخيص باصطحاب مرافق بالنسبة للطلبة في وضعية إعاقة",
+    "titleAr": "الترخيص باصطحاب مرافق بالنسبة للطلبة من ذوي الاحتياجات الخاصة",
     "titleFr": "Autorisation d'accompagnant universitaire (جامعة القاضي عياض)",
     "org": "جامعة القاضي عياض",
     "fee": "بالمجان",
@@ -134,7 +134,7 @@
   {
     "id": "idarati-736",
     "category": "education",
-    "titleAr": "الترخيص باصطحاب مرافق بالنسبة للطلبة في وضعية إعاقة",
+    "titleAr": "الترخيص باصطحاب مرافق بالنسبة للطلبة من ذوي الاحتياجات الخاصة",
     "titleFr": "Autorisation d'accompagnant universitaire (جامعة عبد المالك السعدي)",
     "org": "جامعة عبد المالك السعدي",
     "fee": "بالمجان",
@@ -146,7 +146,7 @@
   {
     "id": "idarati-772",
     "category": "education",
-    "titleAr": "الترخيص باصطحاب مرافق بالنسبة للطلبة في وضعية إعاقة",
+    "titleAr": "الترخيص باصطحاب مرافق بالنسبة للطلبة من ذوي الاحتياجات الخاصة",
     "titleFr": "Autorisation d'accompagnant universitaire (جامعة ابن طفيل)",
     "org": "جامعة ابن طفيل",
     "fee": "بالمجان",
@@ -170,7 +170,7 @@
   {
     "id": "idarati-96",
     "category": "mobility_tax",
-    "titleAr": "الترخيص بالإعفاء من رسم الاستيراد عند تعشير السيارات المعدة خصيصا للأشخاص في وضعية إعاقة",
+    "titleAr": "الترخيص بالإعفاء من رسم الاستيراد عند تعشير السيارات المعدة خصيصا للأشخاص من ذوي الاحتياجات الخاصة",
     "titleFr": "Exonération douanière pour un véhicule aménagé",
     "org": "وزارة الاقتصاد والمالية-إدارة الجمارك والضرائب غير المباشرة",
     "fee": "مجانا",
@@ -182,7 +182,7 @@
   {
     "id": "idarati-1130",
     "category": "mobility_tax",
-    "titleAr": "قرار بشأن التأشير على طلب الاستفادة من الإعفاء المنصوص عليه في الفصل 164-1-ع من مدونة الجمارك والضرائب غير المباشرة على السيارات المعدة خصيصا للأشخاص في وضعية إعاقة",
+    "titleAr": "قرار بشأن التأشير على طلب الاستفادة من الإعفاء المنصوص عليه في الفصل 164-1-ع من مدونة الجمارك والضرائب غير المباشرة على السيارات المعدة خصيصا للأشخاص من ذوي الاحتياجات الخاصة",
     "titleFr": "Exonération douanière pour un véhicule aménagé",
     "org": "وزارة التضامن والإدماج الاجتماعي والأسرة",
     "fee": "مجانا",
@@ -218,8 +218,8 @@
   {
     "id": "idarati-1934",
     "category": "mobility_tax",
-    "titleAr": "الترخيص بالإعفاء من الرسوم والمكوس الجمركية عند تعشير الكراسي المعدة خصيصا للأشخاص في وضعية إعاقة",
-    "titleFr": "Exonération douanière pour l’importation de fauteuils destinés aux personnes en situation de handicap",
+    "titleAr": "الترخيص بالإعفاء من الرسوم والمكوس الجمركية عند تعشير الكراسي المعدة خصيصا للأشخاص من ذوي الاحتياجات الخاصة",
+    "titleFr": "Exonération douanière pour l’importation de fauteuils destinés aux personnes à mobilité réduite",
     "org": "وزارة الاقتصاد والمالية-إدارة الجمارك والضرائب غير المباشرة",
     "fee": "بالمجان",
     "deposit": "مكاتب الأمر بالصرف التابعة لإدارة الجمارك والضرائب غير المباشرة",

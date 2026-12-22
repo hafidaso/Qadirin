@@ -32,11 +32,11 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
     ids: ['idarati-2033'],
     video: 'certificat',
     gives: {
-      fr: 'Un document médical qui prouve votre situation de handicap. Il sert de base à d’autres demandes.',
-      ar: 'وثيقة طبية تثبت وضعية الإعاقة، وتحتاجها في طلبات أخرى.',
+      fr: 'Un document médical qui prouve votre situation de mobilité réduite. Il sert de base à d’autres demandes.',
+      ar: 'وثيقة طبية تثبت وضعية الاحتياجات الخاصة، وتحتاجها في طلبات أخرى.',
       en: 'A medical document that proves your disability. Other applications rely on it.',
     },
-    who: { fr: 'Toute personne en situation de handicap, enfant ou adulte.', ar: 'كل شخص في وضعية إعاقة، طفلًا كان أو راشدًا.', en: 'Any person with a disability, child or adult.' },
+    who: { fr: 'Toute personne à mobilité réduite, enfant ou adulte.', ar: 'كل شخص من ذوي الاحتياجات الخاصة، طفلًا كان أو راشدًا.', en: 'Any person with a disability, child or adult.' },
     steps: [
       { fr: 'Demandez le formulaire « handicap » à l’Entraide nationale.', ar: 'اطلب استمارة الإعاقة من التعاون الوطني.', en: 'Ask Entraide Nationale for the “disability” form.' },
       { fr: 'Apportez le formulaire, votre CNI et votre dossier médical à l’hôpital provincial ou régional.', ar: 'خذ الاستمارة وبطاقتك الوطنية وملفك الطبي إلى المستشفى الإقليمي أو الجهوي.', en: 'Take the form, your ID card and your medical file to the provincial or regional hospital.' },
@@ -53,13 +53,13 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
       en: 'The new card is not open to everyone yet, according to the press on 11 December 2026: a two-month trial in Rabat is announced, with no date. Ask Entraide Nationale before you travel.',
     },
     gives: {
-      fr: 'Une carte officielle, valable 7 ans et renouvelable, qui reconnaît la situation de handicap.',
-      ar: 'بطاقة رسمية تعترف بوضعية الإعاقة، صالحة لسبع سنوات وقابلة للتجديد.',
+      fr: 'Une carte officielle, valable 7 ans et renouvelable, qui reconnaît la situation de mobilité réduite.',
+      ar: 'بطاقة رسمية تعترف بوضعية الاحتياجات الخاصة، صالحة لسبع سنوات وقابلة للتجديد.',
       en: 'An official card, valid for 7 years and renewable, that recognises the disability.',
     },
     who: {
-      fr: 'Toute personne dont le handicap est confirmé par une évaluation médicale et sociale.',
-      ar: 'كل شخص ثبتت إعاقته بعد تقييم طبي واجتماعي.',
+      fr: 'Toute personne dont la mobilité réduite est confirmée par une évaluation médicale et sociale.',
+      ar: 'كل شخص ثبتت احتياجاته الخاصة بعد تقييم طبي واجتماعي.',
       en: 'Anyone whose disability is confirmed by a medical and social assessment.',
     },
     steps: [
@@ -93,12 +93,12 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
       en: 'Free assistive devices: wheelchair, cane, hearing aid, prosthesis…',
     },
     who: {
-      fr: 'Les personnes en situation de handicap inscrites à l’AMO-Tadamon, ou dont le revenu ne dépasse pas 3 000 DH par mois.',
-      ar: 'الأشخاص في وضعية إعاقة المسجلون في «أمو تضامن»، أو الذين لا يتجاوز دخلهم 3000 درهم في الشهر.',
+      fr: 'Les personnes à mobilité réduite inscrites à l’AMO-Tadamon, ou dont le revenu ne dépasse pas 3 000 DH par mois.',
+      ar: 'الأشخاص من ذوي الاحتياجات الخاصة المسجلون في «أمو تضامن»، أو الذين لا يتجاوز دخلهم 3000 درهم في الشهر.',
       en: 'People with disabilities registered with AMO-Tadamon, or earning no more than MAD 3,000 a month.',
     },
     steps: [
-      { fr: 'Demandez au médecin un certificat qui précise le handicap et l’aide technique nécessaire.', ar: 'اطلب من الطبيب شهادة تبين نوع الإعاقة والجهاز المطلوب.', en: 'Ask the doctor for a certificate stating the disability and the device you need.' },
+      { fr: 'Demandez au médecin un certificat qui précise la mobilité réduite et l’aide technique nécessaire.', ar: 'اطلب من الطبيب شهادة تبين نوع الاحتياجات والجهاز المطلوب.', en: 'Ask the doctor for a certificate stating the disability and the device you need.' },
       { fr: 'Déposez la demande à la délégation de l’Entraide nationale. Une association peut le faire pour vous.', ar: 'ضع الطلب في مندوبية التعاون الوطني. يمكن لجمعية أن تقدمه عنك.', en: 'Submit the application to the Entraide Nationale office. An association can do it for you.' },
       { fr: 'Recevez l’aide au centre d’orientation. Si vous ne pouvez pas vous déplacer, une livraison à domicile est possible.', ar: 'تسلّم الجهاز في مركز التوجيه. إذا تعذر عليك التنقل، يمكن توصيله إلى منزلك.', en: 'Collect the device at the guidance centre. If you cannot travel, home delivery is possible.' },
     ],
@@ -119,8 +119,8 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
       ar: 'ينقل القانون 54.23 هذا التدبير إلى CNSS ابتداءً من فاتح فبراير 2027. بعد هذا التاريخ، تأكد من مكان وضع الملف.',
       en: 'Law 54-23 moves this service to CNSS from 1 February 2027. After that date, check where to submit the file.',
     },
-    gives: { fr: 'L’enfant handicapé reste couvert par l’assurance maladie de son parent.', ar: 'يستمر الطفل في وضعية إعاقة في الاستفادة من التأمين الصحي لوالده أو والدته.', en: 'A disabled child stays covered by a parent’s health insurance.' },
-    who: { fr: 'L’enfant à charge d’un assuré CNOPS, si son handicap l’empêche totalement et définitivement de travailler.', ar: 'الابن المتكفل به من طرف مؤمَّن لدى CNOPS، إذا كانت الإعاقة تمنعه كليًا ونهائيًا من العمل.', en: 'A child supported by someone insured with CNOPS, if the disability fully and permanently prevents them from working.' },
+    gives: { fr: 'L’enfant à mobilité réduite reste couvert par l’assurance maladie de son parent.', ar: 'يستمر الطفل من ذوي الاحتياجات الخاصة في الاستفادة من التأمين الصحي لوالده أو والدته.', en: 'A disabled child stays covered by a parent’s health insurance.' },
+    who: { fr: 'L’enfant à charge d’un assuré CNOPS, si sa mobilité réduite l’empêche totalement et définitivement de travailler.', ar: 'الابن المتكفل به من طرف مؤمَّن لدى CNOPS، إذا كانت حالته الصحية تمنعه كليًا ونهائيًا من العمل.', en: 'A child supported by someone insured with CNOPS, if the disability fully and permanently prevents them from working.' },
     steps: [
       { fr: 'Demandez au spécialiste un rapport détaillé, daté, signé, avec son numéro INPE.', ar: 'اطلب من الطبيب المختص تقريرًا مفصلًا، مؤرخًا وموقعًا، وفيه رقم INPE.', en: 'Ask the specialist for a detailed report, dated, signed, with their INPE number.' },
       { fr: 'Choisissez la liste de documents qui correspond à votre cas : assuré, tuteur ou mère assurée.', ar: 'اختر لائحة الوثائق المناسبة لحالتك: مؤمَّن، أو وصي، أو أم مؤمَّنة.', en: 'Choose the document list for your case: insured person, guardian or insured mother.' },
@@ -143,7 +143,7 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
     ids: ['idarati-353', 'idarati-405', 'idarati-469', 'idarati-526', 'idarati-583', 'idarati-628', 'idarati-736', 'idarati-772', 'idarati-2387'],
     video: 'accompagnant',
     gives: { fr: 'L’autorisation de venir avec une personne qui vous aide, par exemple pour écrire pendant les examens.', ar: 'ترخيص باصطحاب شخص يساعدك، مثلًا في الكتابة أثناء الامتحانات.', en: 'Permission to bring someone who helps you, for example with writing during exams.' },
-    who: { fr: 'Les étudiants en situation de handicap de cette université.', ar: 'الطلبة في وضعية إعاقة بهذه الجامعة.', en: 'Students with disabilities at this university.' },
+    who: { fr: 'Les étudiants à mobilité réduite de cette université.', ar: 'الطلبة من ذوي الاحتياجات الخاصة بهذه الجامعة.', en: 'Students with disabilities at this university.' },
     steps: [
       { fr: 'Choisissez la personne qui vous accompagnera et réunissez les documents.', ar: 'اختر الشخص الذي سيرافقك واجمع الوثائق.', en: 'Choose the person who will help you and gather the documents.' },
       { fr: 'Déposez la demande à votre faculté ou école.', ar: 'ضع الطلب في كليتك أو مدرستك.', en: 'Submit the request to your faculty or school.' },
@@ -154,7 +154,7 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
   vehicule: {
     ids: ['idarati-96', 'idarati-1130', 'idarati-1782'],
     gives: { fr: 'L’exonération du droit d’importation sur une voiture aménagée. La TVA reste à payer.', ar: 'الإعفاء من رسم الاستيراد على سيارة مهيأة. وتبقى الضريبة على القيمة المضافة واجبة.', en: 'Exemption from import duty on an adapted car. VAT is still due.' },
-    who: { fr: 'Une personne avec un handicap physique, titulaire du permis B qui mentionne les aménagements nécessaires.', ar: 'شخص في وضعية إعاقة بدنية، له رخصة سياقة صنف «ب» تذكر التجهيزات اللازمة.', en: 'A person with a physical disability who holds a category B licence listing the adaptations needed.' },
+    who: { fr: 'Une personne avec une mobilité réduite, titulaire du permis B qui mentionne les aménagements nécessaires.', ar: 'شخص من ذوي الاحتياجات الحركية، له رخصة سياقة صنف «ب» تذكر التجهيزات اللازمة.', en: 'A person with a physical disability who holds a category B licence listing the adaptations needed.' },
     steps: [
       { fr: 'Faites homologuer le véhicule aménagé auprès de la NARSA.', ar: 'صادق على السيارة المهيأة لدى الوكالة الوطنية للسلامة الطرقية (نارسا).', en: 'Have the adapted vehicle approved by NARSA.' },
       { fr: 'Faites viser votre demande par le ministère de la Solidarité.', ar: 'احصل على تأشير وزارة التضامن على طلبك.', en: 'Have your request stamped by the Ministry of Solidarity.' },
@@ -165,8 +165,8 @@ export const RIGHTS_GUIDES: Record<string, RightsGuide> = {
   },
   fauteuil: {
     ids: ['idarati-1934'],
-    gives: { fr: 'L’exonération des droits et taxes de douane sur un fauteuil importé pour une personne handicapée.', ar: 'الإعفاء من الرسوم والمكوس الجمركية على كرسي مستورد لشخص في وضعية إعاقة.', en: 'Exemption from customs duties and taxes on a chair imported for a disabled person.' },
-    who: { fr: 'Les personnes en situation de handicap qui importent leur fauteuil.', ar: 'الأشخاص في وضعية إعاقة الذين يستوردون كرسيهم.', en: 'People with disabilities who import their chair.' },
+    gives: { fr: 'L’exonération des droits et taxes de douane sur un fauteuil importé pour une personne à mobilité réduite.', ar: 'الإعفاء من الرسوم والمكوس الجمركية على كرسي مستورد لشخص من ذوي الاحتياجات الخاصة.', en: 'Exemption from customs duties and taxes on a chair imported for a disabled person.' },
+    who: { fr: 'Les personnes à mobilité réduite qui importent leur fauteuil.', ar: 'الأشخاص من ذوي الاحتياجات الخاصة الذين يستوردون كرسيهم.', en: 'People with disabilities who import their chair.' },
     steps: [
       { fr: 'Demandez le certificat médical.', ar: 'اطلب الشهادة الطبية.', en: 'Get the medical certificate.' },
       { fr: 'Demandez l’autorisation de la Direction du médicament et de la pharmacie.', ar: 'اطلب ترخيص مديرية الأدوية والصيدلة.', en: 'Request authorisation from the Medicines and Pharmacy Directorate.' },

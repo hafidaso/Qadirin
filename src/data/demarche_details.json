@@ -1,8 +1,8 @@
 {
  "checkedOn": "2026-12-21",
  "docs": {
-  "نسخة من بطاقة التعريف الوطنية أو وثيقة تثبت هوية الشخص المعاق أو عقد الازدياد للقاصرين": [
-   "Copie de la CNI, ou document prouvant l’identité de la personne handicapée, ou acte de naissance pour les mineurs",
+  "نسخة من بطاقة التعريف الوطنية أو وثيقة تثبت هوية الشخص من ذوي الاحتياجات الخاصة أو عقد الازدياد للقاصرين": [
+   "Copie de la CNI, ou document prouvant l’identité de la personne à mobilité réduite, ou acte de naissance pour les mineurs",
    "Copy of the national ID card, or proof of the disabled person’s identity, or a birth certificate for minors"
   ],
   "استمارة الإعاقة مسلمة من إدارة التعاون الوطني": [
@@ -57,8 +57,8 @@
    "Acte de tutelle",
    "Guardianship deed"
   ],
-  "بالنسبة للأم المؤمنة المتكفلة بطفل معاق:": [
-   "Pour la mère assurée qui a un enfant handicapé à charge :",
+  "بالنسبة للأم المؤمنة المتكفلة بطفل من ذوي الاحتياجات الخاصة:": [
+   "Pour la mère assurée qui a un enfant à mobilité réduite à charge :",
    "For an insured mother caring for a disabled child:"
   ],
   "صورة للمؤمنة (في حالة إذا كان المستفيد غير مسجل لدى الصندوق)": [
@@ -218,7 +218,7 @@
    "Receipt for the fees set by the regulations"
   ],
   "طلب الترخيص بالإعفاء من الرسوم والمكوس الجمركية عند تعشير كرسي معد خصيصا للأشخاص في وضعية إعاقة.": [
-   "Demande d’exonération des droits et taxes de douane pour un fauteuil destiné à une personne handicapée",
+   "Demande d’exonération des droits et taxes de douane pour un fauteuil destiné à une personne à mobilité réduite",
    "Request for exemption from customs duties and taxes for a chair designed for a disabled person"
   ],
   "ترخيص خاص مسلم من لدن مديرية الأدوية والصيدلة التابعة لوزارة الصحة": [
@@ -369,8 +369,8 @@
    "Attestation de prise en charge des ascendants",
    "Proof of support for parents"
   ],
-  "شهادة طبية تثبت الإعاقة في حالة وجود يتامى معاقين": [
-   "Certificat médical attestant le handicap, s’il y a des orphelins handicapés",
+  "شهادة طبية تثبت الإعاقة في حالة وجود يتامى من ذوي الاحتياجات الخاصة": [
+   "Certificat médical attestant le handicap, s’il y a des orphelins à mobilité réduite",
    "Medical certificate proving disability, if there are disabled orphans"
   ],
   "نسخ من الشواهد المدرسية أو شواهد متابعة التدريب المهني بالنسبة للأولاد البالغين 16 سنة فما فوق": [
@@ -393,8 +393,8 @@
    "Copie de la CNI de l’assuré (si le bénéficiaire n’est pas inscrit à la caisse)",
    "Copy of the insured person’s ID card (if the beneficiary is not registered with the fund)"
   ],
-  "شهادة طبية تثبث الإعاقة في حالة وجود يتامى معاقين": [
-   "Certificat médical attestant le handicap, s’il y a des orphelins handicapés",
+  "شهادة طبية تثبث الإعاقة في حالة وجود يتامى من ذوي الاحتياجات الخاصة": [
+   "Certificat médical attestant le handicap, s’il y a des orphelins à mobilité réduite",
    "Medical certificate proving disability, if there are disabled orphans"
   ],
   "طلب راتب الزمانة (314-1-04)": [
@@ -467,7 +467,7 @@
    "page": "69dde312-54cc-41f4-b5fd-3ee9b345e5e1",
    "days": 3,
    "docs": [
-    "نسخة من بطاقة التعريف الوطنية أو وثيقة تثبت هوية الشخص المعاق أو عقد الازدياد للقاصرين",
+    "نسخة من بطاقة التعريف الوطنية أو وثيقة تثبت هوية الشخص من ذوي الاحتياجات الخاصة أو عقد الازدياد للقاصرين",
     "استمارة الإعاقة مسلمة من إدارة التعاون الوطني",
     "ملف طبي عند الاقتضاء",
     "طلب الحصول على شهادة طبية تثبت الإعاقة"
@@ -498,7 +498,7 @@
     "نسخة من بطاقة التعريف الوطنية للمستفيد",
     "عقد الوصاية",
     "الوثائق الطبية التي تثبت حالة الإعاقة (تقرير طبي مفصل مؤرخ، موقع ومؤشر عليه من طرف الطبيب المعالج المختص، حامل لرقم التعريف الوطني الاستدلالي للممارس المهني INPE - نتائج الفحوصات السريرية وشبه السريرية المحددة للإعاقة)",
-    "بالنسبة للأم المؤمنة المتكفلة بطفل معاق:",
+    "بالنسبة للأم المؤمنة المتكفلة بطفل من ذوي الاحتياجات الخاصة:",
     "استمارة طلب تمديد الحق في الاستفادة من الخدمات المضمونة برسم نظام التأمين الإجباري الأساسي عن المرض",
     "صورة للمؤمنة (في حالة إذا كان المستفيد غير مسجل لدى الصندوق)",
     "نسخة من بطاقة التعريف الوطنية للمؤمن(في حالة إذا كان المستفيد غير مسجل لدى الصندوق)",
@@ -862,7 +862,7 @@
     "نسخة من عقد الزواج",
     "تصريح بالشرف بعدم الزواج",
     "شهادة التكفل بالأصول",
-    "شهادة طبية تثبت الإعاقة في حالة وجود يتامى معاقين",
+    "شهادة طبية تثبت الإعاقة في حالة وجود يتامى من ذوي الاحتياجات الخاصة",
     "نسخ من الشواهد المدرسية أو شواهد متابعة التدريب المهني بالنسبة للأولاد البالغين 16 سنة فما فوق",
     "شهادة تثبت الممثل القانوني لذوي الحقوق( وكالة)",
     "نسخة أصلية من المقرر القضائي القاضي بالتعويض",
@@ -1036,7 +1036,7 @@
     "نسخة أصلية من المقرر القضائي القاضي بالتعويض",
     "نسخة من البطاقة الوطنية للتعريف",
     "محضر الصلح موقع عليه من طرف المصاب أو ذوي حقوقه.",
-    "شهادة طبية تثبث الإعاقة في حالة وجود يتامى معاقين",
+    "شهادة طبية تثبث الإعاقة في حالة وجود يتامى من ذوي الاحتياجات الخاصة",
     "الأجرة السنوية السابقة لوقوع الحادثة",
     "نسخة من عقد الزواج",
     "نظير من الشواهد الطبية( الشهادة الطبية الأولية، الشهادة الطبية للتمديد، شهادة الشفاء شهادة استئناف العمل الشهادة الطبية أو تقرير الخبرة الذي يحدد نسبة العجز)",

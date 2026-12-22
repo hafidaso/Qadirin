@@ -34,7 +34,7 @@ export const UI = {
   textSize: { fr: 'Taille du texte', ar: 'حجم الخط', en: 'Text size' },
   categories: {
     coaph: { fr: 'Centres COAPH (80)', ar: 'مراكز COAPH (80)', en: 'COAPH centers (80)' },
-    handicap_assoc: { fr: 'Associations PSH (47)', ar: 'جمعيات الإعاقة (47)', en: 'Disability associations (47)' },
+    handicap_assoc: { fr: 'Associations pour personnes à mobilité réduite (47)', ar: 'جمعيات ذوي الاحتياجات الخاصة (47)', en: 'Disability associations (47)' },
     mjcc: { fr: 'Maisons de jeunes MJCC (687)', ar: 'دور الشباب MJCC (687)', en: 'Youth centers MJCC (687)' },
     ofppt: { fr: 'OFPPT / ISTA (157)', ar: 'التكوين المهني OFPPT (157)', en: 'OFPPT / ISTA training (157)' },
     anapec: { fr: 'Agences ANAPEC (109)', ar: 'وكالات أنابيك (109)', en: 'ANAPEC agencies (109)' },

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:02,276
+Un centre l’a mal reçue ?
+
+2
+00:00:02,226 --> 00:00:06,067
+Elle envoie une réclamation, puis elle suit la réponse.
+

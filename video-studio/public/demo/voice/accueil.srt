@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,963
+Voici Qadirin.
+
+2
+00:00:01,913 --> 00:00:05,455
+En arabe, cela veut dire : capables.
+
+3
+00:00:05,455 --> 00:00:11,497
+La plateforme réunit les talents, les entreprises, les associations et le ministère.
+
+4
+00:00:11,497 --> 00:00:14,531
+En français, en arabe et en anglais.
+

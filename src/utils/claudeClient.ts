@@ -263,7 +263,7 @@ Return STRICT JSON only:
   const barriers: string[] = [];
   const adaptations: JobAuditResult['adaptations'] = [];
   if (/téléphone|phone|call|هاتف/.test(low)) {
-    barriers.push(lang === 'ar' ? 'اشتراط الهاتف فقط قد يقصي المترشحين ذوي الإعاقة السمعية.' : lang === 'en' ? 'Phone-only requirement may exclude deaf or hard-of-hearing applicants.' : 'Exigence 100 % téléphone (frein potentiel pour les candidats sourds ou malentendants).');
+    barriers.push(lang === 'ar' ? 'اشتراط الهاتف فقط قد يقصي المترشحين ذوي الاحتياجات السمعية.' : lang === 'en' ? 'Phone-only requirement may exclude deaf or hard-of-hearing applicants.' : 'Exigence 100 % téléphone (frein potentiel pour les candidats sourds ou malentendants).');
     adaptations.push({ action: lang === 'en' ? 'Add chat / email support channel + written interview option' : lang === 'ar' ? 'إضافة الدعم عبر الدردشة والبريد الإلكتروني مع مقابلة مكتوبة' : 'Ouvrir un canal chat/e-mail + entretien écrit possible', effort: 'low', reference: 'Loi-cadre 97-13' });
   }
   if (/présentiel|on-site|5j|حضور/.test(low)) {
@@ -392,12 +392,12 @@ Return STRICT JSON only: {"questions": [{"q": string, "options": [string, string
         : lang === 'ar'
         ? [
             { q: 'أي مرسوم يحدد حصة 7% في الوظيفة العمومية؟', options: ['المرسوم 2.16.145', 'القانون 09-08', 'القانون 10-03'], answerIndex: 0, explanation: 'المرسوم 2.16.145 يحدد كيفيات تطبيق حصة 7%.' },
-            { q: 'ما موضوع القانون الإطار 97-13؟', options: ['السلامة الطرقية', 'حماية والنهوض بحقوق الأشخاص في وضعية إعاقة', 'التعريفات الجمركية'], answerIndex: 1, explanation: 'القانون 97-13 هو المرجع الوطني لحقوق الأشخاص في وضعية إعاقة.' },
+            { q: 'ما موضوع القانون الإطار 97-13؟', options: ['السلامة الطرقية', 'حماية والنهوض بحقوق الأشخاص من ذوي الاحتياجات الخاصة', 'التعريفات الجمركية'], answerIndex: 1, explanation: 'القانون 97-13 هو المرجع الوطني لحقوق الأشخاص من ذوي الاحتياجات الخاصة.' },
             { q: 'أين تُنشر المباريات الموحدة الرسمية؟', options: ['emploi-public.ma', 'khadamaty.social.gov.ma', 'موقع الجمعيات فقط'], answerIndex: 0, explanation: 'بوابة التشغيل العمومي emploi-public.ma هي المصدر الرسمي للمباريات.' },
           ]
         : [
             { q: 'Quel décret fixe le quota de 7 % dans la fonction publique marocaine ?', options: ['Décret 2.16.145', 'Loi 09-08', 'Loi 10-03'], answerIndex: 0, explanation: 'Le Décret n° 2.16.145 précise les modalités d’application du quota de 7 %.' },
-            { q: 'Quel est l’objet principal de la loi-cadre 97-13 ?', options: ['Sécurité routière', 'Protection et promotion des droits des PSH', 'Commerce extérieur'], answerIndex: 1, explanation: 'La loi-cadre 97-13 encadre l’inclusion, l’éducation et l’emploi des personnes en situation de handicap.' },
+            { q: 'Quel est l’objet principal de la loi-cadre 97-13 ?', options: ['Sécurité routière', 'Protection et promotion des droits des personnes à mobilité réduite', 'Commerce extérieur'], answerIndex: 1, explanation: 'La loi-cadre 97-13 encadre l’inclusion, l’éducation et l’emploi des personnes à mobilité réduite.' },
             { q: 'Sur quel portail sont publiés les concours unifiés officiels ?', options: ['emploi-public.ma', 'khadamaty.social.gov.ma', 'Réseaux sociaux uniquement'], answerIndex: 0, explanation: 'Tous les concours de l’État sont publiés sur emploi-public.ma.' },
           ],
   };

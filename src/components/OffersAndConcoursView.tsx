@@ -267,8 +267,8 @@ export default function OffersAndConcoursView({
                 <label className="market-city">
                   <span className="field-label">
                     {t(lang, {
-                      fr: 'Type de handicap indiqué (facultatif)',
-                      ar: 'نوع الإعاقة',
+                      fr: 'Type de besoin indiqué (facultatif)',
+                      ar: 'نوع الاحتياجات',
                       en: 'Type of disability',
                     })}
                   </span>

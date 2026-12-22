@@ -55,6 +55,8 @@ const RightsGuideView = lazy(() => import('./components/RightsGuideView'));
 
 const OffersAndConcoursView = lazy(() => import('./components/OffersAndConcoursView'));
 
+const ComplaintsView = lazy(() => import('./components/ComplaintsView'));
+
 const JobAdapterView = lazy(() => import('./components/JobAdapterView'));
 
 const EmployerAccountView = lazy(() => import('./components/EmployerAccountView'));
@@ -90,7 +92,7 @@ interface ParsedRoute {
   passportId?: string;
   login?: boolean;
   signup?: boolean;
-  discovery?: 'offers' | 'map' | 'rights' | 'adapt';
+  discovery?: 'offers' | 'map' | 'rights' | 'adapt' | 'complaints';
   query?: string;
   organisation?: boolean;
   account?: boolean;
@@ -104,7 +106,7 @@ function parseHash(hash: string): ParsedRoute {
   const parts = clean.split('/').filter(Boolean);
   const head = parts[0]?.toLowerCase();
 
-  const discovery = head === 'emploi' ? 'offers' : head === 'lieux' ? 'map' : head === 'droits' ? 'rights' : head === 'amenagement' ? 'adapt' : undefined;
+  const discovery = head === 'emploi' ? 'offers' : head === 'lieux' ? 'map' : head === 'droits' ? 'rights' : head === 'amenagement' ? 'adapt' : head === 'reclamations' ? 'complaints' : undefined;
   if (discovery) return { role: null, jeuneTab: 'home', discovery, query };
   if (head === 'connexion' || head === 'login') return { role: null, jeuneTab: 'home', login: true, query };
   if (head === 'inscription') return { role: null, jeuneTab: 'home', signup: true, query };
@@ -438,6 +440,7 @@ export default function App() {
         { href: JEUNE_TAB_PATHS.passport, label: { fr: 'Mon profil', ar: 'ملفي المهني', en: 'My profile' } },
         { href: JEUNE_TAB_PATHS.cv, label: { fr: 'Mon CV', ar: 'سيرتي الذاتية', en: 'My CV' } },
         { href: JEUNE_TAB_PATHS.offers, label: { fr: 'Mes offres', ar: 'فرص الشغل', en: 'My jobs' } },
+        { href: '#/reclamations', label: { fr: 'Mes réclamations', ar: 'شكاياتي', en: 'My complaints' } },
         { href: JEUNE_TAB_PATHS.assistant, label: { fr: 'Assistant', ar: 'المساعد', en: 'Assistant' } },
       ]
     : spaceHome ? [{ href: spaceHome, label: { fr: 'Ouvrir mon espace', ar: 'فتح فضائي', en: 'Open my space' } }] : [];
@@ -632,6 +635,9 @@ export default function App() {
             <main id="main-content" tabIndex={-1} className="workspace discovery-workspace">
               {publicRoute.discovery === 'offers' && <OffersAndConcoursView key={publicRoute.query} lang={lang} offers={offers} offersFailed={online.failed} concours={concours} query={publicRoute.query} onSpeak={speak} />}
               {publicRoute.discovery === 'rights' && <RightsGuideView lang={lang} demarches={demarches} onSpeak={speak} />}
+              {publicRoute.discovery === 'complaints' && (session.loadState !== 'ready' ? accountStatus : (
+                <ComplaintsView key={`${account?.id}-${publicRoute.query}`} lang={lang} access={!account ? 'signed-out' : account.role === 'person' ? 'person' : 'organisation'} initialPlace={routeQuery.get('lieu') ?? ''} onSpeak={speak} />
+              ))}
               {publicRoute.discovery === 'adapt' && <JobAdapterView key={publicRoute.query} lang={lang} onSpeak={speak} />}
               {publicRoute.discovery === 'map' && <QadirinMap key={publicRoute.query} lang={lang} structures={allStructures} regions={regionalStats.regions} reports={PUBLIC_REPORTS} initialQuery={routeQuery.get('q') ?? ''} initialCats={routeQuery.get('type')?.split(',')} initialView={routeQuery.get('vue') === 'carte' ? 'map' : 'list'} onSpeakClip={speakClip} />}
             </main>

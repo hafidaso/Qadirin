@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,905
+Derrière tout cela, il y a dix jeux de données de data point gov point ma.
+
+2
+00:00:04,855 --> 00:00:08,320
+Chaque source est visible, avec ses limites.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:03,318
+Son CV se crée à partir de ses réponses.
+
+2
+00:00:03,268 --> 00:00:07,656
+Ses besoins restent masqués, sauf si elle choisit de les montrer.
+

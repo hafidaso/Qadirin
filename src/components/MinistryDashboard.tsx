@@ -16,9 +16,9 @@ type Measure = 'places' | 'people' | 'perCentre' | 'rate' | 'employees';
 
 const MEASURES: Record<Measure, { label: TrText; value?: (r: Region) => number }> = {
   places: { label: { fr: 'Nombre de lieux', ar: 'عدد الأماكن', en: 'Number of places' } },
-  people: { label: { fr: 'Personnes en situation de handicap (estimation)', ar: 'الأشخاص في وضعية إعاقة (تقدير)', en: 'People with disabilities (estimate)' }, value: (r) => Math.round(r.people / 1000) * 1000 },
+  people: { label: { fr: 'Personnes à mobilité réduite (estimation)', ar: 'الأشخاص من ذوي الاحتياجات الخاصة (تقدير)', en: 'People with disabilities (estimate)' }, value: (r) => Math.round(r.people / 1000) * 1000 },
   perCentre: { label: { fr: 'Personnes par centre COAPH (estimation)', ar: 'الأشخاص لكل مركز COAPH (تقدير)', en: 'People per COAPH centre (estimate)' }, value: (r) => Math.round(r.peoplePerCentre / 100) * 100 },
-  rate: { label: { fr: 'Taux de handicap (%)', ar: 'نسبة الإعاقة (%)', en: 'Disability rate (%)' }, value: (r) => r.prevalence },
+  rate: { label: { fr: 'Taux de mobilité réduite (%)', ar: 'نسبة ذوي الاحتياجات الخاصة (%)', en: 'Disability rate (%)' }, value: (r) => r.prevalence },
   employees: { label: { fr: 'Salariés déclarés à la CNSS (2022)', ar: 'الأجراء المصرح بهم في CNSS ‏(2022)', en: 'Employees declared to CNSS (2022)' }, value: (r) => r.cnssEmployees2022 },
 };
 
@@ -83,10 +83,10 @@ export default function MinistryDashboard({ lang }: { lang: Lang }) {
     {
       value: number.format(people),
       label: national
-        ? t(lang, { fr: 'personnes en situation de handicap (recensement 2024)', ar: 'شخص في وضعية إعاقة (إحصاء 2024)', en: 'people with disabilities (2024 census)' })
+        ? t(lang, { fr: 'personnes à mobilité réduite (recensement 2024)', ar: 'شخص من ذوي الاحتياجات الخاصة (إحصاء 2024)', en: 'people with disabilities (2024 census)' })
         : wholeRegions
-        ? t(lang, { fr: 'personnes en situation de handicap (estimation)', ar: 'شخص في وضعية إعاقة (تقدير)', en: 'people with disabilities (estimate)' })
-        : t(lang, { fr: 'personnes en situation de handicap dans les régions concernées (estimation)', ar: 'شخص في وضعية إعاقة في كامل الجهات المعنية (تقدير)', en: 'people with disabilities across the regions concerned (estimate)' }),
+        ? t(lang, { fr: 'personnes à mobilité réduite (estimation)', ar: 'شخص من ذوي الاحتياجات الخاصة (تقدير)', en: 'people with disabilities (estimate)' })
+        : t(lang, { fr: 'personnes à mobilité réduite dans les régions concernées (estimation)', ar: 'شخص من ذوي الاحتياجات الخاصة في كامل الجهات المعنية (تقدير)', en: 'people with disabilities across the regions concerned (estimate)' }),
     },
   ];
 

@@ -97,6 +97,13 @@ export default function JobAdapterView({ lang, onSpeak }: JobAdapterViewProps) {
     <section aria-labelledby="adapter-heading">
       <div className="view-head no-print">
         <div>
+          <p className="talent-kicker">
+            {t(lang, {
+              fr: 'Pour les employeurs, avant de publier une offre',
+              ar: 'للمشغّلين، قبل نشر عرض الشغل',
+              en: 'For employers, before posting a job',
+            })}
+          </p>
           <h1 id="adapter-heading">{heading}</h1>
           <p>{subtitle}</p>
         </div>
