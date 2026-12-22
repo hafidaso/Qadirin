@@ -1,0 +1,10 @@
+PASS keyboard skip and mobile navigation
+PASS home search transfers keyword and city, filters and details
+PASS official competition archive and grade filter
+PASS direct Hiba journey, consent-respecting demo application and PDF
+PASS candidate onboarding validates, saves and resumes local profile separately
+PASS public nearby map and accessible list
+PASS employer publishes local offer and public search finds it
+PASS association moderates demo report
+PASS ministry regional filter and remaining workspaces render
+Uncaught page errors: []

@@ -1,0 +1,12 @@
+{"route":"#/","lang":"fr","width":1440,"overflow":[],"violations":[],"incomplete":[["color-contrast",1]]}
+{"route":"#/","lang":"ar","width":320,"overflow":[],"violations":[],"incomplete":[]}
+{"route":"#/connexion","lang":"fr","width":390,"overflow":[],"violations":[],"incomplete":[]}
+{"route":"#/jeune","lang":"fr","width":390,"overflow":[],"violations":[],"incomplete":[["color-contrast",4]]}
+{"route":"#/jeune/passeport","lang":"fr","width":320,"overflow":[],"violations":[],"incomplete":[]}
+{"route":"#/emploi","lang":"fr","width":320,"overflow":[],"violations":[],"incomplete":[["color-contrast",64]]}
+{"route":"#/lieux","lang":"fr","width":390,"overflow":[],"violations":[],"incomplete":[]}
+{"route":"#/droits","lang":"fr","width":390,"overflow":[],"violations":[],"incomplete":[]}
+{"route":"#/employeur","lang":"fr","width":390,"overflow":[],"violations":[],"incomplete":[]}
+{"route":"#/association","lang":"fr","width":390,"overflow":[],"violations":[],"incomplete":[["color-contrast",8]]}
+{"route":"#/decideur","lang":"fr","width":390,"overflow":[],"violations":[],"incomplete":[["color-contrast",213]]}
+{"route":"#/jeune/assistant","lang":"en","width":390,"overflow":[],"violations":[],"incomplete":[]}

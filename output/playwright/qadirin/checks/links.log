@@ -1,0 +1,13 @@
+geoportail 200 text/html; charset=utf-8
+concours-etat 200 text/html; charset=utf-8
+coaph 200 text/html; charset=utf-8
+concours-ep 200 text/html; charset=utf-8
+idarati 200 text/html; charset=utf-8
+cnss 200 text/html; charset=utf-8
+guide-access 200 text/html; charset=utf-8
+mjcc-2024 200 text/html; charset=utf-8
+hopitaux-2025 200 text/html; charset=utf-8
+HCP 200 application/pdf
+licence 200 text/html; charset=utf-8
+khadamaty 403 text/html; charset=UTF-8
+bts-2026 200 text/html; charset=utf-8

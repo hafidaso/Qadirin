@@ -1,0 +1,16 @@
+bun test v1.3.9 (cf6cdbbb)
+
+tests/cv.test.ts:
+(pass) the CV reveals needs and sign language only when the person chooses to [3.89ms]
+(pass) the shared link never carries phone or age [32.13ms]
+(pass) passports saved before the unified form still work [0.93ms]
+
+tests/passportLink.test.ts:
+(pass) a shared passport opens as the same person on another device [6.63ms]
+(pass) unreadable links are rejected and unknown values dropped [4.80ms]
+(pass) the longest Arabic passport the form allows still fits in a QR code [92.73ms]
+
+ 6 pass
+ 0 fail
+ 26 expect() calls
+Ran 6 tests across 2 files. [570.00ms]

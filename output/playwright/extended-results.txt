@@ -1,0 +1,9 @@
+PASS Arabic RTL and Arabic demo city search
+Arabic high contrast and A++ axe: {"violations":[],"incomplete":[]}
+PASS 320px Arabic with A++, high contrast and reduced motion
+PASS 320px ar #/decideur
+PASS 320px fr #/decideur
+PASS 320px en #/employeur
+PASS 320px ar #/jeune/passeport
+PASS Sources page and both legacy links
+PASS 200% root text size homepage at 768px
