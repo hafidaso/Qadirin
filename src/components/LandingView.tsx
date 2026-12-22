@@ -1,7 +1,7 @@
 import {storyPreview} from '../utils/storyPreview';
 import { useState } from 'react';
-import { Accessibility, ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Volume2 } from 'lucide-react';
-import { allStructures, metadata } from '../data/qadirinData';
+import { Accessibility, ArrowRight, ArrowUpRight, Briefcase, FileText, List, MapPin, Scale, Volume2 } from 'lucide-react';
+import { allStructures, metadata, regionalStats } from '../data/qadirinData';
 import { DEMO_PASSPORT } from '../store/useQadirinStore';
 import { DISABILITIES } from '../data/offerSheet';
 import { skillLabel } from '../data/adaptationCatalog';
@@ -9,7 +9,9 @@ import { t, copyFor } from '../i18n';
 import type { Lang, PublishedOffer } from '../types';
 import WorkplaceAccessibility from './WorkplaceAccessibility';
 import { offerLabel, offersLink, offerTerms } from '../utils/discovery';
+import { mapX, mapY, MAP_SIZE } from '../utils/flatMap';
 import { searchPlaces } from '../utils/placeSearch';
+import RecordJourney from './RecordJourney';
 
 const SERVICE_LINKS = [
   { href: '#/emploi', icon: Briefcase, label: { fr: 'Offres d’emploi', ar: 'عروض الشغل', en: 'Job offers' }, desc: { fr: 'Explorez les offres d’emploi.', ar: 'تصفّح عروض الشغل.', en: 'Explore job offers.' } },
@@ -36,7 +38,13 @@ const journeyDetails = [
 
 const coaphSource = metadata.datasets.find(({ id }) => id === 'coaph');
 
-const support = allStructures.filter((place) => ['coaph', 'ofppt', 'handicap_assoc'].includes(place.category));
+const SUPPORT_KINDS = {
+  coaph: { fr: 'Centre COAPH', ar: 'مركز COAPH', en: 'COAPH centre' },
+  ofppt: { fr: 'Formation', ar: 'تكوين', en: 'Training' },
+  handicap_assoc: { fr: 'Association', ar: 'جمعية', en: 'Association' },
+};
+
+const support = allStructures.filter((place) => place.category in SUPPORT_KINDS);
 
 export default function LandingView({ lang, offers, onDemo, onSpeak }: {
   lang: Lang;
@@ -67,9 +75,17 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
   ]
   const hiba = t(lang, { fr: 'Découvrir le parcours de Hiba', ar: 'اكتشف مسار هبة', en: 'Explore Hiba’s journey' });
   const places = searchPlaces(support, placeQuery);
-  const supportPreview = ['coaph', 'ofppt', 'handicap_assoc'].flatMap((category) => {
+  const supportPreview = Object.keys(SUPPORT_KINDS).flatMap((category) => {
     const place = places.find((item) => item.category === category);
     return place ? [place] : [];
+  });
+  // Places in the same town share one pin, so no pin ever moves away from its town.
+  const pins: { x: number; y: number; numbers: number[] }[] = [];
+  supportPreview.forEach(({ lat, lon }, index) => {
+    const [x, y] = [mapX(lon), mapY(lat)];
+    const near = pins.find((pin) => Math.hypot(pin.x - x, pin.y - y) < 18);
+    if (near) near.numbers.push(index + 1);
+    else pins.push({ x, y, numbers: [index + 1] });
   });
 
   return (
@@ -133,7 +149,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
           </form>
           <div className="talent-actions">
             <a href="#/lieux?vue=carte"><MapPin size={17} aria-hidden="true" />{t(lang, { fr: 'Ouvrir la carte', ar: 'فتح الخريطة', en: 'Open map' })}</a>
-            <a href="#/lieux">{t(lang, { fr: 'Consulter la liste', ar: 'عرض القائمة', en: 'Browse the list' })}</a>
+            <a href="#/lieux"><List size={17} aria-hidden="true" />{t(lang, { fr: 'Consulter la liste', ar: 'عرض القائمة', en: 'Browse the list' })}</a>
           </div>
           <small className="support-source">
             <a href="https://data.gov.ma/">data.gov.ma · ODbL</a>
@@ -141,18 +157,35 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
           </small>
         </div>
         <div className="support-preview">
-          <svg aria-hidden="true" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid meet">
-            <path d="M0 46H400M0 92H400M0 138H400M0 184H400M80 0V230M160 0V230M240 0V230M320 0V230" fill="none" stroke="currentColor" strokeOpacity=".19" />
-            {places.filter((place) => place.lat && place.lon).map((place) => <circle key={place.id} cx={((place.lon + 18) / 18) * 360 + 20} cy={((36 - place.lat) / 16) * 206 + 12} r="3" fill="currentColor" opacity=".45" />)}
-          </svg>
-          <ul>{supportPreview.map((place) => <li key={place.id}><MapPin size={17} aria-hidden="true" /><span><span dir="auto">{lang === 'ar' && place.nameAr ? place.nameAr : place.nameFr}</span><small>{t(lang, { fr: 'Accessibilité à vérifier', ar: 'الولوجية تحتاج إلى تحقق', en: 'Accessibility to verify' })}</small></span></li>)}</ul>
-          {!supportPreview.length && <p role="status">{t(lang, { fr: 'Aucun résultat dans cet aperçu.', ar: 'لا توجد نتائج في هذه المعاينة.', en: 'No matches in this preview.' })}</p>}
+          <div className="support-map" aria-hidden="true">
+            <svg viewBox={`0 0 ${MAP_SIZE.join(' ')}`}>
+              {places.filter((place) => place.lat && place.lon).map((place) => <circle key={place.id} cx={mapX(place.lon)} cy={mapY(place.lat)} r="2.6" />)}
+              {pins.map(({ x, y, numbers }) => {
+                const width = 7 + numbers.length * 12;
+                return <g key={numbers[0]} transform={`translate(${x} ${y})`}><rect x={-width / 2} y="-9.5" width={width} height="19" rx="9.5" /><text y="4" textAnchor="middle">{numbers.join(' ')}</text></g>;
+              })}
+            </svg>
+          </div>
+          <div className="support-results">
+            <p role="status">{places.length
+              ? <><strong>{new Intl.NumberFormat(lang === 'ar' ? 'ar-MA' : lang).format(places.length)}</strong> {l(places.length > 1 ? 'lieux trouvés' : 'lieu trouvé', 'مكانًا في البيانات', places.length > 1 ? 'places found' : 'place found')}</>
+              : l('Aucun résultat dans cet aperçu.', 'لا توجد نتائج في هذه المعاينة.', 'No matches in this preview.')}</p>
+            {supportPreview.length > 0 && <>
+              <ol>{supportPreview.map((place) => <li key={place.id}>
+                <a href={`#/lieux?${new URLSearchParams({ q: place.city, type: place.category })}`}>
+                  <strong dir="auto">{lang === 'ar' && place.nameAr ? place.nameAr : place.nameFr}</strong>
+                  <small>{t(lang, SUPPORT_KINDS[place.category as keyof typeof SUPPORT_KINDS])} · <bdi>{(lang === 'ar' && regionalStats.regions.find((region) => region.code === place.regionCode)?.nameAr) || place.city}</bdi></small>
+                </a>
+              </li>)}</ol>
+              <small>{t(lang, { fr: 'Accessibilité à vérifier avant de vous déplacer.', ar: 'تأكد من الولوجية قبل التنقل.', en: 'Check accessibility before you travel.' })}</small>
+            </>}
+          </div>
         </div>
       </section>
 
       <section className="talent-section action-stories" aria-labelledby="action-title">
         <h2 id="action-title">{l('Découvrez Qadirin en action.','اكتشف قادرين عن قرب.','See Qadirin in action.')}</h2>
-        <div>{actionStories.map(([route,label],i)=><a key={route} href={'#/'+route}><img loading="lazy" alt="" width="480" height="310" src={storyPreview(route,lang)}/><span>0{i+1}</span><strong>{label}</strong><ArrowUpRight className="flip-rtl" aria-hidden/></a>)}</div>
+        <div>{actionStories.map(([route,label],i)=><a key={route} href={'#/'+route}>{route==='sources'?<RecordJourney lang={lang}/>:<img loading="lazy" alt="" width="480" height="310" src={storyPreview(route,lang)}/>}<span>0{i+1}</span><strong>{label}</strong><ArrowUpRight className="flip-rtl" aria-hidden/></a>)}</div>
       </section>
       <section className="talent-section talent-journey" aria-labelledby="journey-title">
         <div><h2 id="journey-title">{hiba}.</h2><p className="talent-kicker">{t(lang, { fr: 'Profil de démonstration', ar: 'ملف تجريبي', en: 'Demo profile' })}</p><p dir="auto">{t(lang, { fr: DEMO_PASSPORT.profile?.targetJob ?? '', ar: 'مساعدة إدارية · ورزازات', en: 'Administrative assistant' })}{lang !== 'ar' && <> · {DEMO_PASSPORT.city}</>}</p><button type="button" className="btn-primary" onClick={onDemo}>{t(lang, { fr: 'Ouvrir la démo de Hiba', ar: 'فتح حساب هبة التجريبي', en: 'Open Hiba’s demo' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></button><p><a href="#/a-propos">{l('Lire l’histoire de Hiba','اقرأ قصة هبة','Read Hiba’s story')}</a></p></div>

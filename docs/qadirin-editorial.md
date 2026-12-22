@@ -17,7 +17,7 @@
 | Accueil | Titre et identité conservés, accès illustrés au bureau, à la carte et aux données. Lien vers le récit de Hiba. |
 | Carte et bureau | Les scènes Three.js restent chargées à la demande. Suspension du rendu hors écran et prévention du chevauchement entre commandes et étiquettes de la carte. |
 
-Le routage par fragment, le logo, les menus, le stockage des profils, les rôles, les règles Supabase, les formulaires et les exportations existants ont été conservés. Aucune migration ni opération de publication effectuée par cette intervention. Deux commits externes, `2c642fc` et `3049b01`, sont apparus sur la branche partagée pendant le travail. Des modifications concomitantes de synthèse vocale ont été préservées. La vérification porte sur la copie locale isolée, sans conclusion sur la version déployée.
+Le routage par fragment, le logo, les menus, le stockage des profils, les rôles, les règles Supabase, les formulaires et les exportations existants ont été conservés. Aucune migration ni opération de publication effectuée par cette intervention. Des commits externes (`2c642fc`, `3049b01`, `0cd2e65`, `745b811` et suivants) ont été créés et poussés sur `main` pendant le travail, y compris pour des fichiers modifiés ici. Des modifications concomitantes de synthèse vocale ont été préservées. La vérification porte sur la copie locale isolée, sans conclusion sur la version déployée.
 
 ## Composants et choix visuels
 
@@ -35,10 +35,13 @@ Les champs d’offre ne permettent pas d’attester une vérification sur place,
 
 ## Vérifications
 
-- TypeScript et compilation Vite réussis. 47 tests Bun, 370 assertions. Aucun script de lint de l’application principale.
+- TypeScript et compilation Vite réussis. 48 tests Bun, 378 assertions. Aucun script de lint de l’application principale.
 - Trois boucles du parcours demandé, ouverture du guide et de la simulation, interactions au clavier, recherche, compteurs, checklist persistante, téléchargement, mode impression, quatre rôles, validation native des formulaires, carte, export CSV, bureau et commandes sans WebGL. Voir les journaux dans `checks/`.
 - Chrome piloté par Playwright sur 12 routes, 3 langues et 8 largeurs de 320 à 1 920 px. Contraste élevé et taille A++ à 320 et 1 024 px. Essai tactile en arabe à 320 px. Contrôle visuel des deux directions, des fractions et de la fin des longues captures. Les captures très hautes sont assemblées par bandes de 6 000 px.
 - Les pages publiques ont fonctionné lors de trois essais sur le site en ligne. Localement, avant correction, le service worker renvoyait une page HTML avec statut 200 en cas de perte du réseau sur un module absent du cache. Les deux pages reproduisaient alors « Page indisponible ». Le service worker réserve le HTML à la navigation, exclut les API et prépare les modules des deux routes lors de l’installation. Le test hors connexion après installation a ouvert les deux pages. Le moteur 3D non encore chargé nécessite toujours du réseau et dispose d’une alternative textuelle. Une interruption injectée du premier chargement de chaque module en ligne a donné deux tentatives puis un affichage normal. La cause exacte de l’incident historique reste inconnue.
+- Mesures locales de laboratoire, sans bridage réseau, sur la version finale : LCP de 136 à 252 ms et CLS maximal de 0,0025 sur sept pages. INP non mesuré. Ces valeurs ne prédisent pas les performances sur un téléphone ou un réseau réel.
+- Chaque envoi sur `main` met à jour le site public. Constaté le 22 décembre 2026.
+- Dernière revue visuelle : nombres arabes harmonisés (1.414), aperçus d’offre et d’association recadrés pour rester lisibles, pied de page aligné sur le contenu, exemple de recherche arabe raccourci sur mobile, parenthèses doublées retirées de la liste des postes.
 - Aucun envoi de candidature, création de compte, réinitialisation de mot de passe, appel payant ou test SQL sur une base distante. La conformité WCAG intégrale, les lecteurs d’écran réels, les essais avec des personnes handicapées, les voix de bout en bout, Safari, Firefox, les appareils physiques et les performances terrain restent non validés.
 
 ## Commandes de vérification
@@ -51,9 +54,9 @@ npx tsc --noEmit
 bun test ./tests
 npm run build
 git diff --check
-npm run build -- --outDir /tmp/qa-q/reviewed
-node --check /tmp/qa-q/reviewed/sw.js
-npm run preview -- --port 4413 --outDir /tmp/qa-q/reviewed
+npm run build -- --outDir /tmp/qa-q/build
+node --check /tmp/qa-q/build/sw.js
+npm run preview -- --port 4414 --outDir /tmp/qa-q/build
 ```
 
 Dans un second terminal, navigateur Playwright 1.66.1 et axe-core 4.14.1 utilisés ici.
@@ -61,6 +64,5 @@ Dans un second terminal, navigateur Playwright 1.66.1 et axe-core 4.14.1 utilis�
 ```sh
 D=output/playwright/qadirin/checks
 bash "$D/run.sh"
-NODE_PATH=/tmp/qa-q/node_modules node "$D/rtl.cjs"
 python3 "$D/links.py"
 ```

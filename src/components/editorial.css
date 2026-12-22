@@ -429,13 +429,13 @@
 }
 .actor-info img {
   aspect-ratio: 1.6;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
   background: #d4e5df;
 }
-.actor-info img[src*='/assoc'] {
-  object-fit: contain;
-  object-position: center;
+/* Only the job card may be cropped: the map and the office must stay whole. */
+.actor-info img[src*='/job'] {
+  object-fit: cover;
+  object-position: top;
 }
 .actor-info figcaption {
   margin: 0.3rem 0 1rem;
