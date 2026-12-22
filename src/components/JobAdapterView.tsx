@@ -61,6 +61,10 @@ export default function JobAdapterView({ lang, onSpeak }: JobAdapterViewProps) {
   useEffect(() => () => { run.current++; }, []);
   const adaptAll = async () => {
     const id = ++run.current;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setAcceptedRuleIds(proposedRules.map(r=>r.id));
+      return;
+    }
     for (const rule of proposedRules) {
       if (run.current !== id) return;
       setAcceptedRuleIds((prev) => (prev.includes(rule.id) ? prev : [...prev, rule.id]));

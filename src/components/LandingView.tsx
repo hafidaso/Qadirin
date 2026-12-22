@@ -1,3 +1,4 @@
+import {storyPreview} from '../utils/storyPreview';
 import { useState } from 'react';
 import { Accessibility, ArrowRight, ArrowUpRight, Briefcase, FileText, MapPin, Scale, Volume2 } from 'lucide-react';
 import { allStructures, metadata } from '../data/qadirinData';
@@ -152,7 +153,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
 
       <section className="talent-section action-stories" aria-labelledby="action-title">
         <h2 id="action-title">{l('Découvrez Qadirin en action.','اكتشف قادرين عن قرب.','See Qadirin in action.')}</h2>
-        <div>{actionStories.map(([route,label],i)=><a key={route} href={'#/'+route}><img loading="lazy" alt="" width="480" height="310" src={'/media/story/'+route+'.webp'}/><span>0{i+1}</span><strong>{label}</strong><ArrowUpRight className="flip-rtl" aria-hidden/></a>)}</div>
+        <div>{actionStories.map(([route,label],i)=><a key={route} href={'#/'+route}><img loading="lazy" alt="" width="480" height="310" src={storyPreview(route,lang)}/><span>0{i+1}</span><strong>{label}</strong><ArrowUpRight className="flip-rtl" aria-hidden/></a>)}</div>
       </section>
       <section className="talent-section talent-journey" aria-labelledby="journey-title">
         <div><p className="talent-kicker">{t(lang, { fr: 'Profil de démonstration', ar: 'ملف تجريبي', en: 'Demo profile' })}</p><h2 id="journey-title">{hiba}.</h2><p dir="auto">{t(lang, { fr: DEMO_PASSPORT.profile?.targetJob ?? '', ar: 'مساعدة إدارية · ورزازات', en: 'Administrative assistant' })}{lang !== 'ar' && <> · {DEMO_PASSPORT.city}</>}</p><button type="button" className="btn-primary" onClick={onDemo}>{t(lang, { fr: 'Ouvrir la démo de Hiba', ar: 'فتح حساب هبة التجريبي', en: 'Open Hiba’s demo' })}<ArrowRight size={18} className="flip-rtl" aria-hidden="true" /></button><p><a href="#/a-propos">{l('Lire l’histoire de Hiba','اقرأ قصة هبة','Read Hiba’s story')}</a></p></div>

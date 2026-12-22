@@ -1,3 +1,4 @@
+import { watchScene } from './sceneVisibility';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PROVINCES } from '../data/provinces';
@@ -161,7 +162,14 @@ export function createMoroccoModel(
 
   let frame = 0;
   let last = 0;
-  const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(draw); } };
+  let visible = true;
+  const visibility = watchScene(stage, inView => {
+    if (frame === -1) return;
+    visible = inView;
+    if (visible) wake();
+    else { cancelAnimationFrame(frame); frame = 0; }
+  });
+  const wake = () => { if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(draw); } };
 
   const drawLabels = () => {
     const { clientWidth: w, clientHeight: h } = stage;
@@ -290,6 +298,7 @@ export function createMoroccoModel(
     dispose() {
       cancelAnimationFrame(frame);
       frame = -1;
+      visibility?.disconnect();
       resize.disconnect();
       controls.dispose();
       scene.traverse((o) => {

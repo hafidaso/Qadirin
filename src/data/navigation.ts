@@ -43,4 +43,3 @@ export const LANDING_LINKS: { id: LandingSection; label: { fr: string; ar: strin
   { id: 'sources', label: { fr: 'Données ouvertes', ar: 'البيانات المفتوحة', en: 'Open data' } },
   { id: 'a-propos', label: { fr: 'À propos de Qadirin', ar: 'عن قادرين', en: 'About Qadirin' } },
 ];
-
