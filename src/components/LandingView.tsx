@@ -154,6 +154,7 @@ export default function LandingView({ lang, offers, onDemo, onSpeak }: {
           <small className="support-source">
             <a href="https://data.gov.ma/">data.gov.ma · ODbL</a>
             {coaphSource && <> · <a href={coaphSource.url}>{t(lang, { fr: 'Répertoire COAPH', ar: 'دليل مراكز التوجيه', en: 'COAPH directory' })}</a> · <time dateTime={coaphSource.updated}>{new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : lang, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${coaphSource.updated}-01T00:00:00Z`))}</time></>}
+            {' · '}<a href="https://www.openstreetmap.org/copyright">{l('Carte © OpenStreetMap', 'الخريطة © OpenStreetMap', 'Map © OpenStreetMap')}</a>
           </small>
         </div>
         <div className="support-preview">
