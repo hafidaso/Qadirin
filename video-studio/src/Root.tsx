@@ -6,6 +6,7 @@ import {
   RightsExplainerVideo,
   getTotalFrames,
 } from "./RightsExplainerVideo";
+import { DEMO_FPS, DemoVideo, demoFrames } from "./DemoVideo";
 import type { VideoData } from "./types";
 
 const FPS = 30;
@@ -38,6 +39,14 @@ const AccompagnantComp: React.FC<z.infer<typeof ControlsSchema>> = ({
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="demo"
+        component={DemoVideo}
+        durationInFrames={demoFrames}
+        fps={DEMO_FPS}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="certificat"
         component={CertificatComp}

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:03,070
+Hiba a trouvé un poste fait pour elle.
+
+2
+00:00:03,020 --> 00:00:06,575
+Mais devant l’entreprise, il y a trois marches.
+

@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:05,517
+Et si elle préfère poser une question, l’assistant répond, et cite sa source.
+

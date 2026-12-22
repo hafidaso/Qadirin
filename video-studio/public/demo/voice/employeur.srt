@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:03,435
+L’entreprise reçoit le profil de Hiba.
+
+2
+00:00:03,385 --> 00:00:08,163
+Des compétences, des besoins pratiques, et jamais de diagnostic.
+
+3
+00:00:08,163 --> 00:00:10,572
+Elle répond à chaque demande.
+

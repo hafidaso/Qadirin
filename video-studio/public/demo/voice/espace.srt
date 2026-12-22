@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:02,471
+Hiba ouvre son espace.
+
+2
+00:00:02,421 --> 00:00:06,796
+Qadirin compare ses compétences et ses besoins avec chaque offre.
+

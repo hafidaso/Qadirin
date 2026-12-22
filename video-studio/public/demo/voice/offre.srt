@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,966
+Cette offre demande trois compétences.
+
+2
+00:00:02,916 --> 00:00:04,777
+Elle les a toutes.
+
+3
+00:00:04,777 --> 00:00:08,437
+Elle voit ce qui est accessible, puis elle postule.
+

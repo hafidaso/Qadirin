@@ -1,0 +1,277 @@
+{
+ "accroche": {
+  "seconds": 6.648,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 3.07,
+    "text": "Hiba a trouvé un poste fait pour elle."
+   },
+   {
+    "from": 3.02,
+    "to": 6.575,
+    "text": "Mais devant l’entreprise, il y a trois marches."
+   }
+  ]
+ },
+ "accueil": {
+  "seconds": 14.592,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 1.963,
+    "text": "Voici Qadirin."
+   },
+   {
+    "from": 1.913,
+    "to": 5.455,
+    "text": "En arabe, cela veut dire : capables."
+   },
+   {
+    "from": 5.455,
+    "to": 11.497,
+    "text": "La plateforme réunit les talents, les entreprises, les associations et le ministère."
+   },
+   {
+    "from": 11.497,
+    "to": 14.531,
+    "text": "En français, en arabe et en anglais."
+   }
+  ]
+ },
+ "espace": {
+  "seconds": 6.864,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 2.471,
+    "text": "Hiba ouvre son espace."
+   },
+   {
+    "from": 2.421,
+    "to": 6.796,
+    "text": "Qadirin compare ses compétences et ses besoins avec chaque offre."
+   }
+  ]
+ },
+ "offre": {
+  "seconds": 8.496,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 2.966,
+    "text": "Cette offre demande trois compétences."
+   },
+   {
+    "from": 2.916,
+    "to": 4.777,
+    "text": "Elle les a toutes."
+   },
+   {
+    "from": 4.777,
+    "to": 8.437,
+    "text": "Elle voit ce qui est accessible, puis elle postule."
+   }
+  ]
+ },
+ "cv": {
+  "seconds": 7.728,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 3.318,
+    "text": "Son CV se crée à partir de ses réponses."
+   },
+   {
+    "from": 3.268,
+    "to": 7.656,
+    "text": "Ses besoins restent masqués, sauf si elle choisit de les montrer."
+   }
+  ]
+ },
+ "carte": {
+  "seconds": 5.52,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 5.505,
+    "text": "Pour trouver de l’aide près de chez elle, la carte rassemble 1 414 lieux."
+   }
+  ]
+ },
+ "droits": {
+  "seconds": 5.616,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 5.609,
+    "text": "38 démarches sont expliquées simplement, avec les étapes et les documents à préparer."
+   }
+  ]
+ },
+ "assistant": {
+  "seconds": 11.064,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 3.435,
+    "text": "Hiba peut aussi poser sa question à voix haute."
+   },
+   {
+    "from": 3.556,
+    "to": 6.383,
+    "text": "« Où est le centre COAPH à Ouarzazate ? »"
+   },
+   {
+    "from": 6.484,
+    "to": 11.043,
+    "text": "L’assistant écrit ses mots, il répond, et il cite sa source."
+   }
+  ]
+ },
+ "reclamation": {
+  "seconds": 6.12,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 2.276,
+    "text": "Un centre l’a mal reçue ?"
+   },
+   {
+    "from": 2.226,
+    "to": 6.067,
+    "text": "Elle envoie une réclamation, puis elle suit la réponse."
+   }
+  ]
+ },
+ "employeur": {
+  "seconds": 10.632,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 3.435,
+    "text": "L’entreprise reçoit le profil de Hiba."
+   },
+   {
+    "from": 3.385,
+    "to": 8.163,
+    "text": "Des compétences, des besoins pratiques, et jamais de diagnostic."
+   },
+   {
+    "from": 8.163,
+    "to": 10.572,
+    "text": "Elle répond à chaque demande."
+   }
+  ]
+ },
+ "bureau": {
+  "seconds": 13.776,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 2.536,
+    "text": "Puis elle adapte le poste."
+   },
+   {
+    "from": 2.486,
+    "to": 6.484,
+    "text": "Une rampe, un ascenseur, un bureau réglable."
+   },
+   {
+    "from": 6.484,
+    "to": 9.088,
+    "text": "Les cinq obstacles sont levés."
+   },
+   {
+    "from": 9.088,
+    "to": 11.21,
+    "text": "Hiba n’a pas changé."
+   },
+   {
+    "from": 11.21,
+    "to": 13.723,
+    "text": "Son environnement, oui."
+   }
+  ]
+ },
+ "association": {
+  "seconds": 7.968,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 4.242,
+    "text": "L’association, elle, vérifie les lieux sur le terrain."
+   },
+   {
+    "from": 4.192,
+    "to": 7.916,
+    "text": "Un simple signalement devient une information vérifiée."
+   }
+  ]
+ },
+ "ministere": {
+  "seconds": 11.736,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 2.836,
+    "text": "Le ministère voit où sont les manques."
+   },
+   {
+    "from": 2.786,
+    "to": 6.497,
+    "text": "Dans les données, dix provinces n’ont aucun centre."
+   },
+   {
+    "from": 6.497,
+    "to": 11.679,
+    "text": "Il teste un plan, province par province, et il voit l’effet tout de suite."
+   }
+  ]
+ },
+ "reponse": {
+  "seconds": 4.272,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 2.602,
+    "text": "Il lit aussi les réclamations."
+   },
+   {
+    "from": 2.552,
+    "to": 4.243,
+    "text": "Et il y répond."
+   }
+  ]
+ },
+ "donnees": {
+  "seconds": 8.376,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 4.905,
+    "text": "Derrière tout cela, il y a dix jeux de données de data.gov.ma."
+   },
+   {
+    "from": 4.855,
+    "to": 8.32,
+    "text": "Chaque source est visible, avec ses limites."
+   }
+  ]
+ },
+ "fin": {
+  "seconds": 5.352,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 2.12,
+    "text": "Le talent est partout."
+   },
+   {
+    "from": 2.07,
+    "to": 5.299,
+    "text": "Avec Qadirin, ouvrons-lui la porte."
+   }
+  ]
+ }
+}

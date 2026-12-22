@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,242
+L’association, elle, vérifie les lieux sur le terrain.
+
+2
+00:00:04,192 --> 00:00:07,916
+Un simple signalement devient une information vérifiée.
+
