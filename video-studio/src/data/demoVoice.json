@@ -1,19 +1,4 @@
 {
- "accroche": {
-  "seconds": 6.648,
-  "cues": [
-   {
-    "from": 0.1,
-    "to": 3.07,
-    "text": "Hiba a trouvé un poste fait pour elle."
-   },
-   {
-    "from": 3.02,
-    "to": 6.575,
-    "text": "Mais devant l’entreprise, il y a trois marches."
-   }
-  ]
- },
  "accueil": {
   "seconds": 14.592,
   "cues": [
@@ -109,6 +94,41 @@
    }
   ]
  },
+ "videos": {
+  "seconds": 16.272,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 3.904,
+    "text": "Pour mieux comprendre, chaque droit aura sa vidéo."
+   },
+   {
+    "from": 3.854,
+    "to": 6.393,
+    "text": "Les trois premières sont prêtes."
+   },
+   {
+    "from": 6.393,
+    "to": 8.879,
+    "text": "Le certificat médical."
+   },
+   {
+    "from": 8.879,
+    "to": 10.885,
+    "text": "Les aides techniques."
+   },
+   {
+    "from": 10.885,
+    "to": 13.437,
+    "text": "L’accompagnant pour les examens."
+   },
+   {
+    "from": 13.437,
+    "to": 16.197,
+    "text": "En arabe, avec des sous-titres."
+   }
+  ]
+ },
  "assistant": {
   "seconds": 11.064,
   "cues": [
@@ -144,6 +164,26 @@
    }
   ]
  },
+ "horsligne": {
+  "seconds": 12.048,
+  "cues": [
+   {
+    "from": 0.1,
+    "to": 2.458,
+    "text": "Et si Internet se coupe ?"
+   },
+   {
+    "from": 2.408,
+    "to": 7.317,
+    "text": "Après une première visite, les pages du site restent sur son appareil."
+   },
+   {
+    "from": 7.317,
+    "to": 11.979,
+    "text": "Hiba retrouve ses droits, les centres et son CV, même hors ligne."
+   }
+  ]
+ },
  "employeur": {
   "seconds": 10.632,
   "cues": [
@@ -165,31 +205,51 @@
   ]
  },
  "bureau": {
-  "seconds": 13.776,
+  "seconds": 29.712,
   "cues": [
    {
     "from": 0.1,
-    "to": 2.536,
-    "text": "Puis elle adapte le poste."
+    "to": 5.336,
+    "text": "Avant de publier son offre, l’employeur ouvre un bureau fictif, en 3D."
    },
    {
-    "from": 2.486,
-    "to": 6.484,
-    "text": "Une rampe, un ascenseur, un bureau réglable."
+    "from": 5.286,
+    "to": 8.424,
+    "text": "Il repère ce qui empêche Hiba d’y travailler."
    },
    {
-    "from": 6.484,
-    "to": 9.088,
+    "from": 8.424,
+    "to": 12.76,
+    "text": "Trois marches, une porte étroite, des sanitaires inadaptés."
+   },
+   {
+    "from": 12.76,
+    "to": 15.755,
+    "text": "Il choisit les aménagements à prévoir."
+   },
+   {
+    "from": 15.755,
+    "to": 19.804,
+    "text": "Une rampe, un ascenseur, des sanitaires adaptés."
+   },
+   {
+    "from": 19.804,
+    "to": 22.408,
     "text": "Les cinq obstacles sont levés."
    },
    {
-    "from": 9.088,
-    "to": 11.21,
+    "from": 22.408,
+    "to": 25.013,
+    "text": "Puis il imprime son plan d’action."
+   },
+   {
+    "from": 25.013,
+    "to": 27.135,
     "text": "Hiba n’a pas changé."
    },
    {
-    "from": 11.21,
-    "to": 13.723,
+    "from": 27.135,
+    "to": 29.648,
     "text": "Son environnement, oui."
    }
   ]

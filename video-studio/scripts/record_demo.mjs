@@ -76,7 +76,7 @@ const SCENES = {
     await d.at(5.6); await d.click(d.page.getByText("Afficher mes aménagements utiles"));
     await d.at(6.5); await d.scroll(480, 1300);
   } },
-  carte: { path: "#/lieux?vue=carte", settle: 5000, ready: (d) => d.show(d.page.getByLabel("Ville ou lieu"), 1, 130), play: async (d) => {
+  carte: { path: "#/lieux?vue=carte", settle: 5000, ready: (d) => d.show(d.page.getByLabel("Ville ou lieu"), 1, 38), play: async (d) => {
     await d.at(1.2); await d.click(d.page.getByLabel("Ville ou lieu"));
     await d.page.keyboard.type("Ouarzazate", { delay: 55 });
     await d.at(3.1); await d.show(d.page.locator(".leaflet-container"), 900, 110);
@@ -86,6 +86,14 @@ const SCENES = {
     await d.at(1.2); await d.show(d.page.getByRole("heading", { name: /Démarches \(38\)/ }), 1300, 110);
     await d.at(3); await d.click(d.page.getByRole("button", { name: /Étapes et documents/ }).nth(1));
     await d.at(4.2); await d.scroll(330, 1900);
+  } },
+  videos: { path: "#/jeune/droits", ready: async (d) => {
+    const details = d.page.getByRole("button", { name: /Étapes et documents/ }).first();
+    await d.show(details, 1, 300);
+    await d.click(details);
+    await d.show(d.page.locator(".rights-details video").first(), 1, 190);
+  }, play: async (d) => {
+    await d.at(1); await d.move(d.page.locator(".rights-details video").first());
   } },
   assistant: { path: "#/jeune/assistant", ready: (d) => d.scroll(60, 1), play: async (d) => {
     const [, question] = voice.assistant.cues;
@@ -107,6 +115,19 @@ const SCENES = {
     await d.page.getByRole("heading", { name: "Mes réclamations" }).waitFor();
     await d.show(d.page.getByRole("heading", { name: "Mes réclamations" }), 700, 330);
   } },
+  horsligne: { path: "#/jeune", ready: async (d) => {
+    // The connection is really cut below: the first visit saved every page.
+    await d.page.evaluate(() => navigator.serviceWorker.ready);
+    await d.page.evaluate(() => scrollTo(0, 0));
+  }, play: async (d) => {
+    const tab = (name) => d.page.getByRole("navigation").getByRole("button", { name, exact: true }).or(d.page.getByRole("navigation").getByRole("link", { name, exact: true })).first();
+    await d.at(1.3); await d.page.context().setOffline(true);
+    await d.page.getByText("Mode hors ligne").waitFor();
+    await d.at(7.8); await d.click(tab("Mes droits"));
+    await d.at(9.2); await d.click(tab("Lieux proches"));
+    await d.at(10.4); await d.click(tab("Mon CV"));
+    await d.page.getByRole("heading", { name: "Mon CV" }).waitFor();
+  } },
   employeur: { path: "#/employeur", play: async (d) => {
     await d.at(1.6); await d.move(d.page.getByText("Respect de la vie privée").first());
     await d.at(3.4); await d.show(d.page.getByText("Aménagement demandé"), 1700, 200);
@@ -116,7 +137,26 @@ const SCENES = {
     await d.at(8.8); await d.move(answers.nth(2)); await answers.nth(2).selectOption({ label: "Confirmé" });
   } },
   bureau: { path: "#/amenagement", settle: 2500, ready: (d) => d.show(d.page.locator("canvas").first(), 1, 90), play: async (d) => {
-    await d.at(1.3); await d.click(d.page.getByRole("button", { name: "Adapter cet environnement" }));
+    const said = (i) => voice.bureau.cues[i].from + 0.5;
+    const label = (name) => d.page.locator(".office-label", { hasText: name });
+    const measure = (i) => d.page.locator(".office-list").first().locator("input").nth(i);
+    await d.at(said(1)); await d.move(label("Accès à l’étage"));
+    await d.at(said(2)); await d.move(label("Entrée"));
+    await d.at(said(2) + 2.2); await d.move(label("Sanitaires"));
+    await d.at(said(3)); await d.show(measure(0), 900, 150);
+    for (let i = 0; i < 5; i++) {
+      await d.at(said(4) + (i - 1) * 1.05);
+      const box = await measure(i).boundingBox();
+      if (box.y > SIZE.height - 120) await d.show(measure(i), 350, 420);
+      await d.click(measure(i));
+    }
+    await d.show(d.page.locator(".office-count"), 700, 190);
+    await d.at(said(6)); await d.click(d.page.getByRole("button", { name: "Imprimer mon plan d’action" }));
+  }, after: async (d) => {
+    // The sheet the page really prints.
+    await d.page.emulateMedia({ media: "print" });
+    await d.page.setViewportSize({ width: 1700, height: 1200 });
+    await d.page.locator(".print-only").screenshot({ path: "public/demo/art/plan.png" });
   } },
   association: { path: "#/association", play: async (d) => {
     const note = d.page.getByRole("textbox", { name: "Note de vérification" }).first();
@@ -213,6 +253,7 @@ async function film(browser, id) {
   });
   await context.addInitScript((zoom) => {
     sessionStorage.setItem("qadirin_demo", "1");
+    window.print = () => {};
     addEventListener("DOMContentLoaded", () => {
       document.documentElement.style.zoom = zoom;
       const style = document.createElement("style");
@@ -255,6 +296,7 @@ async function film(browser, id) {
   const late = Date.now() / 1000 - t0 - length;
   await d.at(length);
   await cdp.send("Page.stopScreencast");
+  await scene.after?.(d);
   await context.close();
 
   // A still page sends no frame: each one is shown until the next.
